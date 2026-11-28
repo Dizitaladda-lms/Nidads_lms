@@ -17,53 +17,83 @@ const CARDS = [
   { id: 18, label: "Studio hall", img: "/center/IMG_4077.webp" },
 ];
 
+const ROW_ONE = CARDS.slice(0, 5);
+const ROW_TWO = CARDS.slice(5);
+
 export default function GallerySection() {
   return (
     <section className={styles.section}>
-      <div className={styles.container}>
-        {/* LEFT */}
-        <div className={styles.left}>
-          <span className={styles.eyebrow}>OUR CAMPUS</span>
+      {/* CENTERED HEADER (Like Reference Structure, NIDADS Content) */}
+      <div className={styles.headerWrapper}>
+        <span className={styles.eyebrow}>OUR CAMPUS</span>
 
-          <h2 className={styles.heading}>
-            Built for <span style={{color:"#38b6ff"}}>making</span> and <br /> <span style={{color:"#38b6ff"}}>mentoring</span>
-          </h2>
+        <h2 className={styles.heading}>
+          Built for <span className={styles.accent}>making</span> and{" "}
+          <span className={styles.accent}>mentoring</span>
+        </h2>
 
-          <p className={styles.desc}>
-            Acoustic-treated studios, breakout zones for quick huddles,
-            and dedicated bays for sprints and critiques. Visit to see how
-            we learn, build projects, and solve real problems.
-          </p>
+        <p className={styles.desc}>
+          Acoustic-treated studios, breakout zones for quick huddles, and
+          dedicated bays for sprints and critiques. Visit to see how we learn,
+          build projects, and solve real problems.
+        </p>
 
-          <p className={styles.highlight}>
-            See how we take you from beginner to job-ready
-          </p>
+        <p className={styles.highlight}>
+          See how we take you from beginner to job-ready
+        </p>
 
-          <div className={styles.tags}>
-            <span>Greater Kailash center</span>
-            <span>Book a tour any day</span>
-            <span>Labs, lounge, library</span>
-          </div>
+        <div className={styles.tags}>
+          <span>Greater Kailash center</span>
+          <span>Book a tour any day</span>
+          <span>Labs, lounge, library</span>
+        </div>
+      </div>
 
-          <div className={styles.actions}>
-            <PopupButton className={styles.primary}>Book a Campus Tour</PopupButton>
-            <Link href="/about">
-              <button className={styles.secondary}>See Our Spaces</button>
-            </Link>
-          </div>
+      {/* 2-ROW HORIZONTAL PHOTO GALLERY (Like Reference Image) */}
+      <div className={styles.marqueeContainer}>
+        {/* Row 1 */}
+        <div className={styles.marqueeTrack}>
+          {[...ROW_ONE, ...ROW_ONE].map((card, idx) => (
+            <div key={`r1-${card.id}-${idx}`} className={styles.card}>
+              <Image
+                src={card.img}
+                alt={card.label}
+                width={380}
+                height={230}
+                loading="lazy"
+                sizes="(max-width: 768px) 260px, 360px"
+              />
+              <span className={styles.label}>{card.label}</span>
+            </div>
+          ))}
         </div>
 
-        {/* RIGHT */}
-        <div className={styles.right}>
-          <div className={styles.grid}>
-            {CARDS.map((card) => (
-              <div key={card.id} className={styles.card}>
-                <Image src={card.img} alt={card.label} width={300} height={180} loading="lazy" sizes="(max-width:768px) 100vw, 300px" />
-                <span className={styles.label}>{card.label}</span>
-              </div>
-            ))}
-          </div>
+        {/* Row 2 (Reverse / Staggered Direction) */}
+        <div className={`${styles.marqueeTrack} ${styles.marqueeReverse}`}>
+          {[...ROW_TWO, ...ROW_TWO, ...ROW_TWO.slice(0, 2)].map((card, idx) => (
+            <div key={`r2-${card.id}-${idx}`} className={styles.card}>
+              <Image
+                src={card.img}
+                alt={card.label}
+                width={380}
+                height={230}
+                loading="lazy"
+                sizes="(max-width: 768px) 260px, 360px"
+              />
+              <span className={styles.label}>{card.label}</span>
+            </div>
+          ))}
         </div>
+      </div>
+
+      {/* CENTERED CTA ACTIONS */}
+      <div className={styles.actions}>
+        <PopupButton className={styles.primary}>Book a Campus Tour</PopupButton>
+        <Link href="/about" className={styles.secondaryLink}>
+          <button type="button" className={styles.secondary}>
+            See Our Spaces
+          </button>
+        </Link>
       </div>
     </section>
   );
