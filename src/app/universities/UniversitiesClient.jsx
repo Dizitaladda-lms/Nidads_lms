@@ -2,11 +2,19 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { UNIVERSITIES } from "@/data/universities";
 import PopupButton from "@/components/PopupButton";
 import styles from "./universities.module.css";
 
 const REGIONS = ["All", "Delhi NCR", "North India", "Pan-India"];
+const CAMPUS_IMAGES = [
+  "/universities/campus-1.jpg",
+  "/universities/campus-2.jpg",
+  "/universities/campus-3.jpg",
+  "/universities/campus-4.jpg",
+  "/universities/campus-5.jpg",
+];
 
 export default function UniversitiesClient() {
   const [selectedRegion, setSelectedRegion] = useState("All");
@@ -85,34 +93,49 @@ export default function UniversitiesClient() {
         </div>
 
         <div className={styles.uniGrid}>
-          {filteredUniversities.map((uni) => (
-            <article key={uni.id} className={styles.uniCard}>
-              <div className={styles.cardTop}>
-                <span className={styles.uniType}>{uni.type}</span>
-                <span className={styles.uniLocation}>📍 {uni.location}</span>
-              </div>
-
-              <h2 className={styles.uniName}>{uni.name}</h2>
-
-              <div className={styles.coursesSection}>
-                <div className={styles.coursesLabel}>
-                  Programs Conducted at Campus:
+          {filteredUniversities.map((uni, idx) => {
+            const campusImg =
+              uni.image || CAMPUS_IMAGES[idx % CAMPUS_IMAGES.length];
+            return (
+              <article key={uni.id} className={styles.uniCard}>
+                {/* College Front Campus Image */}
+                <div className={styles.cardImageWrap}>
+                  <Image
+                    src={campusImg}
+                    alt={`${uni.name} campus front`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 400px"
+                    className={styles.cardImage}
+                  />
+                  <div className={styles.cardImageOverlay} />
+                  <span className={styles.uniTypeBadge}>{uni.type}</span>
+                  <span className={styles.uniLocBadge}>📍 {uni.location}</span>
                 </div>
-                <div className={styles.courseLinks}>
-                  {uni.coursesOffered.map((course) => (
-                    <Link
-                      key={course.slug}
-                      href={`/course/${course.slug}`}
-                      className={styles.courseLink}
-                    >
-                      <span>{course.title}</span>
-                      <span className={styles.courseMode}>{course.mode} →</span>
-                    </Link>
-                  ))}
+
+                <div className={styles.cardBody}>
+                  <h2 className={styles.uniName}>{uni.name}</h2>
+
+                  <div className={styles.coursesSection}>
+                    <div className={styles.coursesLabel}>
+                      Programs Conducted at Campus:
+                    </div>
+                    <div className={styles.courseLinks}>
+                      {uni.coursesOffered.map((course) => (
+                        <Link
+                          key={course.slug}
+                          href={`/course/${course.slug}`}
+                          className={styles.courseLink}
+                        >
+                          <span>{course.title}</span>
+                          <span className={styles.courseMode}>{course.mode} →</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
 
         {filteredUniversities.length === 0 && (

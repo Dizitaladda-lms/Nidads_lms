@@ -13,14 +13,14 @@ const COMPANY_CATEGORIES = [
       { name: "Apple", logo: "/logo/apple.png" },
       { name: "Meta", logo: "/logo/meta.png" },
       { name: "Adobe", logo: "/logo/adobe.png" },
-      { name: "Intel", logo: "/logo/5.png" },
-      { name: "WNS", logo: "/logo/8.png" },
-      { name: "AB InBev", logo: "/logo/7.png" },
-      { name: "Deloitte", brandText: "Deloitte.", brandColor: "#0f172a", accentDot: "#86bc25" },
-      { name: "PwC", brandText: "pwc", brandColor: "#111827", accentBar: "#e85d04" },
-      { name: "KPMG", brandText: "KPMG", brandColor: "#00338d", boxed: true },
-      { name: "Cisco", brandText: "CISCO", brandColor: "#049fd9" },
-      { name: "Accenture", brandText: "accenture", brandColor: "#111827", accentArrow: "#a100ff" },
+      { name: "YouTube / Google", logo: "/logo/8.png" },
+      { name: "Deloitte", brandText: "Deloitte", brandColor: "#ffffff", accentDot: "#86bc25" },
+      { name: "PwC", brandText: "pwc", brandColor: "#ffffff", accentBar: "#f97316" },
+      { name: "KPMG", brandText: "KPMG", brandColor: "#60a5fa", boxed: true },
+      { name: "Cisco", brandText: "CISCO", brandColor: "#38bdf8" },
+      { name: "Accenture", brandText: "accenture", brandColor: "#ffffff", accentArrow: "#c084fc" },
+      { name: "Microsoft", brandText: "Microsoft", brandColor: "#e2e8f0" },
+      { name: "Capgemini", brandText: "Capgemini", brandColor: "#38bdf8" },
     ],
   },
   {
@@ -30,15 +30,15 @@ const COMPANY_CATEGORIES = [
       { name: "Infosys", logo: "/logo/4.png" },
       { name: "Fractal", logo: "/logo/3.png" },
       { name: "Club Mahindra", logo: "/logo/2.png" },
+      { name: "JioStar", logo: "/logo/5.png" },
+      { name: "Reliance", logo: "/logo/7.png" },
       { name: "L&T Financial Services", logo: "/logo/6.png" },
-      { name: "TCS", brandText: "TCS", brandColor: "#1e3a8a", subText: "TATA CONSULTANCY" },
-      { name: "Wipro", brandText: "wipro", brandColor: "#1d4ed8" },
-      { name: "HCLTech", brandText: "HCLTech", brandColor: "#0f172a", accentDot: "#2563eb" },
-      { name: "Tech Mahindra", brandText: "Tech Mahindra", brandColor: "#b91c1c" },
-      { name: "Reliance Jio", brandText: "Jio", brandColor: "#0f3cc9" },
-      { name: "Flipkart", brandText: "Flipkart", brandColor: "#2874f0" },
-      { name: "Zomato", brandText: "zomato", brandColor: "#e23744" },
-      { name: "Paytm", brandText: "Paytm", brandColor: "#002970", accentText: "#00baf2" },
+      { name: "TCS", brandText: "TCS", brandColor: "#60a5fa", subText: "TATA CONSULTANCY" },
+      { name: "Wipro", brandText: "wipro", brandColor: "#38bdf8" },
+      { name: "HCLTech", brandText: "HCLTech", brandColor: "#ffffff", accentDot: "#38bdf8" },
+      { name: "Flipkart", brandText: "Flipkart", brandColor: "#facc15" },
+      { name: "Zomato", brandText: "zomato", brandColor: "#f87171" },
+      { name: "Paytm", brandText: "Paytm", brandColor: "#38bdf8" },
     ],
   },
   {
@@ -47,16 +47,16 @@ const COMPANY_CATEGORIES = [
     companies: [
       { name: "American Express", logo: "/logo/1.png" },
       { name: "L&T Financial Services", logo: "/logo/6.png" },
-      { name: "J.P. Morgan", brandText: "J.P.Morgan", brandColor: "#1f2937", serif: true },
-      { name: "Goldman Sachs", brandText: "Goldman Sachs", brandColor: "#0f172a", serif: true },
-      { name: "Morgan Stanley", brandText: "Morgan Stanley", brandColor: "#1e293b" },
-      { name: "Barclays", brandText: "BARCLAYS", brandColor: "#00aeef" },
-      { name: "Standard Chartered", brandText: "standard chartered", brandColor: "#047857" },
-      { name: "HDFC Bank", brandText: "HDFC BANK", brandColor: "#004c8f" },
-      { name: "ICICI Bank", brandText: "ICICI Bank", brandColor: "#b45309" },
-      { name: "Axis Bank", brandText: "AXIS BANK", brandColor: "#97144d" },
-      { name: "Kotak Mahindra Bank", brandText: "kotak", brandColor: "#ed1c24" },
-      { name: "HSBC", brandText: "HSBC", brandColor: "#db0011" },
+      { name: "J.P. Morgan", brandText: "J.P.Morgan", brandColor: "#f8fafc", serif: true },
+      { name: "Goldman Sachs", brandText: "Goldman Sachs", brandColor: "#e2e8f0", serif: true },
+      { name: "Morgan Stanley", brandText: "Morgan Stanley", brandColor: "#cbd5e1" },
+      { name: "Barclays", brandText: "BARCLAYS", brandColor: "#38bdf8" },
+      { name: "Standard Chartered", brandText: "standard chartered", brandColor: "#34d399" },
+      { name: "HDFC Bank", brandText: "HDFC BANK", brandColor: "#60a5fa" },
+      { name: "ICICI Bank", brandText: "ICICI Bank", brandColor: "#fb923c" },
+      { name: "Axis Bank", brandText: "AXIS BANK", brandColor: "#f472b6" },
+      { name: "Kotak Mahindra Bank", brandText: "kotak", brandColor: "#f87171" },
+      { name: "HSBC", brandText: "HSBC", brandColor: "#f87171" },
     ],
   },
 ];
@@ -123,7 +123,7 @@ export default function TrustedCompanies() {
                   className={`${styles.brandWordmark} ${
                     company.serif ? styles.brandSerif : ""
                   } ${company.boxed ? styles.brandBoxed : ""}`}
-                  style={{ color: company.brandColor || "#0f172a" }}
+                  style={{ color: company.brandColor || "#ffffff" }}
                 >
                   {company.accentBar && (
                     <span
