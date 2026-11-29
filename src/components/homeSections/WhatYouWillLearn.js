@@ -1,6 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
 import styles from "./WhatYouWillLearn.module.css";
 
 // Single constant to limit tools displayed per card
@@ -165,46 +167,48 @@ function ToolLogo({ name }) {
   }
 }
 
-// Single source of truth for all courses in this section
+// Single source of truth for all courses in this carousel
 const COURSES = [
   {
     title: "Python for Data Science",
     description:
       "Write clean Python code for data wrangling, automation, and exploratory analysis.",
-    image: "/courseCards/1.webp",
+    image: "/whatYouLearn/python-data-science.jpg",
     tools: ["Python", "Pandas", "NumPy"],
   },
   {
     title: "Machine Learning & AI in Data Science",
     description:
       "Build, train, and evaluate predictive models using supervised and unsupervised algorithms.",
-    image: "/courseCards/3.webp",
+    image: "/whatYouLearn/ml-ai-data-science.jpg",
     tools: ["Scikit-learn", "Python", "Jupyter"],
   },
   {
     title: "Artificial Intelligence & Data Science",
     description:
       "Develop deep neural networks, NLP pipelines, and modern generative AI applications.",
-    image: "/courseCards/2.webp",
+    image: "/whatYouLearn/ai-data-science.jpg",
     tools: ["TensorFlow", "PyTorch", "Hugging Face"],
   },
   {
     title: "SQL & Big Data Analytics",
     description:
       "Query large relational databases and process distributed big data pipelines efficiently.",
-    image: "/courseCards/6.webp",
+    image: "/whatYouLearn/sql-big-data.jpg",
     tools: ["MySQL", "BigQuery", "Spark"],
   },
   {
     title: "Business Analytics Projects",
     description:
       "Transform business datasets into interactive executive dashboards and actionable insights.",
-    image: "/courseCards/7.webp",
+    image: "/whatYouLearn/business-analytics.jpg",
     tools: ["Power BI", "Tableau", "Excel"],
   },
 ];
 
 export default function WhatYouWillLearn() {
+  const swiperRef = useRef(null);
+
   return (
     <section className={styles.section}>
       <div className={styles.container}>
@@ -219,50 +223,80 @@ export default function WhatYouWillLearn() {
           </p>
         </header>
 
-        {/* Responsive Grid (3 cols desktop, 2 tablet, 1 mobile) */}
-        <div className={styles.grid}>
+        {/* Carousel Controls */}
+        <div className={styles.carouselControls}>
+          <button
+            type="button"
+            onClick={() => swiperRef.current?.slidePrev()}
+            className={styles.navBtn}
+            aria-label="Previous slide"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            onClick={() => swiperRef.current?.slideNext()}
+            className={styles.navBtn}
+            aria-label="Next slide"
+          >
+            →
+          </button>
+        </div>
+
+        {/* Responsive Carousel (3 slides desktop, 2 tablet, 1 mobile) */}
+        <Swiper
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+          }}
+          loop
+          spaceBetween={24}
+          slidesPerView={1.1}
+          breakpoints={{
+            640: { slidesPerView: 2, spaceBetween: 20 },
+            1024: { slidesPerView: 3, spaceBetween: 24 },
+          }}
+          className={styles.swiperContainer}
+        >
           {COURSES.map((course, idx) => {
             const visibleTools = course.tools.slice(0, MAX_TOOLS);
             const badgeNumber = String(idx + 1).padStart(2, "0");
 
             return (
-              <article
-                key={course.title}
-                className={styles.card}
-                tabIndex={0}
-              >
-                {/* Top 16:9 Image Area (no text except top-left glass number badge) */}
-                <div className={styles.imageWrapper}>
-                  <img
-                    src={course.image}
-                    alt={course.title}
-                    className={styles.image}
-                    loading="lazy"
-                  />
-                  <span className={styles.numberBadge}>{badgeNumber}</span>
-                </div>
-
-                {/* Card Content */}
-                <div className={styles.cardBody}>
-                  <h3 className={styles.cardTitle}>{course.title}</h3>
-                  <p className={styles.cardDescription}>{course.description}</p>
-
-                  {/* Bottom 3 Light Tool Tiles */}
-                  <div className={styles.toolsGrid}>
-                    {visibleTools.map((tool) => (
-                      <div key={tool} className={styles.toolTile}>
-                        <div className={styles.toolIconBox}>
-                          <ToolLogo name={tool} />
-                        </div>
-                        <span className={styles.toolName}>{tool}</span>
-                      </div>
-                    ))}
+              <SwiperSlide key={course.title} className={styles.slideItem}>
+                <article className={styles.card} tabIndex={0}>
+                  {/* Top 16:9 Image Area */}
+                  <div className={styles.imageWrapper}>
+                    <img
+                      src={course.image}
+                      alt={course.title}
+                      className={styles.image}
+                      loading="lazy"
+                    />
+                    <span className={styles.numberBadge}>{badgeNumber}</span>
                   </div>
-                </div>
-              </article>
+
+                  {/* Card Content */}
+                  <div className={styles.cardBody}>
+                    <h3 className={styles.cardTitle}>{course.title}</h3>
+                    <p className={styles.cardDescription}>{course.description}</p>
+
+                    {/* Bottom 3 Light Tool Tiles */}
+                    <div className={styles.toolsGrid}>
+                      {visibleTools.map((tool) => (
+                        <div key={tool} className={styles.toolTile}>
+                          <div className={styles.toolIconBox}>
+                            <ToolLogo name={tool} />
+                          </div>
+                          <span className={styles.toolName}>{tool}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              </SwiperSlide>
             );
           })}
-        </div>
+        </Swiper>
       </div>
     </section>
   );

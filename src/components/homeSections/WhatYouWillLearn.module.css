@@ -7,6 +7,7 @@
     radial-gradient(ellipse 60% 45% at 15% 15%, rgba(47, 184, 255, 0.12) 0%, transparent 55%),
     radial-gradient(ellipse 50% 40% at 85% 85%, rgba(59, 107, 255, 0.12) 0%, transparent 55%);
   position: relative;
+  overflow: hidden;
 }
 
 .container {
@@ -14,7 +15,7 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 24px;
 }
 
 /* CENTERED HEADER */
@@ -48,12 +49,49 @@
   line-height: 1.5;
 }
 
-/* RESPONSIVE GRID: 3 desktop, 2 tablet, 1 mobile */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  align-items: stretch;
+/* CAROUSEL CONTROLS */
+.carouselControls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.navBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(11, 20, 37, 0.9);
+  border: 1px solid rgba(47, 184, 255, 0.35);
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.navBtn:hover {
+  background: linear-gradient(135deg, #2fb8ff, #3b6bff);
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+.navBtn:focus-visible {
+  outline: 2px solid #2fb8ff;
+  outline-offset: 2px;
+}
+
+/* SWIPER CONTAINER */
+.swiperContainer {
+  width: 100%;
+  padding: 6px 2px 14px;
+}
+
+.slideItem {
+  height: auto !important;
+  display: flex !important;
 }
 
 /* DARK GRADIENT CARD */
@@ -61,6 +99,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
   height: 100%;
   border-radius: 20px;
   background: linear-gradient(165deg, #0b1425 0%, #070d19 100%);
@@ -221,20 +260,12 @@
   max-width: 100%;
 }
 
-/* RESPONSIVE BREAKPOINTS */
-@media (max-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 640px) {
   .section {
     padding: 52px 16px;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
+  .carouselControls {
+    justify-content: center;
   }
 }
