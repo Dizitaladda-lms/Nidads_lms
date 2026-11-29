@@ -23,9 +23,9 @@ import CourseSection2 from "../components/CourseSection/CourseSection2";
 import { buildMeta } from "@/lib/seo";
 
 const _baseMeta = buildMeta({
-  title: "Data Science & Analytics Course | Learn & Get Hired",
+  title: "Data Science & Analytics Institute in Delhi | NIDADS",
   description:
-    "Master Data Science & Data Analytics with hands-on projects. Learn Python, ML & SQL from experts. Job-ready in weeks. Enroll now — limited seats!",
+    "Learn Data Science, Analytics and AI at NIDADS, Delhi. Explore Python, SQL, Power BI, machine learning, practical projects and expert-led training.",
   path: "/",
   keywords: [
     "Data Science and Data Analytics Course",
@@ -47,7 +47,7 @@ const _baseMeta = buildMeta({
 export const metadata = {
   ..._baseMeta,
   title: {
-    absolute: "Data Science & Analytics Course | Learn & Get Hired",
+    absolute: "Data Science & Analytics Institute in Delhi | NIDADS",
   },
 };
 

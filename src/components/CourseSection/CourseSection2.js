@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Link from "next/link";
 import styles from "./CourseSection2.module.css";
 import { courses } from "@/data/courses";
+import CourseCard from "./CourseCard";
 
 export default function CourseSection2() {
   const [search, setSearch] = useState("");
@@ -146,61 +146,7 @@ export default function CourseSection2() {
           {/* Cards */}
           <div className={styles.grid}>
             {(showAll ? filteredCourses : filteredCourses.slice(0, 6)).map(course => (
-              <div
-                key={course.id}
-                className={styles.courseCard}
-              >
-                {/* Image */}
-                <div className={styles.cardImage}>
-                  <img src={course.image} alt={course.title} />
-
-                  {course.level === "diploma" && (
-                    <span className={styles.bestseller}>BESTSELLER</span>
-                  )}
-
-                  <div className={styles.techIcons}>
-                    <span>AI</span>
-                    <span>Data</span>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className={styles.cardBody}>
-                  <h3>{course.title}</h3>
-                  <p className={styles.provider}>NIDADS Academy</p>
-
-                  <div className={styles.metaRow}>
-                    <span className={styles.rating}>★ {course.rating}</span>
-                    <span className={styles.students}>
-                      ({course.students.toLocaleString()})
-                    </span>
-                    <span className={styles.duration}>{course.duration}</span>
-                  </div>
-
-                  {/* ── Dual action buttons ── */}
-                  <div className={styles.btnRow}>
-                    {/* Read More → course detail page */}
-                    <Link
-                      href={`/course/${course.slug}`}
-                      className={styles.readMoreBtn}
-                    >
-                      Read More
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-                        <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </Link>
-
-                    {/* Enroll Now → opens enquiry popup */}
-                    <button
-                      className={styles.enrollBtn}
-                      type="button"
-                      onClick={() => window.dispatchEvent(new Event("openEnquiryPopup"))}
-                    >
-                      Enroll Now
-                    </button>
-                  </div>
-                </div>
-              </div>
+              <CourseCard key={course.id} course={course} />
             ))}
           </div>
 
