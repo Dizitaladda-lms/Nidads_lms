@@ -1,0 +1,185 @@
+.section {
+  width: 100%;
+  padding: 56px 20px;
+  background-color: #ffffff;
+  border-top: 1px solid #D6E4F7;
+  border-bottom: 1px solid #D6E4F7;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.topPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #EAF3FF;
+  border: 1px solid #D6E4F7;
+  color: #2563EB;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pillDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(24px, 3.5vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0B1B3A;
+}
+
+.accent {
+  color: #2563EB;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.98rem;
+  color: #475569;
+}
+
+.avgNum {
+  color: #2563EB;
+  font-weight: 700;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #D6E4F7;
+  border-radius: 16px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.07);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #93C5FD;
+  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.13);
+}
+
+.iconBox {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #D6E4F7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  box-shadow: 0 4px 12px rgba(11, 27, 58, 0.06);
+}
+
+.iconGreen {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+.iconOrange {
+  background: #f97316;
+  border-color: #f97316;
+}
+
+.iconEmerald {
+  background: #059669;
+  border-color: #059669;
+}
+
+.iconBlue {
+  background: #2563EB;
+  border-color: #2563EB;
+}
+
+.iconSvg {
+  width: 24px;
+  height: 24px;
+}
+
+.cdText {
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.platformName {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #0B1B3A;
+}
+
+.ratingValue {
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0B1B3A;
+  line-height: 1.2;
+}
+
+.outOf {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.stars {
+  color: #f59e0b;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+}
+
+.reviewsText {
+  font-size: 0.78rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  .cardsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .cardsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}

@@ -211,7 +211,11 @@ function ToolIcon({ tool }) {
 export default function CourseCard({ course }) {
   const visibleTools = normalizeTools(course).slice(0, MAX_TOOLS);
   const academy = course.academy || "NIDADS Academy";
-  const reviewsCount = (course.reviews ?? course.students ?? 0).toLocaleString();
+  const numericReviews =
+    typeof course.reviews === "number"
+      ? course.reviews
+      : course.students ?? (Array.isArray(course.reviews) ? course.reviews.length : 0);
+  const reviewsCount = numericReviews.toLocaleString();
 
   return (
     <article className={styles.card}>

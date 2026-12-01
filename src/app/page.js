@@ -3,6 +3,7 @@ import GallerySection from "@/components/homeSections/gallerySection";
 import Hero8 from "@/components/homeSections/Hero8";
 import Hero9 from "@/components/homeSections/Hero9";
 import HomeSection1 from "@/components/homeSections/homeSection1";
+import PlatformRatings from "@/components/homeSections/PlatformRatings";
 import HomeSection2 from "@/components/homeSections/homeSection2";
 import TrustedCompanies from "@/components/homeSections/TrustedCompanies";
 import WhyLearnWithNidads from "@/components/homeSections/WhyLearnWithNidads";
@@ -115,6 +116,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collegeOrUniversitySchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <HomeSection1 />
+      <PlatformRatings />
       <HomeSection2 />
       <TrustedCompanies />
       <WhyLearnWithNidads />
