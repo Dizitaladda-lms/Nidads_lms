@@ -95,7 +95,41 @@
 
 .socials {
   display: flex;
-  gap: 20px;
+  align-items: center;
+  gap: 12px;
+}
+
+.socialIconBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.socialIconBtn:hover {
+  transform: translateY(-2px);
+}
+
+.youtubeBtn:hover {
+  background-color: #ff0000;
+  border-color: #ff0000;
+}
+
+.instagramBtn:hover {
+  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+  border-color: transparent;
+}
+
+.linkedinBtn:hover {
+  background-color: #0a66c2;
+  border-color: #0a66c2;
 }
 
 .socials a {

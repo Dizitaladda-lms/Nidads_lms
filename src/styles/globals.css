@@ -100,15 +100,42 @@ body[data-site-theme="light"]:not(:has(.blog-page)) nav button {
   color: var(--navy);
 }
 
-body[data-site-theme="light"]:not(:has(.blog-page)) nav [class*="megaMenu"] {
+body[data-site-theme="light"]:not(:has(.blog-page)) nav [class*="__megaMenu"] {
   background: rgba(255, 255, 255, 0.98) !important;
   border: 1px solid var(--line) !important;
   box-shadow: 0 20px 44px rgba(11, 27, 58, 0.12) !important;
   color: var(--navy) !important;
 }
 
-body[data-site-theme="light"]:not(:has(.blog-page)) nav [class*="megaMenu"] * {
+body[data-site-theme="light"]:not(:has(.blog-page)) nav [class*="__megaMenu"] * {
   color: var(--navy);
+}
+
+body[data-site-theme="light"]:not(:has(.blog-page)) nav :is(
+  [class*="__promoCard"],
+  [class*="__uniCoursesCol"],
+  [class*="__whoCard"]
+) {
+  background: var(--lb) !important;
+  border: 1px solid var(--line) !important;
+}
+
+body[data-site-theme="light"]:not(:has(.blog-page)) nav :is(
+  [class*="__uniCourseCard"],
+  [class*="__uniItemBtn"]
+) {
+  background: #ffffff !important;
+  border: 1px solid var(--line) !important;
+}
+
+body[data-site-theme="light"]:not(:has(.blog-page)) nav :is(
+  [class*="__promoBtn"],
+  [class*="__viewAllUnisBtn"],
+  [class*="__whoCtaBtn"]
+) {
+  background: var(--blue) !important;
+  color: #ffffff !important;
+  border: none !important;
 }
 
 body[data-site-theme="light"]:not(:has(.blog-page)) nav [class*="logo"] img {
@@ -173,59 +200,75 @@ body[data-site-theme="light"]:not(:has(.blog-page)) section[class]:not(:first-of
 }
 
 body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(
-  [class*="_card__"],
-  [class*="_Card__"],
-  [class*="_panel__"],
-  [class*="_Panel__"],
-  [class*="_courseCard__"],
-  [class*="_statCard__"],
-  [class*="_mentorCard__"],
-  [class*="_spotlightBanner__"],
-  [class*="_banner__"],
-  [class*="_box__"]
+  [class$="__card"],
+  [class$="__bigCard"],
+  [class$="__smallCard"],
+  [class$="__mainCard"],
+  [class$="__courseCard"],
+  [class$="__statCard"],
+  [class$="__mentorCard"],
+  [class$="__spotlightBanner"],
+  [class$="__trustBar"],
+  [class$="__infoItem"],
+  [class$="__descriptionBox"],
+  [class$="__videoCard"],
+  [class*="__card "]
 ) {
   background-color: #ffffff !important;
   background-image: none !important;
-  border-color: var(--line) !important;
+  border: 1px solid var(--line) !important;
   box-shadow: 0 10px 28px rgba(37, 99, 235, 0.08) !important;
 }
 
+/* Never put nested card shadows on inner containers */
 body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(
-  [class*="_cardBody__"],
-  [class*="_cardHeader__"],
-  [class*="_cardContent__"],
-  [class*="_cardBio__"],
-  [class*="_cardDesc__"],
-  [class*="_cardDescription__"],
-  [class*="_cardTitle__"],
-  [class*="_cardVisual__"]
+  [class$="__cardBody"],
+  [class$="__cardHeader"],
+  [class$="__cardContent"],
+  [class$="__cardInner"],
+  [class$="__cardBio"],
+  [class$="__cardDesc"],
+  [class$="__cardDescription"],
+  [class$="__cardTitle"],
+  [class$="__cardVisual"],
+  [class$="__cardHead"],
+  [class$="__cardText"],
+  [class$="__cardTop"]
 ) {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
 }
 
-body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(
-  [class*="_badge__"],
-  [class*="_Badge__"],
-  [class*="_pill__"],
-  [class*="_Pill__"],
-  [class*="_tag__"],
-  [class*="_Tag__"],
-  [class*="_spotlightBadge__"],
-  [class*="_cred__"]
+/* Hide dark gradient fade overlays on testimonials & video sections */
+body[data-site-theme="light"]:not(:has(.blog-page)) :is(
+  [class*="__testimonialsWrapper"]::before,
+  [class*="__testimonialsWrapper"]::after
 ) {
-  background-color: var(--lb2) !important;
-  color: var(--blue) !important;
-  border-color: var(--line) !important;
+  display: none !important;
 }
 
+/* Badges, Chips, Pills */
 body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(
-  [class*="_primary__"],
-  [class*="_Primary__"],
-  [class*="_enrollBtn__"],
-  [class*="_playActionBtn__"],
-  [class*="_ctaButton__"],
+  [class$="__badge"],
+  [class$="__pill"],
+  [class$="__tag"],
+  [class$="__chip"],
+  [class$="__spotlightBadge"],
+  [class$="__trackBadge"],
+  [class$="__ratingBadge"]
+) {
+  background-color: var(--lb2) !important;
+  color: var(--blue-d) !important;
+  border: 1px solid var(--line) !important;
+}
+
+/* Primary Buttons */
+body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(
+  [class$="__primary"],
+  [class$="__enrollBtn"],
+  [class$="__playActionBtn"],
+  [class$="__ctaButton"],
   button[type="submit"]
 ) {
   background: var(--blue) !important;
@@ -233,15 +276,46 @@ body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(
   border-color: var(--blue) !important;
 }
 
+/* Secondary / Ghost / Nav Buttons */
 body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(
-  [class*="_secondary__"],
-  [class*="_Secondary__"],
-  [class*="_clearBtn__"],
-  [class*="_showMoreWrapper__"] button
+  [class$="__secondary"],
+  [class$="__clearBtn"],
+  [class$="__controlBtn"],
+  [class$="__demoBtn"],
+  [class*="__showMoreWrapper"] button
 ) {
   background: #ffffff !important;
   color: var(--navy) !important;
   border: 1px solid var(--line) !important;
+}
+
+/* Fix faded text inside dark-originated components (Sidebar, Tables, Calendar, Testimonials, TrustBar) */
+body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(
+  [class$="__toggleLabelText"],
+  [class$="__monthLabel"],
+  [class$="__cell"]:not([class*="__selected"]):not([class*="__past"]),
+  [class$="__trustItem"],
+  [class$="__name"],
+  [class$="__value"],
+  [class$="__text"],
+  [class*="__table"] span
+) {
+  color: var(--navy) !important;
+}
+
+body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(
+  [class$="__role"],
+  [class$="__label"],
+  [class$="__subtext"],
+  [class$="__subtitle"]
+) {
+  color: var(--slate) !important;
+}
+
+/* Fix newsection student photo caption background */
+body[data-site-theme="light"]:not(:has(.blog-page)) [class*="__testimonials"] [class$="__cardContent"] {
+  background: #ffffff !important;
+  padding: 16px !important;
 }
 
 body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(input, textarea, select) {
