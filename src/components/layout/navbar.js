@@ -687,16 +687,17 @@ export default function Navbar() {
         onClick={handleOpenEnquiry}
         className={Style.desktopOnly}
         style={{
-          backgroundColor: "#fff",
-          padding: "8px 18px",
-          borderRadius: "6px",
-          fontWeight: "700",
-          color: "#000",
+          backgroundColor: "#2563EB",
+          padding: "9px 18px",
+          borderRadius: "10px",
+          fontWeight: "600",
+          color: "#ffffff",
           marginLeft: "1rem",
           border: "none",
           cursor: "pointer",
           font: "inherit",
-          fontSize: "0.95rem",
+          fontSize: "0.92rem",
+          boxShadow: "0 6px 18px rgba(37, 99, 235, 0.25)",
           transition: "transform 0.15s ease, background 0.15s ease",
         }}
       >

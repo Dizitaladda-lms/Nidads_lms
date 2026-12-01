@@ -116,8 +116,8 @@ function ToolIcon({ tool }) {
     );
   }
 
-  // Power BI
-  if (key.includes("power bi") || key.includes("dax")) {
+  // Power BI / Dashboards
+  if (key.includes("power bi") || key.includes("dax") || key.includes("dashboard")) {
     return (
       <svg viewBox="0 0 24 24" className={styles.toolIcon} aria-hidden="true">
         <rect x="4" y="13" width="3.5" height="8" rx="1" fill="#F2C811" />
