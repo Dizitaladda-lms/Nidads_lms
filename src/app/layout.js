@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Jost, Plus_Jakarta_Sans } from "next/font/google";
+import { Geist, Geist_Mono, Jost, Plus_Jakarta_Sans, Inter } from "next/font/google";
 import Script from "next/script";
 import "../styles/globals.css";
 import Navbar from "@/components/layout/navbar";
@@ -27,6 +27,12 @@ const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata = {
@@ -142,7 +148,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </head>
       <body
         data-site-theme="dark"
-        className={`${geistSans.variable} ${geistMono.variable} ${jost.variable} ${plusJakarta.variable} app-shell`}
+        className={`${geistSans.variable} ${geistMono.variable} ${jost.variable} ${plusJakarta.variable} ${inter.variable} app-shell`}
         suppressHydrationWarning
       >
         {/* Google Tag Manager (noscript) */}

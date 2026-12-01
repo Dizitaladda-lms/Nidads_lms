@@ -172,7 +172,7 @@ export default function Navbar() {
     setMobileAccordion(null);
   }
 
-  if (pathname?.startsWith("/admin")) {
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/light-home")) {
     return null;
   }
 

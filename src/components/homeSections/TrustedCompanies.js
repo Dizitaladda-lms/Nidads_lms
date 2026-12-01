@@ -59,6 +59,24 @@ const COMPANY_CATEGORIES = [
       { name: "HSBC", brandText: "HSBC", brandColor: "#f87171" },
     ],
   },
+  {
+    id: "government",
+    label: "Government Companies",
+    companies: [
+      { name: "National Informatics Centre (NIC)", brandText: "NIC", brandColor: "#38bdf8", subText: "GOVT OF INDIA • DATA & IT" },
+      { name: "ISRO", brandText: "ISRO", brandColor: "#fb923c", subText: "SPACE & SATELLITE DATA" },
+      { name: "DRDO", brandText: "DRDO", brandColor: "#60a5fa", subText: "AI & DEFENCE ANALYTICS" },
+      { name: "C-DAC", brandText: "C-DAC", brandColor: "#38bdf8", subText: "SUPERCOMPUTING & AI" },
+      { name: "NITI Aayog", brandText: "NITI Aayog", brandColor: "#34d399", subText: "NATIONAL DATA PLATFORM" },
+      { name: "Reserve Bank of India (RBI)", brandText: "RBI", brandColor: "#facc15", subText: "FINANCIAL DATA & ANALYTICS" },
+      { name: "SEBI", brandText: "SEBI", brandColor: "#60a5fa", subText: "MARKET DATA SURVEILLANCE" },
+      { name: "NPCI", brandText: "NPCI", brandColor: "#38bdf8", subText: "UPI & PAYMENTS ANALYTICS" },
+      { name: "UIDAI (Aadhaar)", brandText: "UIDAI", brandColor: "#f87171", subText: "BIG DATA & BIOMETRICS" },
+      { name: "ONGC", brandText: "ONGC", brandColor: "#fb923c", subText: "ENERGY DATA & ANALYTICS" },
+      { name: "NTPC", brandText: "NTPC", brandColor: "#38bdf8", subText: "SMART GRID ANALYTICS" },
+      { name: "BHEL", brandText: "BHEL", brandColor: "#60a5fa", subText: "INDUSTRIAL ANALYTICS" },
+    ],
+  },
 ];
 
 export default function TrustedCompanies() {
@@ -82,7 +100,7 @@ export default function TrustedCompanies() {
           </p>
         </div>
 
-        {/* 3-CATEGORY FILTER TABS */}
+        {/* 4-CATEGORY FILTER TABS */}
         <div className={styles.tabsWrapper} role="tablist" aria-label="Company categories">
           {COMPANY_CATEGORIES.map((category) => {
             const isActive = category.id === activeTab;
@@ -112,11 +130,11 @@ export default function TrustedCompanies() {
                   src={company.logo}
                   alt={company.name}
                   className={styles.logo}
-                  width={130}
-                  height={48}
+                  width={185}
+                  height={64}
                   loading="lazy"
-                  sizes="130px"
-                  quality={80}
+                  sizes="185px"
+                  quality={85}
                 />
               ) : (
                 <div

@@ -1,10 +1,15 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import styles from "./FloatingContactButtons.module.css";
 
 const DEFAULT_PHONE_E164 = "+919205436796";
 
 export default function FloatingContactButtons({ phoneE164 = DEFAULT_PHONE_E164 }) {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/light-home")) {
+    return null;
+  }
   const digits = String(phoneE164).replace(/\D/g, "");
   const whatsappHref = `https://wa.me/${digits}`;
   const phoneHref = `tel:${phoneE164}`;
