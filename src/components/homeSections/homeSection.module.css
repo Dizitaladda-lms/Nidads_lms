@@ -1,5 +1,5 @@
 /* ===============================
-   ROOT HERO / BANNER
+   ROOT HERO / BANNER (LIGHT THEME + MOVING GRID)
 ================================ */
 .BannerContainer {
   position: relative;
@@ -9,15 +9,50 @@
   padding-top: 104px;
   padding-bottom: 52px;
   overflow: hidden;
-  background-color: #000;
+  isolation: isolate;
+  background: linear-gradient(180deg, #F3F8FF, #ffffff);
   display: flex;
   align-items: center;
+}
 
+/* Seamless 48px Moving Grid Layer */
+.BannerContainer::before {
+  content: "";
+  position: absolute;
+  inset: -48px;
+  z-index: -2;
   background-image:
-    radial-gradient(circle 500px at 12% 32%, rgba(80, 180, 255, 0.22) 0, rgba(80, 180, 255, 0) 80%),
-    radial-gradient(circle 300px at 78% 18%, rgba(36, 80, 255, 0.18) 0, rgba(36, 80, 255, 0) 80%),
-    radial-gradient(circle 700px at 60% 85%, rgba(0, 255, 255, 0.13) 0, rgba(0, 255, 255, 0) 80%);
-  background-blend-mode: lighten;
+    linear-gradient(to right, rgba(37, 99, 235, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.13) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: drift 14s linear infinite;
+}
+
+/* Soft Radial Fade + Sky Glow Overlay */
+.BannerContainer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 25% 45%, rgba(255, 255, 255, 0.92) 0%, transparent 65%),
+    radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.18) 0%, transparent 45%);
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(48px, 48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .BannerContainer::before {
+    animation: none;
+  }
 }
 
 /* ===============================
@@ -81,23 +116,21 @@
 }
 
 .heading {
-  color: #ffffff;
+  color: #0B1B3A;
   font-size: clamp(2.1rem, 3.6vw, 3.6rem);
   line-height: 1.15;
   margin-bottom: 1.15rem;
   font-weight: 800;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
 }
 
 .description {
   font-size: 1.03rem;
   line-height: 1.6;
-  color: #e2e8f0;
+  color: #475569;
   margin-bottom: 1.4rem;
   max-width: 640px;
   width: 100%;
-  font-family: Arial, Helvetica, sans-serif;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
 }
 
 .spanButton {
@@ -111,10 +144,9 @@
 .mode {
   padding: 5px 15px;
   border-radius: 20px;
-  border: 2px solid #38b6ff;
-  color: #ffffff;
-  background: rgba(56, 182, 255, 0.15);
-  backdrop-filter: blur(20px);
+  border: 1px solid #D6E4F7;
+  color: #2563EB;
+  background: #DBEAFE;
   font-weight: 600;
   font-size: 0.85rem;
 }
@@ -131,49 +163,44 @@
 }
 
 .exploreBtn {
-  padding: 0.65rem 1.25rem;
-  font-weight: 700;
-  border-radius: 8px;
+  padding: 0.7rem 1.35rem;
+  font-weight: 600;
+  border-radius: 10px;
   border: none;
-  background: #ffffff;
-  color: #000000;
+  background: #2563EB;
+  color: #ffffff;
   cursor: pointer;
   font-size: 0.95rem;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-  box-shadow: 0 4px 16px rgba(56, 182, 255, 0.3);
+  transition: background 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
 }
 
 .exploreBtn:hover {
-  background: #38b6ff;
-  color: #000000;
+  background: #1D4ED8;
+  color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(56, 182, 255, 0.5);
 }
 
 .careerBtn {
-  padding: 0.65rem 1.25rem;
-  font-weight: 700;
-  border-radius: 8px;
-  border: 2px solid #ffffff;
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  padding: 0.7rem 1.35rem;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid #D6E4F7;
+  background: #ffffff;
+  color: #0B1B3A;
   cursor: pointer;
   font-size: 0.95rem;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-  backdrop-filter: blur(20px);
-  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.15);
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .careerBtn:hover {
-  background: #38b6ff;
-  color: #000000;
-  border-color: #38b6ff;
+  border-color: #2563EB;
+  color: #2563EB;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(56, 182, 255, 0.5);
 }
 
 /* ===============================
@@ -213,8 +240,8 @@
 
 .statText {
   font-size: 0.92rem;
-  color: #b3e0ff;
-  font-weight: 500;
+  color: #0B1B3A;
+  font-weight: 600;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -283,7 +310,7 @@
 
 .statLabel {
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.78);
+  color: #475569;
   letter-spacing: 0.04em;
   line-height: 1.1;
 }
@@ -291,7 +318,7 @@
 .statValue {
   font-size: 15px;
   font-weight: 700;
-  color: #ffffff;
+  color: #0B1B3A;
   line-height: 1.1;
 }
 
@@ -307,14 +334,11 @@
 .heroFormCard {
   width: 100%;
   max-width: 460px;
-  background: rgba(10, 15, 28, 0.94);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(56, 182, 255, 0.28);
+  background: #ffffff;
+  border: 1px solid #D6E4F7;
   border-radius: 18px;
   padding: 24px 24px 22px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75),
-              0 0 36px rgba(56, 182, 255, 0.12);
+  box-shadow: 0 20px 44px rgba(37, 99, 235, 0.12);
 }
 
 .heroFormHeader {
@@ -339,14 +363,14 @@
 .heroFormTitle {
   font-size: 1.45rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #0B1B3A;
   margin: 0 0 4px 0;
   line-height: 1.25;
 }
 
 .heroFormSubtitle {
   font-size: 0.84rem;
-  color: #94a3b8;
+  color: #475569;
   margin: 0 0 10px 0;
 }
 
@@ -399,7 +423,7 @@
 .heroLabel {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #e2e8f0;
+  color: #0B1B3A;
 }
 
 .reqStar {
@@ -503,19 +527,20 @@
   width: 100%;
   height: 44px;
   border: none;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #38b6ff 0%, #2563eb 100%);
+  border-radius: 10px;
+  background: #2563EB;
   color: #ffffff;
   font-size: 0.94rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
 }
 
 .heroSubmitBtn:hover:not(:disabled) {
+  background: #1D4ED8;
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(56, 182, 255, 0.45);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
 }
 
 .heroSubmitBtn:disabled {

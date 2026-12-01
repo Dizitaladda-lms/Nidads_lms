@@ -150,7 +150,7 @@ export default function Navbar() {
       } catch {
         /* ignore */
       }
-      document.body.setAttribute("data-site-theme", "dark");
+      document.body.setAttribute("data-site-theme", "light");
     }
   }, []);
 
@@ -172,11 +172,7 @@ export default function Navbar() {
     setMobileAccordion(null);
   }
 
-  if (
-    pathname === "/" ||
-    pathname?.startsWith("/admin") ||
-    pathname?.startsWith("/light-home")
-  ) {
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/light-home")) {
     return null;
   }
 

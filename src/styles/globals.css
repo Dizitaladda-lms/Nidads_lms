@@ -3,19 +3,30 @@
    ===================================================== */
 
 :root {
+  --blue: #2563EB;
+  --blue-d: #1D4ED8;
+  --navy: #0B1B3A;
+  --sky: #38BDF8;
+  --lb: #EAF3FF;
+  --lb2: #DBEAFE;
+  --slate: #475569;
+  --line: #D6E4F7;
+  --bg: #FFFFFF;
+  --grid: rgba(37, 99, 235, 0.13);
+
   --color-bg: #ffffff;
-  --color-surface: #f4f7fb;
-  --color-border: rgba(30, 64, 100, 0.16);
-  --color-text: #172b45;
-  --color-muted: #5c6e82;
-  --color-accent: #38b6ff;
-  --color-accent-strong: #2450ff;
+  --color-surface: #EAF3FF;
+  --color-border: #D6E4F7;
+  --color-text: #0B1B3A;
+  --color-muted: #475569;
+  --color-accent: #2563EB;
+  --color-accent-strong: #1D4ED8;
   --color-danger: #dc2626;
-  --color-blue-glow: rgba(56, 182, 255, 0.22);
+  --color-blue-glow: rgba(56, 189, 248, 0.22);
   --radius-md: 0.75rem;
   --radius-lg: 1.5rem;
-  --shadow-card: 0 10px 32px rgba(20, 45, 75, 0.12);
-  --shadow-glow: 0 0 32px rgba(56, 182, 255, 0.12);
+  --shadow-card: 0 10px 32px rgba(37, 99, 235, 0.08);
+  --shadow-glow: 0 0 32px rgba(56, 189, 248, 0.16);
 }
 
 body[data-site-theme="dark"] {
@@ -72,42 +83,88 @@ body[data-site-theme="light"]::before {
 }
 
 body[data-site-theme="light"] .app-shell {
-  background: #fff;
+  background: var(--bg);
 }
 
 body[data-site-theme="light"]:not(:has(.blog-page)) nav {
-  background: rgba(255, 255, 255, 0.94);
-  color: #172b45;
-  box-shadow: 0 1px 12px rgba(20, 45, 75, 0.1);
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: var(--navy) !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: 0 2px 16px rgba(11, 27, 58, 0.06) !important;
 }
 
 body[data-site-theme="light"]:not(:has(.blog-page)) nav a,
-body[data-site-theme="light"]:not(:has(.blog-page)) nav button:not(.site-theme-toggle) {
-  color: #172b45;
+body[data-site-theme="light"]:not(:has(.blog-page)) nav button {
+  color: var(--navy);
 }
 
-body[data-site-theme="light"]:not(:has(.blog-page)) section[class] {
-  background-color: #fff !important;
+body[data-site-theme="light"]:not(:has(.blog-page)) nav [class*="megaMenu"] {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 20px 44px rgba(11, 27, 58, 0.12) !important;
+  color: var(--navy) !important;
+}
+
+body[data-site-theme="light"]:not(:has(.blog-page)) nav [class*="megaMenu"] * {
+  color: var(--navy);
+}
+
+body[data-site-theme="light"]:not(:has(.blog-page)) nav [class*="logo"] img {
+  filter: brightness(0) saturate(100%) invert(12%) sepia(56%) saturate(2600%) hue-rotate(210deg) brightness(92%);
+}
+
+body[data-site-theme="light"]:not(:has(.blog-page)) section[class]:not(:first-of-type) {
+  background-color: var(--bg) !important;
   background-image: none !important;
-  color: #172b45 !important;
+  color: var(--slate) !important;
 }
 
-body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(h1, h2, h3, h4, p, li, label, small, blockquote) {
-  color: #172b45 !important;
+body[data-site-theme="light"]:not(:has(.blog-page)) section[class]:not(:first-of-type):nth-of-type(even) {
+  background-color: var(--lb) !important;
+}
+
+body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(h1, h2, h3, h4) {
+  color: var(--navy) !important;
+  text-shadow: none !important;
+}
+
+body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(p, li, label, small, blockquote) {
+  color: var(--slate) !important;
+  text-shadow: none !important;
 }
 
 body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(
   [class*="card"], [class*="Card"], [class*="panel"], [class*="Panel"]
 ) {
-  background-color: #f6f9fc !important;
-  border-color: rgba(30, 64, 100, 0.14) !important;
-  box-shadow: 0 8px 24px rgba(20, 45, 75, 0.08) !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.08) !important;
 }
 
 body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(input, textarea, select) {
-  background: #fff !important;
-  color: #172b45 !important;
-  border-color: rgba(30, 64, 100, 0.25) !important;
+  background: #ffffff !important;
+  color: var(--navy) !important;
+  border: 1px solid var(--line) !important;
+}
+
+body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(input, textarea, select):focus {
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25) !important;
+}
+
+body[data-site-theme="light"]:not(:has(.blog-page)) footer {
+  background: var(--navy) !important;
+  color: #94a3b8 !important;
+}
+
+body[data-site-theme="light"]:not(:has(.blog-page)) footer h4 {
+  color: #ffffff !important;
+}
+
+body[data-site-theme="light"]:not(:has(.blog-page)) footer a,
+body[data-site-theme="light"]:not(:has(.blog-page)) footer p {
+  color: #cbd5e1 !important;
 }
 
 .site-theme-toggle {

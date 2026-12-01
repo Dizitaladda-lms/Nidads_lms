@@ -1,4 +1,25 @@
-import LightHomeClient from "@/app/light-home/LightHomeClient";
+import CareerPrograms from "@/components/homeSections/CareerPrograms";
+import GallerySection from "@/components/homeSections/gallerySection";
+import Hero8 from "@/components/homeSections/Hero8";
+import Hero9 from "@/components/homeSections/Hero9";
+import HomeSection1 from "@/components/homeSections/homeSection1";
+import HomeSection2 from "@/components/homeSections/homeSection2";
+import TrustedCompanies from "@/components/homeSections/TrustedCompanies";
+import WhyLearnWithNidads from "@/components/homeSections/WhyLearnWithNidads";
+import ExpertMentors from "@/components/homeSections/ExpertMentors";
+import WhatYouWillLearn from "@/components/homeSections/WhatYouWillLearn";
+import NewSection from "@/components/homeSections/placement";
+import TechStackMarquee from "@/components/homeSections/TechStackMarquee";
+
+import Videostest from "@/components/homeSections/videostest";
+// import CourseCardsSection from "@/components/homeSections/CourseCardsSection";
+import ProjectComparison from "@/components/homeSections/ProjectComparison";
+import ProjectsShowcase from "@/components/homeSections/ProjectShowcase";
+import PostGraduationProgram from "@/components/homeSections/PostGraduationProgram";
+import CertificateSection from "@/components/homeSections/CertificateSection";
+import FormEnd from "@/components/homeSections/formend.jsx";
+import VideoTestimonials from "@/components/homeSections/VideoTestimonials";
+import CourseSection2 from "../components/CourseSection/CourseSection2";
 import { buildMeta } from "@/lib/seo";
 
 const _baseMeta = buildMeta({
@@ -93,7 +114,28 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collegeOrUniversitySchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <LightHomeClient />
+      <HomeSection1 />
+      <HomeSection2 />
+      <TrustedCompanies />
+      <WhyLearnWithNidads />
+      <ExpertMentors />
+      <WhatYouWillLearn />
+      <TechStackMarquee />
+      <CourseSection2 />
+      {/* <CourseCardsSection/> */}
+      <NewSection />
+      <CareerPrograms />
+      <ProjectComparison />
+      <ProjectsShowcase />
+      <CertificateSection />
+      <PostGraduationProgram />
+      <GallerySection />
+      <Videostest />
+
+      <Hero9 />
+      <VideoTestimonials />
+      <FormEnd />
+      <Hero8 />
     </>
   );
 }

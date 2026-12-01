@@ -147,7 +147,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <link rel="preconnect" href="https://nidads.com" />
       </head>
       <body
-        data-site-theme="dark"
+        data-site-theme="light"
         className={`${geistSans.variable} ${geistMono.variable} ${jost.variable} ${plusJakarta.variable} ${inter.variable} app-shell`}
         suppressHydrationWarning
       >

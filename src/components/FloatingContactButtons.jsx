@@ -7,11 +7,7 @@ const DEFAULT_PHONE_E164 = "+919205436796";
 
 export default function FloatingContactButtons({ phoneE164 = DEFAULT_PHONE_E164 }) {
   const pathname = usePathname();
-  if (
-    pathname === "/" ||
-    pathname?.startsWith("/admin") ||
-    pathname?.startsWith("/light-home")
-  ) {
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/light-home")) {
     return null;
   }
   const digits = String(phoneE164).replace(/\D/g, "");

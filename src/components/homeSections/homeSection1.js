@@ -1,34 +1,16 @@
 'use client';
 import Style from "./homeSection.module.css";
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
 import PopupButton from "@/components/PopupButton";
 import HeroEnquiryForm from "./HeroEnquiryForm";
 
-const Silk = dynamic(
-  () => import('../Silk'),
-  { ssr: false }
-);
-
 export default function Banner() {
   return (
     <section className={Style.BannerContainer}>
-
-      {/* SILK BACKGROUND */}
-      <div className={Style.ditherBg}>
-        <Silk
-          speed={0.5}
-          squareSize={40}
-          direction="diagonal" // up, down, left, right, diagonal
-          borderColor="#271E37"
-          hoverColor="#222222"
-        />
-      </div>
-
       {/* 2-COLUMN CONTENT WRAPPER */}
       <div className={Style.contentWrapper}>
-        {/* LEFT COLUMN: EXISTING HERO CONTENT & THEME */}
+        {/* LEFT COLUMN: EXISTING HERO CONTENT */}
         <div className={Style.leftContent}>
           <div className={Style.spanButton}>
             <span className={Style.mode}>Online</span>
@@ -36,11 +18,11 @@ export default function Banner() {
           </div>
 
           <h1 className={Style.heading}>
-            Master <span style={{ color: "hsla(202, 100%, 61%, 1.00)" }}>Data Science</span>
-            <span style={{ color: "#ffffff" }}> &amp;</span>{" "}
-            <span style={{ color: "#38b6ff" }}>Data Analytics</span>{" "}
-            <span style={{ color: "#ffffff" }}>with</span>{" "}
-            <span style={{ color: "#38b6ff" }}>AI</span>
+            Master <span style={{ color: "#2563EB" }}>Data Science</span>{" "}
+            <span>&amp;</span>{" "}
+            <span style={{ color: "#2563EB" }}>Data Analytics</span>{" "}
+            <span>with</span>{" "}
+            <span style={{ color: "#2563EB" }}>AI</span>
           </h1>
 
           <p className={Style.description}>

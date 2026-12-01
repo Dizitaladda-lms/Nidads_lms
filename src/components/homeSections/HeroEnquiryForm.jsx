@@ -130,10 +130,6 @@ export default function HeroEnquiryForm() {
         <p className={Style.heroFormSubtitle}>
           Fill details to download curriculum &amp; speak to experts.
         </p>
-        <div className={Style.liveIndicator}>
-          <span className={Style.liveDot} />
-          <span>14 Candidates Requested Call in Last 2 Hours</span>
-        </div>
       </div>
 
       {submitted ? (
