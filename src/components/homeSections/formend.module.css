@@ -96,20 +96,21 @@
 }
 
 .monthLabel {
-  font-size: 15px;
-  font-weight: 600;
-  color: #e8edf3;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0B1B3A;
 }
 
 .navBtn {
-  background: rgba(56, 182, 255, 0.1);
-  border: 1px solid rgba(56, 182, 255, 0.25);
-  color: #38b6ff;
+  background: #EAF3FF;
+  border: 1px solid #D6E4F7;
+  color: #2563EB;
   width: 32px;
   height: 32px;
   border-radius: 8px;
   cursor: pointer;
   font-size: 20px;
+  font-weight: 700;
   line-height: 1;
   display: flex;
   align-items: center;
@@ -118,7 +119,7 @@
 }
 
 .navBtn:hover {
-  background: rgba(56, 182, 255, 0.22);
+  background: #DBEAFE;
 }
 
 .dayNames {
@@ -130,9 +131,9 @@
 
 .dayNames span {
   text-align: center;
-  font-size: 11px;
-  font-weight: 600;
-  color: #7dd3fc;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2563EB;
   letter-spacing: 0.06em;
   padding: 4px 0;
 }
@@ -148,8 +149,9 @@
   background: transparent;
   border: 1px solid transparent;
   border-radius: 8px;
-  color: #cfd6df;
-  font-size: 13px;
+  color: #0B1B3A;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
   display: flex;
@@ -158,9 +160,9 @@
 }
 
 .cell:hover:not(.past):not(.empty) {
-  background: rgba(56, 182, 255, 0.14);
-  border-color: rgba(56, 182, 255, 0.35);
-  color: #fff;
+  background: #EAF3FF;
+  border-color: #2563EB;
+  color: #2563EB;
 }
 
 .empty {
@@ -169,14 +171,15 @@
 }
 
 .past {
-  color: #3a4454;
+  color: #94a3b8;
+  font-weight: 500;
   cursor: not-allowed;
 }
 
 .today {
-  border-color: rgba(56, 182, 255, 0.5);
-  color: #38b6ff;
-  font-weight: 600;
+  border-color: #2563EB;
+  color: #2563EB;
+  font-weight: 800;
 }
 
 .selected {

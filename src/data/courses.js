@@ -11,7 +11,7 @@ export const courses = [
     students: 450,
     price: "₹99,999",
     monthlyPrice: "₹8,499",
-    image: "/courseCards/1.webp",
+    image: "/courseCards/diploma-data-science-ai.jpg",
     metaTitle: "Diploma in Data Science & AI – Enroll 2026",
     metaDescription:
       "Enroll in our Diploma in Data Science & AI and gain industry-ready skills, hands-on projects, certification, and placement support.",

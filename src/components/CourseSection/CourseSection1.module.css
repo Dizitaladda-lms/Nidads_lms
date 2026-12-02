@@ -2,10 +2,10 @@
    SECTION BASE
 ============================ */
 .section {
-  background: #090d15;
-  padding: 120px 24px 60PX 24PX;
-  border-bottom: 1px solid #b8c2e2;
-  color: #ffffff;
+  background: linear-gradient(180deg, #F3F8FF 0%, #ffffff 100%);
+  padding: 120px 24px 60px 24px;
+  border-bottom: 1px solid #D6E4F7;
+  color: #0B1B3A;
 }
 
 /* ============================
@@ -29,10 +29,10 @@
 }
 
 .eyebrow {
-  color: #38b6ff;
+  color: #2563EB;
   font-size: 13px;
   letter-spacing: 0.18em;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 20px;
   text-transform: uppercase;
 }
@@ -40,19 +40,20 @@
 .heading {
   font-size: clamp(36px, 4vw, 56px);
   line-height: 1.15;
-  font-weight: 700;
+  font-weight: 800;
+  color: #0B1B3A;
   margin-bottom: 24px;
 }
 
 .heading span {
   display: block;
-  color: #38b6ff;
+  color: #2563EB;
 }
 
 .description {
   font-size: 17px;
   line-height: 1.75;
-  color: #c9d1e4;
+  color: #475569;
   max-width: 520px;
   margin-bottom: 48px;
 }
@@ -73,13 +74,13 @@
 
 .metrics strong {
   font-size: 28px;
-  font-weight: 700;
-  color: #ffffff;
+  font-weight: 800;
+  color: #2563EB;
 }
 
 .metrics span {
-  font-size: 13px;
-  color: #9aa4c7;
+  color: #475569;
+  font-size: 14px;
   margin-top: 4px;
 }
 
