@@ -187,9 +187,17 @@ body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(
 }
 
 body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(
-  [class*="activeTab"], [class*="tabButtonActive"]
+  [class$="__tabButtonActive"]
 ) {
   color: var(--blue) !important;
+}
+
+body[data-site-theme="light"]:not(:has(.blog-page)) section[class] :is(
+  [class$="__activeTab"]
+) {
+  background: var(--blue) !important;
+  color: #ffffff !important;
+  border-color: var(--blue) !important;
 }
 
 body[data-site-theme="light"]:not(:has(.blog-page)) [class*="techMarqueeWrapper"] {

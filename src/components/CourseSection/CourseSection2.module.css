@@ -182,22 +182,36 @@
 /* ===== MAIN ===== */
 .tabs {
   display: flex;
-  gap: 24px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
 }
 
 .tabs button {
-  background: none;
-  border: none;
-  color: #94a3b8;
-  padding-bottom: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #D6E4F7;
+  color: #0B1B3A;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-transform: capitalize;
   cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.06);
+}
+
+.tabs button:hover {
+  border-color: #2563EB;
+  color: #2563EB;
+  transform: translateY(-1px);
 }
 
 .activeTab {
-  color: #fff;
-  border-bottom: 2px solid #7cff8a;
+  background: #2563EB !important;
+  color: #ffffff !important;
+  border-color: #2563EB !important;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28) !important;
 }
 
 /* ===== GRID ===== */
