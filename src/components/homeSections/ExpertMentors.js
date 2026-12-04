@@ -10,7 +10,7 @@ const mentors = [
     name: "Miss Shagun shrivastav",
     role: "Lead Data Science Trainer · ML & AI",
     headline:
-      "3 years of industry experience in Machine Learning, Deep Learning, and AI. Specializes in building end-to-end ML pipelines and deploying models at scale.",
+      "4+ years of industry experience in Machine Learning, Deep Learning, and AI. Specializes in building end-to-end ML pipelines and deploying models at scale.",
     stats: "4.9 ★ 320+ reviews",
     chips: ["ML & Deep Learning", "1:1 Doubt Support"],
     img: "/shagun.png",

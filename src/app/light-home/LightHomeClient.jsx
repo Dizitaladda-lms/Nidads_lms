@@ -130,7 +130,7 @@ const MENTORS = [
     initials: "SS",
     name: "Miss Shagun Shrivastav",
     title: "Lead Data Science Trainer",
-    bio: "15+ years in Machine Learning, Python & industry analytics training.",
+    bio: "4+ years in Machine Learning, Python & industry analytics training.",
   },
   {
     initials: "GK",

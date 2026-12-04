@@ -22,9 +22,9 @@ export const courses = [
     instructor: {
       name: "Miss. Shagun",
       title: "Lead Instructor, Data Science",
-      bio: "PhD in AI with 15+ years of industry experience in machine learning and data science",
+      bio: "PhD in AI with 4+ years of industry experience in machine learning and data science",
       image: "/shagun.png",
-      credentials: ["PhD in AI", "15+ Years Experience"]
+      credentials: ["PhD in AI", "4+ Years Experience"]
     },
     topics: [
       "Python",
@@ -228,9 +228,9 @@ export const courses = [
     instructor: {
       name: "Miss. Shagun",
       title: "Lead Instructor, Data Science",
-      bio: "PhD in AI with 15+ years of industry experience",
+      bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
-      credentials: ["PhD in AI", "15+ Years Experience"]
+      credentials: ["PhD in AI", "4+ Years Experience"]
     },
     topics: [
       "Excel Advanced",
@@ -463,9 +463,9 @@ export const courses = [
     instructor: {
       name: "Miss. Shagun",
       title: "Lead Instructor, Data Science",
-      bio: "PhD in AI with 15+ years of industry experience",
+      bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
-      credentials: ["PhD in AI", "15+ Years Experience"]
+      credentials: ["PhD in AI", "4+ Years Experience"]
     },
     topics: ["Advanced ML", "AI Deployment", "Statistical Techniques", "Deep Learning", "MLOps"],
     seoKeywords: [
@@ -585,9 +585,9 @@ export const courses = [
     instructor: {
       name: "Miss. Shagun",
       title: "Lead Instructor, Data Science",
-      bio: "PhD in AI with 15+ years of industry experience",
+      bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
-      credentials: ["PhD in AI", "15+ Years Experience"]
+      credentials: ["PhD in AI", "4+ Years Experience"]
     },
     topics: ["Data Modeling", "ML Applications", "Advanced Dashboards", "BI Tools", "Advanced Analytics"],
     seoKeywords: [
@@ -735,9 +735,9 @@ export const courses = [
     instructor: {
       name: "Dr. Shagun",
       title: "Lead Instructor, Data Science",
-      bio: "PhD in AI with 15+ years of industry experience",
+      bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
-      credentials: ["PhD in AI", "15+ Years Experience"]
+      credentials: ["PhD in AI", "4+ Years Experience"]
     },
     topics: ["Excel", "SQL", "Python Basics", "Data Visualization", "Statistical Analysis"],
     seoKeywords: [
@@ -851,9 +851,9 @@ export const courses = [
     instructor: {
       name: "Dr. Shagun",
       title: "Lead Instructor, Data Science",
-      bio: "PhD in AI with 15+ years of industry experience",
+      bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
-      credentials: ["PhD in AI", "15+ Years Experience"]
+      credentials: ["PhD in AI", "4+ Years Experience"]
     },
     topics: ["Python", "SQL", "Pandas", "NumPy", "Data Analysis", "Data Visualization"],
     seoKeywords: [
@@ -956,9 +956,9 @@ export const courses = [
     instructor: {
       name: "Dr. Shagun",
       title: "Lead Instructor, Data Science",
-      bio: "PhD in AI with 15+ years of industry experience",
+      bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
-      credentials: ["PhD in AI", "15+ Years Experience"]
+      credentials: ["PhD in AI", "4+ Years Experience"]
     },
     topics: ["Power BI", "DAX", "Data Modeling", "Interactive Dashboards", "BI Reporting"],
     seoKeywords: [
@@ -1085,9 +1085,9 @@ export const courses = [
     instructor: {
       name: "Dr. Shagun",
       title: "Lead Instructor, Data Science",
-      bio: "PhD in AI with 15+ years of industry experience",
+      bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
-      credentials: ["PhD in AI", "15+ Years Experience"]
+      credentials: ["PhD in AI", "4+ Years Experience"]
     },
     topics: ["Product Analytics", "A/B Testing", "KPIs", "User Data", "Data-Driven Decisions"],
     seoKeywords: [
@@ -1191,9 +1191,9 @@ export const courses = [
     instructor: {
       name: "Miss. Shagun",
       title: "Lead Instructor, Data Science",
-      bio: "PhD in AI with 15+ years of industry experience",
+      bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
-      credentials: ["PhD in AI", "15+ Years Experience"]
+      credentials: ["PhD in AI", "4+ Years Experience"]
     },
     topics: ["Tableau Advanced", "Power BI Advanced", "Data Storytelling", "Design Principles", "Visual Analytics"],
     seoKeywords: [
@@ -1295,9 +1295,9 @@ export const courses = [
     instructor: {
       name: "Miss. Shagun",
       title: "Lead Instructor, AI & Data Science",
-      bio: "PhD in AI with 15+ years of industry experience",
+      bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
-      credentials: ["PhD in AI", "15+ Years Experience"]
+      credentials: ["PhD in AI", "4+ Years Experience"]
     },
     topics: ["Python", "Machine Learning", "Deep Learning", "NLP", "MLOps", "Cloud AI"],
     whatYouWillLearn: [
@@ -1353,9 +1353,9 @@ export const courses = [
     instructor: {
       name: "Miss. Shagun",
       title: "PG Program Director, AI Research",
-      bio: "PhD in AI with 15+ years of industry and research experience",
+      bio: "PhD in AI with 4+ years of industry and research experience",
       image: "/shagun.png",
-      credentials: ["PhD in AI", "Published Researcher", "15+ Years Experience"]
+      credentials: ["PhD in AI", "Published Researcher", "4+ Years Experience"]
     },
     topics: ["Advanced ML", "Generative AI", "LLMs", "Computer Vision", "Reinforcement Learning", "Research Methods"],
     whatYouWillLearn: [
