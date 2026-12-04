@@ -11,7 +11,7 @@ export const courses = [
     students: 450,
     price: "₹99,999",
     monthlyPrice: "₹8,499",
-    image: "/courseCards/diploma-data-science-ai.jpg",
+    image: "/courseCards/WhatsApp Image 2026-12-03 at 2.46.18 PM.jpeg",
     metaTitle: "Diploma in Data Science & AI – Enroll 2026",
     metaDescription:
       "Enroll in our Diploma in Data Science & AI and gain industry-ready skills, hands-on projects, certification, and placement support.",
@@ -217,7 +217,7 @@ export const courses = [
     students: 520,
     price: "₹89,999",
     monthlyPrice: "₹9,000",
-    image: "/courseCards/2.webp",
+    image: "/courseCards/WhatsApp Image 2026-12-03 at 2.46.19 PM.jpeg",
     metaTitle: "Diploma in Data Analytics & AI | Placement Support",
     metaDescription:
       "Earn your Diploma in Data Analytics & AI with hands-on SQL, Python, Power BI and ML projects. Get certification, career support and placement assistance.",
@@ -452,7 +452,7 @@ export const courses = [
     students: 380,
     price: "₹79,999",
     monthlyPrice: "₹13,333",
-    image: "/courseCards/3.webp",
+    image: "/courseCards/WhatsApp Image 2026-12-03 at 2.46.19 PM (1).jpeg",
     metaTitle: "Advanced Certification in Data Science & AI | Placement",
     metaDescription:
       "Earn an Advanced Certification in Data Science & AI with hands-on projects, expert mentorship, industry tools, and placement support.",
@@ -574,7 +574,7 @@ export const courses = [
     students: 290,
     price: "₹69,999",
     monthlyPrice: "₹11,666",
-    image: "/courseCards/4.webp",
+    image: "/courseCards/WhatsApp Image 2026-12-03 at 2.46.19 PM (2).jpeg",
     metaTitle: "Advanced Certification in Data Analytics & AI | Placement",
     metaDescription:
       "Earn an Advanced Certification in Data Analytics & AI. Master Power BI, SQL, Python and generative AI with expert mentors and placement support. Apply now!",
@@ -724,7 +724,7 @@ export const courses = [
     students: 680,
     price: "₹49,999",
     monthlyPrice: "₹16,666",
-    image: "/courseCards/5.webp",
+    image: "/courseCards/WhatsApp Image 2026-12-03 at 2.46.20 PM.jpeg",
     metaTitle: "Data Analytics & AI Certification | Get Job-Ready",
     metaDescription:
       "Get certified in Data Analytics & AI with hands-on training in Power BI, SQL, Python and generative AI. Learn from expert mentors with placement support.",
@@ -840,7 +840,7 @@ export const courses = [
     students: 540,
     price: "₹39,999",
     monthlyPrice: "₹13,333",
-    image: "/courseCards/6.webp",
+    image: "/courseCards/WhatsApp Image 2026-12-03 at 2.46.20 PM (1).jpeg",
     metaTitle: "Applied Data Analytics with Python & SQL | Certification",
     metaDescription:
       "Master Applied Data Analytics with Python and SQL using real datasets, dashboards and hands-on projects. Expert mentors and placement support.",
@@ -945,7 +945,7 @@ export const courses = [
     students: 720,
     price: "₹29,999",
     monthlyPrice: "₹10,000",
-    image: "/courseCards/7.webp",
+    image: "/courseCards/WhatsApp Image 2026-12-03 at 2.46.21 PM.jpeg",
     metaTitle: "Business Intelligence with Power BI | Placement Support",
     metaDescription:
       "Join our Power BI course and master Business Intelligence with real dashboards, DAX, data modeling, and placement support. Enroll today!",
@@ -1074,7 +1074,7 @@ export const courses = [
     students: 410,
     price: "₹34,999",
     monthlyPrice: "₹11,666",
-    image: "/courseCards/8.webp",
+    image: "/courseCards/WhatsApp Image 2026-12-03 at 2.46.21 PM (1).jpeg",
     metaTitle: "Data Science for Product Managers | Placement Support",
     metaDescription:
       "Master Data Science for Product Managers with real-world case studies, AI-driven insights, expert mentorship, and placement support.",
@@ -1180,7 +1180,7 @@ export const courses = [
     students: 350,
     price: "₹44,999",
     monthlyPrice: "₹14,999",
-    image: "/courseCards/9.webp",
+    image: "/courseCards/WhatsApp Image 2026-12-03 at 2.46.21 PM (2).jpeg",
     metaTitle: "Advanced Data Visualization | Certification & Placement",
     metaDescription:
       "Learn Advanced Data Visualization with Power BI and Tableau. Build interactive dashboards, storytelling visuals and real-world projects with placement support.",
@@ -1287,7 +1287,7 @@ export const courses = [
     students: 1200,
     price: "Contact for Fees",
     monthlyPrice: "",
-    image: "/courseCards/1.webp",
+    image: "/courseCards/WhatsApp Image 2026-12-03 at 2.46.22 PM.jpeg",
     description:
       "Earn a UGC-approved university degree (DU SOL or Amity Online) combined with 300+ hours of NIDADS AI specialization. Weekly trips, annual expeditions, and social impact projects included.",
     fullDescription:
@@ -1345,7 +1345,7 @@ export const courses = [
     students: 600,
     price: "Contact for Fees",
     monthlyPrice: "",
-    image: "/courseCards/2.webp",
+    image: "/courseCards/WhatsApp Image 2026-12-03 at 2.46.22 PM (1).jpeg",
     description:
       "Advance from practitioner to expert. A 2-year postgraduate AI degree from DU SOL or Amity Online with advanced NIDADS curriculum covering GenAI, LLMs, and a publishable research thesis.",
     fullDescription:
