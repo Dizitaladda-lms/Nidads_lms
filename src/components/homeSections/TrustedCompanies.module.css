@@ -185,8 +185,15 @@
   user-select: none;
 }
 
+.brandBadgeRow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
 .brandTextMain {
-  font-size: 1.48rem;
+  font-size: 1.32rem;
   font-weight: 800;
   letter-spacing: -0.02em;
 }

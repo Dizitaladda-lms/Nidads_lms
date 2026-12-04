@@ -107,7 +107,7 @@ export default function VideoTestimonials() {
             </div>
             <div className={styles.trustDivider} />
             <div className={styles.trustItem}>
-              <span><strong>100%</strong> Practical Placement Support</span>
+              <span><strong>100%</strong> Placement Assistance</span>
             </div>
             <div className={styles.trustDivider} />
             <div className={styles.trustItem}>

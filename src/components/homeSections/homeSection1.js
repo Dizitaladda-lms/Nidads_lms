@@ -26,7 +26,7 @@ export default function Banner() {
           </h1>
 
           <p className={Style.description}>
-            Delhi&apos;s best <strong>Data Science and Data Analytics course with placement</strong> — covering Python for Data Science, Business Analytics, Big Data, SQL, Power BI, and AI through live industry projects. Online &amp; offline batches available for beginners and working professionals.
+            Delhi&apos;s best <strong>Data Science and Data Analytics course with 100% placement assistance</strong> — covering Python for Data Science, Business Analytics, Big Data, SQL, Power BI, and AI through live industry projects. Online &amp; offline batches available for beginners and working professionals.
           </p>
 
           <div className={Style.courseActions}>

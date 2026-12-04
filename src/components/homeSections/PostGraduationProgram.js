@@ -11,7 +11,7 @@ export default function DegreePrograms() {
     "Weekly Learning Trips",
     "Annual Business Expedition",
     "Social Impact Projects",
-    "94% Placement Rate",
+    "100% Placement Assistance",
   ];
 
   return (
@@ -38,8 +38,8 @@ export default function DegreePrograms() {
                 <span className={styles.value}>Undergraduate</span>
               </div>
               <div className={styles.infoItem}>
-                <span className={styles.label}>Placement Rate</span>
-                <span className={styles.value}>94%+</span>
+                <span className={styles.label}>Placement</span>
+                <span className={styles.value}>100% Assistance</span>
               </div>
             </div>
 

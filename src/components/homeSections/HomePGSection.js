@@ -11,7 +11,7 @@ export default function HomePGSection() {
     "Research Thesis / Dissertation",
     "Annual Tech Expedition",
     "AI for Social Good Projects",
-    "96% Placement Rate",
+    "100% Placement Assistance",
   ];
 
   return (
@@ -38,8 +38,8 @@ export default function HomePGSection() {
                 <span className={styles.value}>Postgraduate</span>
               </div>
               <div className={styles.infoItem}>
-                <span className={styles.label}>Placement Rate</span>
-                <span className={styles.value}>96%+</span>
+                <span className={styles.label}>Placement</span>
+                <span className={styles.value}>100% Assistance</span>
               </div>
             </div>
 

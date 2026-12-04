@@ -79,6 +79,106 @@ const COMPANY_CATEGORIES = [
   },
 ];
 
+function CompanyIcon({ company }) {
+  const color = company.brandColor || "#2563EB";
+  const name = company.name;
+
+  if (name === "Microsoft") {
+    return (
+      <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="2" width="9" height="9" fill="#f25022" />
+        <rect x="13" y="2" width="9" height="9" fill="#7fba00" />
+        <rect x="2" y="13" width="9" height="9" fill="#00a4ef" />
+        <rect x="13" y="13" width="9" height="9" fill="#ffb900" />
+      </svg>
+    );
+  }
+
+  if (name === "Cisco") {
+    return (
+      <svg width="28" height="24" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+        <path d="M4 11v5M8 7v11M12 3v16M16 7v11M20 11v5M24 7v11M28 11v5" stroke={color} strokeWidth="2.4" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  if (name === "KPMG") {
+    return (
+      <svg width="28" height="20" viewBox="0 0 32 20" fill="none" aria-hidden="true">
+        <rect x="1" y="2" width="6.5" height="16" stroke={color} strokeWidth="1.8" />
+        <rect x="8.8" y="2" width="6.5" height="16" stroke={color} strokeWidth="1.8" />
+        <rect x="16.6" y="2" width="6.5" height="16" stroke={color} strokeWidth="1.8" />
+        <rect x="24.4" y="2" width="6.5" height="16" stroke={color} strokeWidth="1.8" />
+      </svg>
+    );
+  }
+
+  if (name === "Accenture") {
+    return (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 5l12 7-12 7" stroke="#a100ff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+
+  if (name === "PwC") {
+    return (
+      <svg width="26" height="24" viewBox="0 0 28 24" aria-hidden="true">
+        <rect x="2" y="12" width="5" height="10" fill="#ffb600" />
+        <rect x="8" y="8" width="5" height="14" fill="#eb8c00" />
+        <rect x="14" y="4" width="6" height="18" fill="#d04a02" />
+        <rect x="21" y="10" width="5" height="12" fill="#db536a" />
+      </svg>
+    );
+  }
+
+  if (name === "Deloitte") {
+    return (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke={color} strokeWidth="2.2" />
+        <circle cx="16.5" cy="15.5" r="3" fill="#86bc25" />
+      </svg>
+    );
+  }
+
+  if (name === "HSBC") {
+    return (
+      <svg width="26" height="22" viewBox="0 0 28 20" aria-hidden="true">
+        <polygon points="1,10 8,2 8,18" fill="#db0011" />
+        <polygon points="27,10 20,2 20,18" fill="#db0011" />
+        <polygon points="8,2 20,2 14,10" fill="#db0011" />
+        <polygon points="8,18 20,18 14,10" fill="#db0011" />
+      </svg>
+    );
+  }
+
+  if (name === "HDFC Bank" || name === "ICICI Bank" || name === "Axis Bank" || name === "Kotak Mahindra Bank" || name === "Barclays" || name === "Standard Chartered" || name === "J.P. Morgan" || name === "Goldman Sachs" || name === "Morgan Stanley") {
+    return (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 10h18M5 10v8M10 10v8M14 10v8M19 10v8M2 20h20M12 3l10 5H2l10-5z" stroke={color} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+
+  if (name === "ISRO" || name === "DRDO" || name === "National Informatics Centre (NIC)" || name === "C-DAC" || name === "NITI Aayog" || name === "Reserve Bank of India (RBI)" || name === "SEBI" || name === "NPCI" || name === "UIDAI (Aadhaar)" || name === "ONGC" || name === "NTPC" || name === "BHEL") {
+    return (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke={color} strokeWidth="1.8" />
+        <circle cx="12" cy="12" r="2.5" fill={color} />
+        <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke={color} strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  // Indian IT & Tech (Capgemini, TCS, Wipro, HCLTech, Flipkart, Zomato, Paytm)
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" stroke={color} strokeWidth="2" />
+      <path d="M8 12l3 3 5-6" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export default function TrustedCompanies() {
   const [activeTab, setActiveTab] = useState("mnc");
 
@@ -148,20 +248,17 @@ export default function TrustedCompanies() {
                   } ${company.boxed ? styles.brandBoxed : ""}`}
                   style={{ color: company.brandColor || "#ffffff" }}
                 >
-                  {company.accentBar && (
-                    <span
-                      className={styles.accentBar}
-                      style={{ backgroundColor: company.accentBar }}
-                    />
-                  )}
-                  <span className={styles.brandTextMain}>
-                    {company.brandText}
-                    {company.accentDot && (
-                      <span style={{ color: company.accentDot }}>.</span>
-                    )}
-                    {company.accentArrow && (
-                      <span style={{ color: company.accentArrow }}> ›</span>
-                    )}
+                  <span className={styles.brandBadgeRow}>
+                    <CompanyIcon company={company} />
+                    <span className={styles.brandTextMain}>
+                      {company.brandText}
+                      {company.accentDot && (
+                        <span style={{ color: company.accentDot }}>.</span>
+                      )}
+                      {company.accentArrow && (
+                        <span style={{ color: company.accentArrow }}> ›</span>
+                      )}
+                    </span>
                   </span>
                   {company.subText && (
                     <span className={styles.brandSubText}>{company.subText}</span>

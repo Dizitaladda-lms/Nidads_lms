@@ -35,7 +35,7 @@ const pressFeatures = [
     outletStyle: "serifRed",
     category: "Special Report",
     headline:
-      "NIDADS’s Practical Training & Dedicated Placement Support Helps Career Aspirants Accelerate Their Growth",
+      "NIDADS’s Practical Training & 100% Placement Assistance Helps Career Aspirants Accelerate Their Growth",
     url: "#enquiry",
   },
   {
@@ -170,13 +170,6 @@ function PrCard({ item }) {
         {/* Footer */}
         <div className={styles.cardFooter}>
           <span className={styles.categoryLabel}>{item.category}</span>
-          <a
-            href={item.url}
-            className={styles.readLink}
-            aria-label={`Read article: ${item.headline}`}
-          >
-            Read article <span aria-hidden="true">↗</span>
-          </a>
         </div>
       </div>
     </article>
@@ -202,8 +195,8 @@ export default function PrSection() {
           </h2>
           <p className={styles.subtitle}>
             Explore how leading media and education platforms feature NIDADS for
-            practical Data Science, AI, and Data Analytics courses with
-            placement support.
+            practical Data Science, AI, and Data Analytics courses with 100%
+            placement assistance.
           </p>
         </header>
       </div>

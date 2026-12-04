@@ -34,8 +34,8 @@ const Hero8 = () => {
     },
     {
       id: 6,
-      question: 'Does the program include placement support and interview preparation?',
-      answer: 'Yes. NIDADS provides placement support, mock interviews, resume reviews, and company-specific job preparation to help learners transition into data science and analytics roles.'
+      question: 'Does the program include 100% placement assistance and interview preparation?',
+      answer: 'Yes. NIDADS provides 100% placement assistance, mock interviews, resume reviews, and company-specific job preparation to help learners transition into data science and analytics roles.'
     },
     {
       id: 7,
@@ -122,7 +122,7 @@ const Hero8 = () => {
         <div className={styles.header}>
           <h2 className={styles.title}><span style={{ color: "#2563EB" }}>Frequently Asked</span> Questions</h2>
           <p className={styles.description}>
-            Find answers to the most common questions about our data science, AI, and analytics course, including curriculum, projects, certification, and placement support.
+            Find answers to the most common questions about our data science, AI, and analytics course, including curriculum, projects, certification, and 100% placement assistance.
           </p>
         </div>
 

@@ -94,15 +94,15 @@ export default function NewSection() {
 
           <p className={styles.subtext}>
             Our Data Science and Data Analytics courses are built around one goal: your first offer.
-            Live industry projects, mock interviews, and a dedicated placement cell help
+            Live industry projects, mock interviews, and 100% placement assistance help
             you go from learning to hired — whether you&apos;re a beginner or a working professional.
           </p>
 
           <div className={styles.stats}>
             <div className={styles.statCard}>
-              <h3>96%</h3>
-              <p>Placement Rate</p>
-              <span>Within 6 Months</span>
+              <h3>100%</h3>
+              <p>Placement Assistance</p>
+              <span>Dedicated Support</span>
             </div>
 
             <div className={styles.statCard}>
