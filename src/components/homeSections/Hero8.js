@@ -4,6 +4,7 @@ import styles from './Hero8.module.css';
 
 const Hero8 = () => {
   const [openIndex, setOpenIndex] = useState(0);
+  const [showAll, setShowAll] = useState(false);
 
   const faqs = [
     {
@@ -112,12 +113,14 @@ const Hero8 = () => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
+  const visibleFaqs = showAll ? faqs : faqs.slice(0, 10);
+
   return (
     <section className={styles.hero}>
       <div className={styles.container}>
         {/* Header Section */}
         <div className={styles.header}>
-          <h2 className={styles.title}><span style={{color:"#38b6ff"}}>Frequently Asked</span> Questions</h2>
+          <h2 className={styles.title}><span style={{ color: "#2563EB" }}>Frequently Asked</span> Questions</h2>
           <p className={styles.description}>
             Find answers to the most common questions about our data science, AI, and analytics course, including curriculum, projects, certification, and placement support.
           </p>
@@ -125,7 +128,7 @@ const Hero8 = () => {
 
         {/* FAQ Accordion */}
         <div className={styles.accordionContainer}>
-          {faqs.map((faq, index) => (
+          {visibleFaqs.map((faq, index) => (
             <div 
               key={faq.id} 
               className={`${styles.accordionItem} ${openIndex === index ? styles.open : ''}`}
@@ -136,7 +139,7 @@ const Hero8 = () => {
                 aria-expanded={openIndex === index}
               >
                 <div className={styles.questionWrapper}>
-                  <span className={styles.number}>0{faq.id}</span>
+                  <span className={styles.number}>{String(faq.id).padStart(2, "0")}</span>
                   <h3 className={styles.question}>{faq.question}</h3>
                 </div>
                 <span className={styles.icon}>
@@ -159,6 +162,18 @@ const Hero8 = () => {
             </div>
           ))}
         </div>
+
+        {faqs.length > 10 && (
+          <div className={styles.viewMoreWrap}>
+            <button
+              type="button"
+              className={styles.viewMoreBtn}
+              onClick={() => setShowAll((prev) => !prev)}
+            >
+              {showAll ? "View Less" : `View More (${faqs.length - 10} more)`}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

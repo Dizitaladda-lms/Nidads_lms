@@ -44,18 +44,20 @@
 /* Accordion */
 .accordionContainer {
   display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin: 0 -12px;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 880px;
+  margin: 0 auto;
 }
 
 .accordionItem {
-  width: calc(50% - 12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 22px;
-  padding: 18px 20px;
-  transition: background 0.3s ease, transform 0.3s ease;
-  background: rgba(255, 255, 255, 0.02);
+  width: 100%;
+  border: 1px solid #D6E4F7;
+  border-radius: 16px;
+  padding: 6px 22px;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(11, 27, 58, 0.04);
 }
 
 .accordionItem:first-child {
@@ -91,23 +93,23 @@
 }
 
 .number {
-  font-size: 18px;
-  color: #38b6ff;
-  font-weight: 500;
+  font-size: 16px;
+  color: #2563EB;
+  font-weight: 700;
   min-width: 32px;
 }
 
 .question {
-  font-size: 20px;
-  font-weight: 500;
-  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  color: #0B1B3A;
   margin: 0;
   line-height: 1.4;
 }
 
 /* Icon */
 .icon {
-  color: #38b6ff;
+  color: #2563EB;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -128,7 +130,7 @@
 
 .open .accordionContent {
   max-height: 500px;
-  padding-bottom: 32px;
+  padding-bottom: 20px;
 }
 
 .answerWrapper {
@@ -137,9 +139,33 @@
 
 .answer {
   font-size: 15px;
-  color: #aeb8c7;
+  color: #475569;
   line-height: 1.7;
   margin: 0;
+}
+
+.viewMoreWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.viewMoreBtn {
+  background: #2563EB;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+}
+
+.viewMoreBtn:hover {
+  background: #1D4ED8;
+  transform: translateY(-1px);
 }
 
 /* Responsive */
@@ -149,16 +175,11 @@
   }
 
   .question {
-    font-size: 18px;
+    font-size: 17px;
   }
 }
 
 @media (max-width: 860px) {
-  .accordionContainer {
-    display: block;
-    margin: 0;
-  }
-
   .accordionItem {
     width: 100%;
   }
