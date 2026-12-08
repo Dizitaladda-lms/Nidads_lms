@@ -1,6 +1,6 @@
 .section {
   width: 100%;
-  padding: var(--space-section-md) clamp(16px, 4vw, 32px);
+  padding: clamp(40px, 5vw, 72px) clamp(16px, 2vw, 32px);
   background: var(--color-surface);
   color: var(--color-text);
   font-family: inherit;
@@ -10,20 +10,21 @@
 }
 
 .container {
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
 }
 
 .header {
   text-align: center;
-  max-width: 780px;
+  max-width: 860px;
   margin: 0 auto var(--space-header-gap);
 }
 
 .eyebrow {
   display: inline-block;
   padding: 6px 14px;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   border: 1px solid var(--color-border);
   background: var(--color-bg);
   color: var(--color-accent);
@@ -54,102 +55,58 @@
   color: var(--color-muted);
 }
 
-.carouselShell {
-  outline: none;
-}
-
-.carouselShell:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 6px;
-  border-radius: var(--radius-md);
-}
-
-.viewport {
-  overflow: hidden;
+.profilesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
   width: 100%;
-}
-
-.track {
-  display: flex;
-  transition: transform 0.45s ease;
-  will-change: transform;
-}
-
-.slide {
-  padding: 8px 10px 14px;
-  box-sizing: border-box;
-  display: flex;
 }
 
 .card {
-  width: 100%;
+  min-width: 0;
+  min-height: 176px;
+  padding: 22px;
   background: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 24px;
+  border-radius: 0;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-glow);
 }
 
 .cardBody {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 14px;
 }
 
 .courseTag {
   display: inline-block;
-  align-self: flex-start;
-  padding: 4px 12px;
-  border-radius: var(--radius-md);
+  padding: 5px 10px;
+  border-radius: 0;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   color: var(--color-accent);
   font-size: 12px;
   font-weight: 600;
-}
-
-.reviewText {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--color-muted);
-}
-
-.cardFooter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 14px;
-  border-top: 1px solid var(--color-border);
-  flex-wrap: wrap;
-}
-
-.studentInfo {
-  min-width: 0;
+  line-height: 1.4;
 }
 
 .studentName {
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
   color: var(--color-text);
 }
 
 .socialLinks {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -157,8 +114,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 36px;
   padding: 6px 12px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   color: var(--color-accent);
@@ -171,55 +129,33 @@
 .socialBtn:hover {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: var(--color-bg);
+  color: #ffffff;
 }
 
-.controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 20px;
+.socialBtn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
-.navBtn {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  background: var(--color-bg);
-  color: var(--color-text);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+@media (max-width: 1100px) {
+  .profilesGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.navBtn:hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-bg);
+@media (max-width: 760px) {
+  .profilesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    padding: 18px;
+  }
 }
 
-.dots {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: none;
-  border-radius: var(--radius-lg);
-  background: var(--color-border);
-  cursor: pointer;
-  transition: width 0.2s ease, background 0.2s ease;
-}
-
-.dotActive {
-  width: 24px;
-  background: var(--color-accent);
+@media (max-width: 480px) {
+  .profilesGrid {
+    grid-template-columns: 1fr;
+  }
 }

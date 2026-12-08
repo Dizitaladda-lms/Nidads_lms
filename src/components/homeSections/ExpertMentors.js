@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import styles from "./ExpertMentors.module.css";
-import PopupButton from "@/components/PopupButton";
 
 // Data-driven trainers list — add or edit trainers here
 const trainers = [
@@ -14,7 +13,6 @@ const trainers = [
     tags: ["Machine Learning", "AI"],
     image: "/shagun.png",
     bio: "4+ years of industry experience in Machine Learning, Deep Learning, and AI. Specializes in building end-to-end ML pipelines and deploying models at scale.",
-    hasVideoDemo: true,
   },
   {
     name: "Deepanshu Soni",
@@ -66,10 +64,7 @@ const trainers = [
   },
 ];
 
-const TRAINER_VIDEO_ID = "GX9GQUE0xjo";
-
 export default function ExpertMentors() {
-  const [isPlaying, setIsPlaying] = useState(false);
   const [selectedTrainer, setSelectedTrainer] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(4);
@@ -156,15 +151,6 @@ export default function ExpertMentors() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedTrainer]);
-
-  const handleStartPlay = () => {
-    setSelectedTrainer(null);
-    setIsPlaying(true);
-    const elem = document.getElementById("trainer-spotlight-video");
-    if (elem) {
-      elem.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  };
 
   return (
     <section
@@ -313,15 +299,6 @@ export default function ExpertMentors() {
               <p className={styles.modalBio}>{selectedTrainer.bio}</p>
 
               <div className={styles.modalActions}>
-                {selectedTrainer.hasVideoDemo && (
-                  <button
-                    type="button"
-                    className={styles.modalPrimaryBtn}
-                    onClick={handleStartPlay}
-                  >
-                    Watch Teaching Demo
-                  </button>
-                )}
                 <button
                   type="button"
                   className={styles.modalSecondaryBtn}
@@ -333,93 +310,6 @@ export default function ExpertMentors() {
             </div>
           </div>
         )}
-
-        {/* Featured Large Trainer Spotlight Video Banner */}
-        <div className={styles.spotlightBanner} id="trainer-spotlight-video">
-          <div className={styles.spotlightContent}>
-            <span className={styles.spotlightBadge}>
-              LIVE TRAINER CHALLENGE
-            </span>
-            <h3 className={styles.spotlightTitle}>
-              &ldquo;Is Your Data Knowledge Enough for a Job? Take This 60-Sec Test!&rdquo;
-            </h3>
-            <p className={styles.spotlightText}>
-              Watch <strong>Miss Shagun Shrivastav</strong> (Lead Data Science Trainer) walk through real-world data analyst interview questions. Experience our practical, student-first teaching methodology right now.
-            </p>
-            <div className={styles.spotlightActions}>
-              <button
-                type="button"
-                className={styles.playActionBtn}
-                onClick={() => setIsPlaying(true)}
-              >
-                {isPlaying ? "Video Playing" : "Watch Assessment Video"}
-              </button>
-              <PopupButton
-                className="btn btn--secondary"
-                style={{
-                  padding: "14px 28px",
-                  fontSize: "15px",
-                  borderRadius: "999px",
-                  background: "var(--color-bg)",
-                  color: "var(--color-text)",
-                  border: "1px solid var(--color-border)",
-                  fontWeight: "600",
-                }}
-              >
-                Join Next Batch
-              </PopupButton>
-            </div>
-          </div>
-
-          {/* Large Interactive Playable Video Card */}
-          <div
-            className={styles.spotlightCard}
-            onClick={() => !isPlaying && setIsPlaying(true)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") setIsPlaying(true);
-            }}
-            aria-label="Play trainer skill test video"
-          >
-            {isPlaying ? (
-              <>
-                <button
-                  type="button"
-                  className={styles.spotlightCloseBtn}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsPlaying(false);
-                  }}
-                  aria-label="Close video"
-                >
-                  Close
-                </button>
-                <iframe
-                  className={styles.spotlightIframe}
-                  src={`https://www.youtube-nocookie.com/embed/${TRAINER_VIDEO_ID}?autoplay=1&playsinline=1&rel=0&modestbranding=1`}
-                  title="Is your data knowledge enough for a job? - Miss Shagun NIDADS"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                />
-              </>
-            ) : (
-              <>
-                <img
-                  className={styles.spotlightThumb}
-                  src={`https://i.ytimg.com/vi/${TRAINER_VIDEO_ID}/hqdefault.jpg`}
-                  alt="Miss Shagun - Data Knowledge Test"
-                  loading="lazy"
-                />
-                <div className={styles.spotlightOverlay} />
-                <div className={styles.spotlightWatchCta}>
-                  <span aria-hidden="true">▶</span>
-                  <span>Watch Video</span>
-                </div>
-              </>
-            )}
-          </div>
-        </div>
       </div>
     </section>
   );

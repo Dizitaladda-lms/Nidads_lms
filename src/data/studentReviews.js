@@ -1,60 +1,95 @@
-// Edit or add student reviews here.
-// Only valid https://linkedin.com and https://github.com URLs will be shown as buttons.
-
+// Student details and public profile links supplied for the profile section.
 const studentReviews = [
   {
     id: 1,
-    name: "Aarav Sharma",
-    course: "Diploma in Data Science & AI",
-    review:
-      "The hands-on Python, SQL, and machine learning projects helped me build a strong portfolio. Mentors explained every concept clearly and guided me through mock interviews.",
-    linkedinUrl: "https://www.linkedin.com/in/aarav-sharma-data",
-    githubUrl: "https://github.com/aarav-sharma-ds",
+    name: "Tushar Kumar",
+    course: "Data Analytics",
+    linkedinUrl: "https://www.linkedin.com/in/tushar202/",
+    githubUrl: "https://github.com/Tusharkumar202/Expense-tracker-",
   },
   {
     id: 2,
-    name: "Priya Verma",
-    course: "Diploma in Data Analytics & AI",
-    review:
-      "I joined from a non-technical background, and the step-by-step training in Excel, SQL, and Power BI made analytics easy to understand. Real business datasets made all the difference.",
-    linkedinUrl: "https://www.linkedin.com/in/priya-verma-analytics",
-    githubUrl: "https://github.com/priya-verma-bi",
-  },
-  {
-    id: 3,
-    name: "Rohan Mehta",
-    course: "Applied Data Analytics with Python & SQL",
-    review:
-      "Small batch sizes meant my doubts were solved live in class. Working on Pandas and PostgreSQL case studies gave me the confidence to clear technical analyst rounds.",
-    linkedinUrl: "https://www.linkedin.com/in/rohan-mehta-analyst",
+    name: "Aastha",
+    course: "Data Analytics",
+    linkedinUrl: "",
     githubUrl: "",
   },
   {
+    id: 3,
+    name: "Piyush Rawat",
+    course: "Data Science",
+    linkedinUrl: "https://www.linkedin.com/in/piyush-rawat-571579406",
+    githubUrl: "https://github.com/clusterZX98",
+  },
+  {
     id: 4,
-    name: "Sneha Nair",
-    course: "Advanced Certification in Data Science & AI",
-    review:
-      "From PyTorch fundamentals to model deployment and experiment tracking, the curriculum feels completely aligned with what hiring teams actually ask in interviews.",
-    linkedinUrl: "https://www.linkedin.com/in/sneha-nair-ml",
-    githubUrl: "https://github.com/sneha-nair-ai",
+    name: "Disha",
+    course: "Generative AI & Prompt Engineering",
+    linkedinUrl: "https://www.linkedin.com/in/disha-rajput-25445632a",
+    githubUrl: "https://github.com/rajputdisha62-gif",
   },
   {
     id: 5,
-    name: "Karan Malhotra",
-    course: "Business Intelligence with Power BI",
-    review:
-      "DAX and Power Query used to feel intimidating before this course. Building end-to-end executive dashboards with mentor feedback completely changed how I present data.",
-    linkedinUrl: "",
-    githubUrl: "https://github.com/karan-malhotra-powerbi",
+    name: "Jai Prakash Singh",
+    course: "Data Science",
+    linkedinUrl: "https://www.linkedin.com/in/jai-prakash-066a8a3a3",
+    githubUrl: "https://github.com/Jai3502",
   },
   {
     id: 6,
-    name: "Ananya Gupta",
-    course: "Certification in Data Analytics & AI",
-    review:
-      "The placement support team reviewed my resume and GitHub projects line by line. Regular mock interviews helped me stay calm and structured during my final job interviews.",
-    linkedinUrl: "https://www.linkedin.com/in/ananya-gupta-data",
-    githubUrl: "https://github.com/ananya-gupta-analytics",
+    name: "Jaspreet Singh",
+    course: "Generative AI & Prompt Engineering",
+    linkedinUrl: "https://www.linkedin.com/in/jaspreet-singh-048664429",
+    githubUrl: "https://github.com/jasperr13",
+  },
+  {
+    id: 7,
+    name: "Pranjal Panthri",
+    course: "Data Analytics",
+    linkedinUrl: "https://www.linkedin.com/in/pranjal-panthri-5a483433b",
+    githubUrl: "https://github.com/Pranjal-withcodes",
+  },
+  {
+    id: 8,
+    name: "Nirali Shingadiya",
+    course: "Data Analytics",
+    linkedinUrl: "",
+    githubUrl: "https://github.com/Niralishingadiya",
+  },
+  {
+    id: 9,
+    name: "Dhruv Tanwar",
+    course: "Data Analytics",
+    linkedinUrl: "https://www.linkedin.com/in/dhruv-tanwar-28b961393",
+    githubUrl: "https://github.com/Tanwar00",
+  },
+  {
+    id: 10,
+    name: "Prince Singla",
+    course: "Generative AI & Prompt Engineering",
+    linkedinUrl: "https://www.linkedin.com/in/prince-singla-a69057400",
+    githubUrl: "https://github.com/princesingla1010",
+  },
+  {
+    id: 11,
+    name: "Dhruv Yadav",
+    course: "Data Analytics",
+    linkedinUrl: "https://www.linkedin.com/in/dhruvyadav22",
+    githubUrl: "https://github.com/dhruv-xz",
+  },
+  {
+    id: 12,
+    name: "Syed Nabeel Rehman",
+    course: "Data Analytics",
+    linkedinUrl: "https://www.linkedin.com/in/nabeel-rehman-1a735a427",
+    githubUrl: "https://github.com/NabeelR07",
+  },
+  {
+    id: 13,
+    name: "Eshu",
+    course: "Data Science",
+    linkedinUrl: "https://www.linkedin.com/in/eshu-kumar-079475215",
+    githubUrl: "https://github.com/eshu-05",
   },
 ];
 
