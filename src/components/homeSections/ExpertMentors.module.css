@@ -388,6 +388,8 @@
 /* Featured Spotlight Video Section (no outer card/box) */
 .spotlightBanner {
   margin-top: var(--space-section-sm);
+  margin-left: calc(50% - 50vw);
+  width: 100vw;
   padding: 0 !important;
   background: transparent !important;
   border: none !important;

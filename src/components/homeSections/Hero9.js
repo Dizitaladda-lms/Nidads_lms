@@ -164,11 +164,12 @@ const Hero9 = () => {
       <div className={styles.container}>
         <div className={styles.header}>
           <div className={styles.badge}>
-            <span className={styles.badgeText}>Testimonials</span>
+            <span className={styles.badgeText}>Student Reviews</span>
           </div>
-          <h2 className={styles.title}>What <span style={{color:"#38b6ff"}}>Learners Say</span></h2>
+          <h2 className={styles.title}>What Our <span style={{color:"#38b6ff"}}>Students Say</span></h2>
           <p className={styles.description}>
-            See what our customers have to say about us.
+            Read verified learning experiences from NIDADS graduates across our
+            Data Science, AI, and Data Analytics programs.
           </p>
         </div>
 
