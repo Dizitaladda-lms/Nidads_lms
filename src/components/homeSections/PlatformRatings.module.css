@@ -6,6 +6,19 @@
   border-bottom: 1px solid #D6E4F7;
 }
 
+.section :global(.reveal),
+.section :global(.reveal-left),
+.section :global(.reveal-right),
+.section :global(.reveal-scale),
+.section :global(.reveal-down),
+.section :global([data-reveal]) {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  will-change: auto;
+}
+
 .container {
   max-width: 1120px;
   margin: 0 auto;
@@ -75,29 +88,22 @@
 }
 
 .card {
-  background: #ffffff;
-  border: 1px solid #D6E4F7;
-  border-radius: 16px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   padding: 24px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 6px;
-  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.07);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  border-color: #93C5FD;
-  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.13);
+  box-shadow: none;
 }
 
 .iconBox {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
+  width: 54px;
+  height: 54px;
+  border-radius: 0;
   background: #ffffff;
   border: 1px solid #D6E4F7;
   display: flex;
@@ -107,36 +113,10 @@
   box-shadow: 0 4px 12px rgba(11, 27, 58, 0.06);
 }
 
-.iconGreen {
-  background: #16a34a;
-  border-color: #16a34a;
-}
-
-.iconOrange {
-  background: #f97316;
-  border-color: #f97316;
-}
-
-.iconEmerald {
-  background: #059669;
-  border-color: #059669;
-}
-
-.iconBlue {
-  background: #2563EB;
-  border-color: #2563EB;
-}
-
-.iconSvg {
-  width: 24px;
-  height: 24px;
-}
-
-.cdText {
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
+.iconImage {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
 }
 
 .platformName {

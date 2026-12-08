@@ -26,6 +26,8 @@ export default function ScrollAnimator() {
     );
 
     const prepareSection = (section) => {
+      if (section.hasAttribute("data-no-scroll-animations")) return;
+
       section.querySelectorAll("h1, h2, h3").forEach((element) => {
         if (!element.classList.contains("reveal") && !element.classList.contains("reveal-left")) {
           element.classList.add("reveal");

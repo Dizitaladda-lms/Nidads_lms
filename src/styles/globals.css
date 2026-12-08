@@ -28,8 +28,8 @@
   --color-accent-strong: #1D4ED8;
   --color-danger: #dc2626;
   --color-blue-glow: rgba(56, 189, 248, 0.22);
-  --radius-md: 0.75rem;
-  --radius-lg: 1.5rem;
+  --radius-md: 0;
+  --radius-lg: 0;
   --shadow-card: 0 10px 32px rgba(37, 99, 235, 0.08);
   --shadow-glow: 0 0 32px rgba(56, 189, 248, 0.16);
   --space-section-sm: clamp(32px, 4vw, 48px);
@@ -691,4 +691,36 @@ a:hover {
   :is(body[data-blog-theme="light"], body:has(.blog-page[data-theme="light"])) nav #navbar-menu {
     background: rgba(255, 255, 255, 0.96);
   }
+}
+
+/* Keep box-shaped UI square site-wide while retaining intentional circles. */
+:where(
+  [class*="card" i],
+  [class*="panel" i],
+  [class*="box" i],
+  [class*="tile" i],
+  [class*="modal" i],
+  [class*="popup" i],
+  [class*="popover" i],
+  [class*="badge" i],
+  [class*="chip" i],
+  [class*="pill" i],
+  [class*="photowrap" i],
+  button:not([class*="circle" i]):not([class*="avatar" i]):not([class*="icon" i]):not([class*="float" i]),
+  input,
+  select,
+  textarea,
+  a[class*="btn" i],
+  a[class*="button" i]
+) {
+  border-radius: 0 !important;
+}
+
+body[data-site-theme="light"]:not(:has(.blog-page))
+  section[class*="PlatformRatings"]
+  [class*="__card"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
