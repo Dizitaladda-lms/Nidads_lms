@@ -32,6 +32,11 @@
   --radius-lg: 1.5rem;
   --shadow-card: 0 10px 32px rgba(37, 99, 235, 0.08);
   --shadow-glow: 0 0 32px rgba(56, 189, 248, 0.16);
+  --space-section-sm: clamp(32px, 4vw, 48px);
+  --space-section-md: clamp(36px, 5vw, 64px);
+  --space-section-lg: clamp(40px, 5.5vw, 72px);
+  --space-header-gap: 24px;
+  --space-grid-gap: clamp(24px, 3vw, 32px);
 }
 
 body[data-site-theme="dark"] {
