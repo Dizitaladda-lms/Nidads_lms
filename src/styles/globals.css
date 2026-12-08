@@ -3,6 +3,11 @@
    ===================================================== */
 
 :root {
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-jost: "Jost", system-ui, sans-serif;
+  --font-geist-sans: "Geist", "Inter", system-ui, sans-serif;
+  --font-geist-mono: "Geist Mono", monospace;
   --blue: #2563EB;
   --blue-d: #1D4ED8;
   --navy: #0B1B3A;

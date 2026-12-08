@@ -1,37 +1,68 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import styles from "./ExpertMentors.module.css";
 import PopupButton from "@/components/PopupButton";
 
-const mentors = [
+// Data-driven trainers list — add or edit trainers here
+const trainers = [
   {
-    name: "Miss Shagun shrivastav",
-    role: "Lead Data Science Trainer · ML & AI",
-    headline:
-      "4+ years of industry experience in Machine Learning, Deep Learning, and AI. Specializes in building end-to-end ML pipelines and deploying models at scale.",
-    stats: "4.9 ★ 320+ reviews",
-    chips: ["ML & Deep Learning", "1:1 Doubt Support"],
-    img: "/shagun.png",
+    name: "Shagun Shrivastav",
+    role: "Lead Data Science Trainer",
+    experience: "4+ yrs experience",
+    tags: ["Machine Learning", "AI"],
+    image: "/shagun.png",
+    bio: "4+ years of industry experience in Machine Learning, Deep Learning, and AI. Specializes in building end-to-end ML pipelines and deploying models at scale.",
     hasVideoDemo: true,
   },
   {
-    name: "Mr. Deepanshu Soni",
-    role: "Senior Data Analyst · BI & Visualisation",
-    headline:
-      "3 years of experience in Data Analytics, Power BI, Tableau, and SQL. Expert in turning raw datasets into actionable business insights.",
-    stats: "4.8 ★ 280+ reviews",
-    chips: ["Power BI & Tableau", "SQL & Python"],
-    img: "/deepanshu.jpeg",
+    name: "Deepanshu Soni",
+    role: "Senior Data Analyst",
+    experience: "3+ yrs experience",
+    tags: ["Power BI", "SQL"],
+    image: "/deepanshu.jpeg",
+    bio: "3+ years of experience in Data Analytics, Power BI, Tableau, and SQL. Expert in turning raw datasets into actionable business insights.",
   },
   {
-    name: "Gulshan Kumar",
-    role: "Founder",
-    headline:
-      "Dr. Gulshan Kumar is the Founder and Head Trainer at DizitalAdda, with over 10 years of hands-on experience in Education Industry. He holds a doctoral qualification and has spent his career at the intersection of marketing strategy, content writing, and AI-driven analytics.",
-    img: "/about/gulshan-kumar.webp",
-    chips: ["Education", "Career Counseling"],
+    name: "Dr. Gulshan Kumar",
+    role: "Founder & Trainer",
+    experience: "Founder",
+    tags: ["Career Guidance", "Python"],
+    image: "/about/gulshan-kumar.webp",
+    bio: "Founder and Head Trainer with over 10 years of hands-on experience in the Education Industry, combining AI-driven analytics, strategy, and career mentorship.",
+  },
+  {
+    name: "Arjun Mehta",
+    role: "Junior Trainer",
+    experience: "2+ yrs experience",
+    tags: ["Python", "SQL"],
+    image: "/mentors/arjun-mehta.jpg",
+    bio: "Specializes in foundational Python programming, SQL querying, and hands-on coding exercises for beginners entering data analytics.",
+  },
+  {
+    name: "Priya Sharma",
+    role: "Data Science Trainer",
+    experience: "3+ yrs experience",
+    tags: ["Machine Learning", "Statistics"],
+    image: "/mentors/priya-sharma.jpg",
+    bio: "Focuses on statistical modeling, exploratory data analysis, and supervised machine learning workflows with real-world datasets.",
+  },
+  {
+    name: "Neelam Sharma",
+    role: "Associate Trainer",
+    experience: "2+ yrs experience",
+    tags: ["Data Visualization", "Excel"],
+    image: "/mentors/neelam-sharma.jpg",
+    bio: "Guides students in spreadsheet analytics, interactive reporting, and clear data storytelling for business decision-making.",
+  },
+  {
+    name: "Rohan Malhotra",
+    role: "Associate Trainer",
+    experience: "2+ yrs experience",
+    tags: ["Power BI", "Data Analytics"],
+    image: "/mentors/rohan-malhotra.jpg",
+    bio: "Mentors learners on end-to-end BI dashboard creation, DAX calculations, and interview preparation for data analyst roles.",
   },
 ];
 
@@ -39,8 +70,21 @@ const TRAINER_VIDEO_ID = "GX9GQUE0xjo";
 
 export default function ExpertMentors() {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [selectedTrainer, setSelectedTrainer] = useState(null);
+
+  useEffect(() => {
+    if (!selectedTrainer) return;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedTrainer(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedTrainer]);
 
   const handleStartPlay = () => {
+    setSelectedTrainer(null);
     setIsPlaying(true);
     const elem = document.getElementById("trainer-spotlight-video");
     if (elem) {
@@ -49,63 +93,141 @@ export default function ExpertMentors() {
   };
 
   return (
-    <section className={styles.section} id="expert-mentors">
+    <section
+      className={styles.section}
+      id="expert-mentors"
+      aria-labelledby="expert-mentors-heading"
+    >
       <div className={styles.container}>
-        <div className={styles.header}>
-          <p className={styles.overline}>Learn Directly from</p>
-          <h2 className={styles.title}>
-            Our <span style={{ color: "#38b6ff" }}>Expert Market</span> Mentors
+        <header className={styles.header}>
+          <p className={styles.overline}>Our Mentors &amp; Faculty</p>
+          <h2 id="expert-mentors-heading" className={styles.title}>
+            Learn From <span>Expert Market</span> Mentors
           </h2>
           <p className={styles.subtitle}>
-            At NIDADS, you learn from active industry professionals who build, deploy, and scale real-world Data Science and AI solutions every day.
+            At NIDADS, you learn directly from active industry professionals who
+            build, deploy, and scale real-world Data Science and AI solutions.
           </p>
-        </div>
+        </header>
 
+        {/* 4-column responsive trainer grid */}
         <div className={styles.grid}>
-          {mentors.map((mentor) => (
-            <article key={mentor.name} className={styles.card}>
-              <div className={styles.cardHeader}>
-                <div className={styles.avatarWrapper}>
-                  <Image
-                    src={mentor.img}
-                    alt={mentor.name}
-                    className={styles.avatar}
-                    width={96}
-                    height={96}
-                    sizes="96px"
-                    loading="lazy"
-                  />
-                </div>
-                <div>
-                  <p className={styles.cardTag}>Market Mentor</p>
-                  <h3 className={styles.cardName}>{mentor.name}</h3>
-                  <p className={styles.cardRole}>{mentor.role}</p>
+          {trainers.map((trainer) => (
+            <article key={trainer.name} className={styles.card}>
+              {/* 4:5 portrait photo with top-left badge & bottom overlay */}
+              <div className={styles.photoWrap}>
+                <Image
+                  src={trainer.image}
+                  alt={`${trainer.name} - ${trainer.role}`}
+                  className={styles.photo}
+                  fill
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                  loading="lazy"
+                />
+                <span className={styles.expBadge}>{trainer.experience}</span>
+                <div className={styles.photoOverlay}>
+                  <h3 className={styles.cardName}>{trainer.name}</h3>
+                  <p className={styles.cardRole}>{trainer.role}</p>
                 </div>
               </div>
 
-              <p className={styles.cardText}>{mentor.headline}</p>
+              {/* Card footer: 2 subject tags + View profile button pinned to bottom */}
+              <div className={styles.cardBody}>
+                <div className={styles.chipRow}>
+                  {trainer.tags.slice(0, 2).map((tag) => (
+                    <span key={tag} className={styles.chip}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
 
-              <div className={styles.chipRow}>
-                {mentor.chips.map((chip) => (
-                  <span key={chip} className={styles.chip}>
-                    {chip}
-                  </span>
-                ))}
-              </div>
-
-              {mentor.hasVideoDemo && (
                 <button
                   type="button"
-                  className={styles.watchDemoBtn}
-                  onClick={handleStartPlay}
-                  aria-label="Watch Miss Shagun's teaching demo"
+                  className={styles.profileBtn}
+                  onClick={() => setSelectedTrainer(trainer)}
+                  aria-label={`View profile of ${trainer.name}`}
                 >
-                  <span>Watch Teaching Demo</span>
+                  View profile
                 </button>
-              )}
+              </div>
             </article>
           ))}
         </div>
+
+        {/* Profile Modal */}
+        {selectedTrainer && (
+          <div
+            className={styles.modalBackdrop}
+            role="presentation"
+            onClick={() => setSelectedTrainer(null)}
+          >
+            <div
+              className={styles.modalDialog}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="trainer-modal-title"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className={styles.modalClose}
+                onClick={() => setSelectedTrainer(null)}
+                aria-label="Close trainer profile"
+              >
+                ×
+              </button>
+
+              <div className={styles.modalTop}>
+                <div className={styles.modalPhotoWrap}>
+                  <Image
+                    src={selectedTrainer.image}
+                    alt={`${selectedTrainer.name} - ${selectedTrainer.role}`}
+                    className={styles.photo}
+                    fill
+                    sizes="140px"
+                  />
+                </div>
+                <div className={styles.modalHeaderInfo}>
+                  <span className={styles.modalBadge}>
+                    {selectedTrainer.experience}
+                  </span>
+                  <h3 id="trainer-modal-title" className={styles.modalName}>
+                    {selectedTrainer.name}
+                  </h3>
+                  <p className={styles.modalRole}>{selectedTrainer.role}</p>
+                  <div className={styles.chipRow}>
+                    {selectedTrainer.tags.map((tag) => (
+                      <span key={tag} className={styles.chip}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <p className={styles.modalBio}>{selectedTrainer.bio}</p>
+
+              <div className={styles.modalActions}>
+                {selectedTrainer.hasVideoDemo && (
+                  <button
+                    type="button"
+                    className={styles.modalPrimaryBtn}
+                    onClick={handleStartPlay}
+                  >
+                    Watch Teaching Demo
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className={styles.modalSecondaryBtn}
+                  onClick={() => setSelectedTrainer(null)}
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Featured Large Trainer Spotlight Video Banner */}
         <div className={styles.spotlightBanner} id="trainer-spotlight-video">

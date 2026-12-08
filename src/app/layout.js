@@ -1,4 +1,3 @@
-import { Geist, Geist_Mono, Jost, Plus_Jakarta_Sans, Inter } from "next/font/google";
 import Script from "next/script";
 import "../styles/globals.css";
 import Navbar from "@/components/layout/navbar";
@@ -7,33 +6,6 @@ import GlobalEnquiryPopup from "@/components/GlobalEnquiryPopup";
 import FloatingContactButtons from "@/components/FloatingContactButtons";
 import ScrollAnimator from "@/components/ScrollAnimator";
 import DomErrorGuard from "@/components/NavigationErrorBoundary";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const jost = Jost({
-  variable: "--font-jost",
-  subsets: ["latin"],
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 export const metadata = {
   verification: {
@@ -142,13 +114,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {/* End Google Tag Manager */}
         {/* performance hints to reduce render-blocking */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Jost:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        />
 
         <link rel="preconnect" href="https://nidads.com" />
       </head>
       <body
         data-site-theme="light"
-        className={`${geistSans.variable} ${geistMono.variable} ${jost.variable} ${plusJakarta.variable} ${inter.variable} app-shell`}
+        className="app-shell"
         suppressHydrationWarning
       >
         {/* Google Tag Manager (noscript) */}
