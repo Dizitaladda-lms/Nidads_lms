@@ -20,7 +20,6 @@ import PostGraduationProgram from "@/components/homeSections/PostGraduationProgr
 import CertificateSection from "@/components/homeSections/CertificateSection";
 import FormEnd from "@/components/homeSections/formend.jsx";
 import VideoTestimonials from "@/components/homeSections/VideoTestimonials";
-import StudentReviews from "@/components/homeSections/StudentReviews";
 // import PrSection from "@/components/homeSections/PrSection";
 import CourseSection2 from "../components/CourseSection/CourseSection2";
 import { buildMeta } from "@/lib/seo";
@@ -138,7 +137,6 @@ export default function Home() {
 
       <Hero9 />
       <VideoTestimonials />
-      <StudentReviews />
       {/* <PrSection /> */}
       <FormEnd />
       <Hero8 />
