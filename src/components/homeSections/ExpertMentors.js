@@ -360,9 +360,9 @@ export default function ExpertMentors() {
                   padding: "14px 28px",
                   fontSize: "15px",
                   borderRadius: "999px",
-                  background: "rgba(255,255,255,0.08)",
-                  color: "#fff",
-                  border: "1px solid rgba(255,255,255,0.25)",
+                  background: "var(--color-bg)",
+                  color: "var(--color-text)",
+                  border: "1px solid var(--color-border)",
                   fontWeight: "600",
                 }}
               >
@@ -412,11 +412,9 @@ export default function ExpertMentors() {
                   loading="lazy"
                 />
                 <div className={styles.spotlightOverlay} />
-                <div className={styles.spotlightPlayPill}>
-                  <span>PLAY VIDEO</span>
-                </div>
-                <div className={styles.spotlightCardLabel}>
-                  <span>Click to Play Demo</span>
+                <div className={styles.spotlightWatchCta}>
+                  <span aria-hidden="true">▶</span>
+                  <span>Watch Video</span>
                 </div>
               </>
             )}
