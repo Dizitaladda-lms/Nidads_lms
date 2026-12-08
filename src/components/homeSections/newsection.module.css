@@ -1,5 +1,5 @@
 .section {
-  padding: 120px 80px;
+  padding: var(--space-section-lg) clamp(16px, 4vw, 32px);
   background:
     radial-gradient(ellipse 65% 55% at 10% 30%, rgba(80, 180, 255, 0.22) 0%, transparent 55%),
     radial-gradient(ellipse 50% 45% at 80% 15%, rgba(36, 80, 255, 0.18) 0%, transparent 50%),
@@ -13,7 +13,7 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
-  gap: 80px;
+  gap: var(--space-grid-gap);
 }
 
 .badge {
@@ -218,11 +218,11 @@
 ================================ */
 @media (max-width: 1100px) {
   .section {
-    padding: 100px 60px;
+    padding: var(--space-section-md) clamp(16px, 4vw, 32px);
   }
 
   .container {
-    gap: 60px;
+    gap: var(--space-grid-gap);
   }
 
   .heading {
@@ -243,12 +243,12 @@
 ================================ */
 @media (max-width: 900px) {
   .section {
-    padding: 80px 40px;
+    padding: var(--space-section-md) clamp(16px, 4vw, 24px);
   }
 
   .container {
     grid-template-columns: 1fr; /* 👈 STACK */
-    gap: 50px;
+    gap: var(--space-grid-gap);
   }
 
   .heading {

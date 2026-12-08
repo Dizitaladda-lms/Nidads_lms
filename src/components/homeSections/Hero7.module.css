@@ -1,6 +1,6 @@
 .hero {
-  min-height: 100vh;
-  padding: 60px 20px;
+  min-height: auto;
+  padding: var(--space-section-md) 20px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -16,7 +16,7 @@
 /* Header Styles */
 .header {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: var(--space-header-gap);
 }
 
 .title {

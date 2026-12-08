@@ -4,10 +4,10 @@
 .BannerContainer {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  min-height: auto;
   height: auto;
-  padding-top: 104px;
-  padding-bottom: 52px;
+  padding-top: calc(var(--space-section-lg) + 28px);
+  padding-bottom: var(--space-section-md);
   overflow: hidden;
   isolation: isolate;
   background: linear-gradient(180deg, #F3F8FF, #ffffff);

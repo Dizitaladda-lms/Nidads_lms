@@ -1,6 +1,6 @@
 .hero {
   min-height: auto;
-  padding: 36px 12px;
+  padding: var(--space-section-md) 12px;
   position: relative;
   overflow: hidden;
   background:
@@ -19,7 +19,7 @@
 
 /* Header */
 .header {
-  margin-bottom: 30px;
+  margin-bottom: var(--space-header-gap);
   text-align: center;
 }
 

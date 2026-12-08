@@ -1,5 +1,5 @@
 .section {
-  padding: 80px 24px;
+  padding: var(--space-section-md) clamp(16px, 4vw, 24px);
   color: #cfd6df;
   background:
     radial-gradient(ellipse 65% 55% at 80% 25%, rgba(56, 182, 255, 0.18) 0%, transparent 55%),
@@ -29,7 +29,7 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 60px;
+  gap: var(--space-grid-gap);
   align-items: center;
   position: relative;
   z-index: 1;

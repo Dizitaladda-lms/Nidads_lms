@@ -4,7 +4,7 @@
   width: 100%;
   background: #eaf2ff;
   color: #0f1f3d;
-  padding: 72px 24px;
+  padding: var(--space-section-md) clamp(16px, 4vw, 24px);
 }
 
 .inner {
@@ -12,7 +12,7 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1.05fr;
-  gap: 56px;
+  gap: var(--space-grid-gap);
   align-items: center;
 }
 

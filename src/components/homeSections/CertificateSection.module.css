@@ -1,6 +1,6 @@
 .section {
   width: 100%;
-  padding: 80px 24px;
+  padding: var(--space-section-md) clamp(16px, 4vw, 24px);
   background:
     radial-gradient(ellipse 60% 50% at 50% 0%, rgba(56, 182, 255, 0.18) 0%, transparent 55%),
     radial-gradient(ellipse 50% 45% at 10% 80%, rgba(36, 80, 255, 0.13) 0%, transparent 50%),
@@ -17,7 +17,7 @@
 /* Header */
 .header {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: var(--space-header-gap);
 }
 
 .badge {

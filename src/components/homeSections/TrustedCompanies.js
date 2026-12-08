@@ -8,7 +8,7 @@ const companies = {
   mnc: [
     { name: "Amazon", logo: "/logos/amazon.jpg" },
     { name: "Apple", logo: "/logos/apple.png" },
-    { name: "Meta", logo: "/logos/meta.png" },
+    { name: "Meta", logo: "/logos/meta.svg" },
     { name: "Adobe", logo: "/logos/adobe.png" },
     { name: "YouTube / Google", logo: "/logos/youtube.png" },
     { name: "Deloitte", logo: null },
@@ -18,7 +18,7 @@ const companies = {
     { name: "Accenture", logo: "/logos/accenture.svg" },
     { name: "Microsoft", logo: "/logos/microsoft.png" },
     { name: "Capgemini", logo: null },
-    { name: "BBC", logo: "/logos/bbc.png" },
+    { name: "BBC", logo: "/logos/bbc.png", imageFilter: "brightness(0)" },
     { name: "Netflix", logo: "/logos/netflix.png" },
   ],
   indian: [
@@ -92,6 +92,7 @@ function CompanyCard({ company }) {
           height={64}
           loading="lazy"
           sizes="(max-width: 640px) 145px, 185px"
+          style={company.imageFilter ? { filter: company.imageFilter } : undefined}
           onError={() => setImageUnavailable(true)}
         />
       ) : (
@@ -103,11 +104,8 @@ function CompanyCard({ company }) {
 
 export default function TrustedCompanies() {
   const [activeTab, setActiveTab] = useState("mnc");
-  const [showAll, setShowAll] = useState(false);
 
-  const activeCategory = categories.find((category) => category.id === activeTab);
   const currentCompanies = companies[activeTab];
-  const visibleCompanies = showAll ? currentCompanies : currentCompanies.slice(0, 12);
 
   return (
     <section className={styles.section}>
@@ -132,10 +130,7 @@ export default function TrustedCompanies() {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => {
-                  setActiveTab(category.id);
-                  setShowAll(false);
-                }}
+                onClick={() => setActiveTab(category.id)}
                 className={`${styles.tabButton} ${
                   isActive ? styles.tabButtonActive : ""
                 }`}
@@ -147,22 +142,10 @@ export default function TrustedCompanies() {
         </div>
 
         <div className={styles.logoGrid} key={activeTab}>
-          {visibleCompanies.map((company) => (
+          {currentCompanies.map((company) => (
             <CompanyCard key={company.name} company={company} />
           ))}
         </div>
-
-        {currentCompanies.length > 12 && (
-          <button
-            type="button"
-            className={styles.viewAllButton}
-            aria-expanded={showAll}
-            aria-label={`${showAll ? "Show fewer" : "View all"} ${activeCategory.label}`}
-            onClick={() => setShowAll((previous) => !previous)}
-          >
-            {showAll ? "Show less" : "View all"}
-          </button>
-        )}
       </div>
     </section>
   );

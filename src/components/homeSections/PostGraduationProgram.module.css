@@ -1,5 +1,5 @@
 .section {
-  padding: 40px 24px;
+  padding: var(--space-section-sm) clamp(16px, 4vw, 24px);
   color: #cfd6df;
   background:
     radial-gradient(ellipse 65% 55% at 20% 30%, rgba(56, 182, 255, 0.16) 0%, transparent 55%),

@@ -174,31 +174,12 @@
 }
 
 .logoFallback {
-  color: #ffffff;
+  color: #1f2937;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   font-weight: 700;
   text-align: center;
   overflow-wrap: anywhere;
-}
-
-.viewAllButton {
-  align-self: center;
-  padding: 10px 18px;
-  border: 1px solid rgba(56, 182, 255, 0.45);
-  border-radius: 8px;
-  background: transparent;
-  color: #79c7ff;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.viewAllButton:hover {
-  color: #ffffff;
-  border-color: #38b6ff;
-  background: rgba(56, 182, 255, 0.1);
 }
 
 /* ===============================
