@@ -1,36 +1,48 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import styles from "./CertificateSection.module.css";
 
 const certificates = [
   {
     id: 1,
+    student: "Abhishek Rawat",
+    program: "Advanced Data Science",
     image: encodeURI("/certificates/Abhishek Rawat - Advanced Data Science.webp"),
     alt: "Abhishek Rawat - Advanced Data Science Certificate",
   },
   {
     id: 2,
+    student: "Mohit Kumar",
+    program: "Data Science & AI",
     image: encodeURI("/certificates/Mohit Kumar - NIDADS New.webp"),
     alt: "Mohit Kumar - NIDADS Certificate",
   },
   {
     id: 3,
+    student: "Pallavi Yadav",
+    program: "Advanced Data Science",
     image: encodeURI("/certificates/Pallavi Yadav - Advanced Data Science.webp"),
     alt: "Pallavi Yadav - Advanced Data Science Certificate",
   },
   {
     id: 4,
+    student: "Priya",
+    program: "Advanced Data Science",
     image: encodeURI("/certificates/Priya - Advanced Data Science.webp"),
     alt: "Priya - Advanced Data Science Certificate",
   },
   {
     id: 5,
+    student: "Shubham Negi",
+    program: "Advanced Data Science",
     image: encodeURI("/certificates/Shubham Negi - Advanced Data Science.webp"),
     alt: "Shubham Negi - Advanced Data Science Certificate",
   },
   {
     id: 6,
+    student: "Divyanshu Mishra",
+    program: "Advanced Data Science",
     image: encodeURI("/certificates/_Divyanshu Mishra - Advanced Data Science.webp"),
     alt: "Divyanshu Mishra - Advanced Data Science Certificate",
   },
@@ -39,13 +51,21 @@ const certificates = [
 export default function CertificateSection() {
   const [isOpen, setIsOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [flipDir, setFlipDir] = useState("next");
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
+    setFlipDir("next");
     setCurrentIndex((prev) => (prev === certificates.length - 1 ? 0 : prev + 1));
-  };
+  }, []);
 
-  const prevSlide = () => {
+  const prevSlide = useCallback(() => {
+    setFlipDir("prev");
     setCurrentIndex((prev) => (prev === 0 ? certificates.length - 1 : prev - 1));
+  }, []);
+
+  const goToSlide = (index) => {
+    setFlipDir(index >= currentIndex ? "next" : "prev");
+    setCurrentIndex(index);
   };
 
   useEffect(() => {
@@ -57,7 +77,9 @@ export default function CertificateSection() {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
+  }, [isOpen, nextSlide, prevSlide]);
+
+  const activeCert = certificates[currentIndex];
 
   return (
     <section
@@ -72,10 +94,10 @@ export default function CertificateSection() {
             <span className={styles.titleAccent}>Industry-Recognized</span>{" "}
             Certificates
           </h2>
-          <p>
+          <p className={styles.headerSub}>
             {isOpen
-              ? "Use the arrows to browse real NIDADS student certificates inside the portfolio folder."
-              : "Click the NIDADS certificate folder below to open and view real industry-recognized certificates."}
+              ? "Click the arrows to flip through real NIDADS certificates inside the folder."
+              : "Click the NIDADS leather folder below to open it and flip through real certificates."}
           </p>
         </header>
 
@@ -88,30 +110,49 @@ export default function CertificateSection() {
               onClick={() => setIsOpen(true)}
               aria-label="Open NIDADS certificate folder to view certificates"
             >
-              {/* Gold corner brackets */}
               <span className={styles.cornerTopRight} aria-hidden="true" />
               <span className={styles.cornerBottomRight} aria-hidden="true" />
-              {/* Left spine crease */}
               <span className={styles.folderSpine} aria-hidden="true" />
 
               <div className={styles.stitchedInner}>
+                {/* Curved arched title matching physical folder */}
                 <div className={styles.folderTopBlock}>
-                  <p className={styles.goldArcTitle}>
-                    Data Science &amp; Data Analytics Institute
-                  </p>
-                  <p className={styles.goldItalicSub}>
+                  <svg
+                    className={styles.goldArchSvg}
+                    viewBox="0 0 420 84"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <path
+                        id="nidadsFolderArch"
+                        d="M 28,74 A 190,130 0 0,1 392,74"
+                      />
+                    </defs>
+                    <text className={styles.goldArchSvgText}>
+                      <textPath
+                        href="#nidadsFolderArch"
+                        startOffset="50%"
+                        textAnchor="middle"
+                      >
+                        Data Science &amp; Data Analytics Institute
+                      </textPath>
+                    </text>
+                  </svg>
+
+                  <span className={styles.goldItalicSub}>
                     India&apos;s only ecosystem provides
-                  </p>
-                  <p className={styles.goldProgramLine}>
+                  </span>
+                  <span className={styles.goldProgramLine}>
                     Certification | Diploma | Degree - UG-PG Program
-                  </p>
+                  </span>
                 </div>
 
+                {/* Center NIDADS Gold Foil Logo */}
                 <div className={styles.folderBrandBlock}>
                   <div className={styles.goldLogoMark}>
                     <svg
-                      width="32"
-                      height="32"
+                      width="36"
+                      height="36"
                       viewBox="0 0 36 36"
                       fill="none"
                       aria-hidden="true"
@@ -132,33 +173,37 @@ export default function CertificateSection() {
                   </span>
                 </div>
 
+                {/* Bottom Collaboration & Stats */}
                 <div className={styles.folderBottomBlock}>
-                  <p className={styles.goldCollab}>In Collaboration With</p>
-                  <p className={styles.goldStatsLine}>
+                  <span className={styles.goldCollab}>
+                    In Collaboration With
+                  </span>
+                  <span className={styles.goldStatsLine}>
                     4000 Schools | 400 College | 80 Universities
-                  </p>
-                  <p className={styles.goldStatsLine}>
+                  </span>
+                  <span className={styles.goldStatsLine}>
                     200+ Trainers | 600+ Placement Partners | 25000 Students
-                  </p>
-                  <p className={styles.goldContactLine}>
+                  </span>
+                  <span className={styles.goldContactLine}>
                     www.nigape.com &nbsp;|&nbsp; +91 9205436796 &nbsp;|&nbsp;
                     +91 8810606010
-                  </p>
+                  </span>
                 </div>
 
                 <span className={styles.openFolderCta}>
-                  Click Folder to Open Certificates
+                  Click Folder to Open
                   <span aria-hidden="true">→</span>
                 </span>
               </div>
             </button>
           </div>
         ) : (
-          /* OPENED CERTIFICATE FOLDER VIEWER */
+          /* OPENED 2-PAGE LEATHER FOLDER WITH THIN PAGE FLIP */
           <div className={styles.openedFolderWrapper}>
             <div className={styles.openedTopBar}>
               <span className={styles.openedCounter}>
-                Certificate {currentIndex + 1} of {certificates.length}
+                Page {currentIndex + 1} of {certificates.length} &bull;{" "}
+                {activeCert.student}
               </span>
               <button
                 type="button"
@@ -169,45 +214,67 @@ export default function CertificateSection() {
               </button>
             </div>
 
-            <div className={styles.carousel}>
+            <div className={styles.openBookRow}>
               <button
                 type="button"
-                className={`${styles.navButton} ${styles.prevButton}`}
+                className={styles.navButton}
                 onClick={prevSlide}
-                aria-label="Previous certificate"
+                aria-label="Previous certificate page"
               >
                 ‹
               </button>
 
-              <div className={styles.openedFolderFrame}>
-                <div className={styles.carouselContainer}>
+              <div className={styles.openLeatherSpread}>
+                {/* LEFT INNER POCKET FLAP */}
+                <div className={styles.leftFlap} aria-hidden="true">
+                  <div className={styles.leftFlapPocket}>
+                    <span className={styles.pocketGoldTag}>
+                      NIDADS PORTFOLIO
+                    </span>
+                    <div className={styles.pocketSeal}>
+                      <span className={styles.pocketBrand}>nidads</span>
+                      <span className={styles.pocketSub}>
+                        Verified Student Credential
+                      </span>
+                    </div>
+                    <div className={styles.pocketMeta}>
+                      <span>Holder: {activeCert.student}</span>
+                      <span>Program: {activeCert.program}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* CENTER BOOK SPINE */}
+                <div className={styles.centerBookSpine} aria-hidden="true" />
+
+                {/* RIGHT CERTIFICATE PAGE WITH THIN PAPER FLIP */}
+                <div className={styles.rightPageStage}>
+                  <div className={styles.paperStackUnderlay} aria-hidden="true" />
                   <div
-                    className={styles.carouselTrack}
-                    style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+                    key={`${activeCert.id}-${flipDir}`}
+                    className={`${styles.certificateSheet} ${
+                      flipDir === "next"
+                        ? styles.pageTurnNext
+                        : styles.pageTurnPrev
+                    }`}
                   >
-                    {certificates.map((cert) => (
-                      <div key={cert.id} className={styles.certificateCard}>
-                        <div className={styles.certificateImage}>
-                          <img
-                            src={cert.image}
-                            alt={cert.alt}
-                            loading="lazy"
-                            onError={(e) => {
-                              e.currentTarget.src = "/placeholder.svg";
-                            }}
-                          />
-                        </div>
-                      </div>
-                    ))}
+                    <img
+                      src={activeCert.image}
+                      alt={activeCert.alt}
+                      className={styles.certificateImg}
+                      onError={(e) => {
+                        e.currentTarget.src = "/placeholder.svg";
+                      }}
+                    />
                   </div>
                 </div>
               </div>
 
               <button
                 type="button"
-                className={`${styles.navButton} ${styles.nextButton}`}
+                className={styles.navButton}
                 onClick={nextSlide}
-                aria-label="Next certificate"
+                aria-label="Next certificate page"
               >
                 ›
               </button>
@@ -224,7 +291,7 @@ export default function CertificateSection() {
                   className={`${styles.dot} ${
                     currentIndex === index ? styles.dotActive : ""
                   }`}
-                  onClick={() => setCurrentIndex(index)}
+                  onClick={() => goToSlide(index)}
                 />
               ))}
             </div>
