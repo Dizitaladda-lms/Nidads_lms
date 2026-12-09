@@ -1,230 +1,178 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Play, X } from "lucide-react";
+import Image from "next/image";
 import styles from "./VideoTestimonials.module.css";
-import PopupButton from "@/components/PopupButton";
 
 const VIDEOS = [
   {
     id: "pgg6p_TfrN8",
     name: "NIDADS Student",
-    role: "Data Analytics Trainee",
     title: "Real Learning Experience at NIDADS",
-    badge: "Student Review",
     course: "Data Analytics & AI",
     startTime: 0,
-    rating: "5.0 Rating",
   },
   {
     id: "miVSa95wPdg",
     name: "Pranjal",
-    role: "Data Science Aspirant",
     title: "Happy Learning Journey in Data Science",
-    badge: "Alumni Story",
     course: "Data Science & Analytics",
     startTime: 0,
-    rating: "5.0 Rating",
   },
   {
     id: "GAphkSNI1Ao",
     name: "NIDADS Learner",
-    role: "Machine Learning Student",
     title: "Practical Learning & Real Projects",
-    badge: "Verified Review",
     course: "Data Science & ML",
     startTime: 0,
-    rating: "5.0 Rating",
   },
   {
     id: "fKCxptOFfic",
     name: "Palak",
-    role: "Data Science Student",
-    title: "Palak's Learning Experience & Mentorship",
-    badge: "Student Testimonial",
+    title: "Learning Experience & Mentorship",
     course: "Data Science Master Program",
     startTime: 0,
-    rating: "5.0 Rating",
-  },
-  {
-    id: "4N0PKy5xj2o",
-    name: "Founder & Mentors",
-    role: "Inside NIDADS Campus",
-    title: "Founder Challenges Trainers & Students",
-    badge: "Campus & Mentorship",
-    course: "Practical Industry Training",
-    startTime: 11, // Starts at 0:11 (11s) as requested
-    rating: "5.0 Rating",
   },
 ];
 
 export default function VideoTestimonials() {
-  const [playingId, setPlayingId] = useState(null);
+  const [selectedVideo, setSelectedVideo] = useState(null);
   const trackRef = useRef(null);
 
-  const handlePlay = (id) => {
-    setPlayingId(id);
-  };
+  useEffect(() => {
+    if (!selectedVideo) return undefined;
 
-  const handleClose = (e) => {
-    e.stopPropagation();
-    setPlayingId(null);
-  };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setSelectedVideo(null);
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedVideo]);
 
   const scroll = (direction) => {
     if (!trackRef.current) return;
-    const cardWidth = 340;
-    const offset = direction === "left" ? -cardWidth * 1.5 : cardWidth * 1.5;
-    trackRef.current.scrollBy({ left: offset, behavior: "smooth" });
+    const distance = trackRef.current.clientWidth * 0.85;
+    trackRef.current.scrollBy({
+      left: direction === "left" ? -distance : distance,
+      behavior: "smooth",
+    });
   };
 
   return (
     <section className={styles.section} id="student-video-reviews">
-      <div className={styles.glowOrb} />
-
       <div className={styles.container}>
-        {/* Header */}
         <div className={styles.header}>
-          <div className={styles.badge}>
-            <span className={styles.badgeText}>Real Stories & Trainer Insights</span>
+          <div className={styles.headingCopy}>
+            <p className={styles.eyebrow}>Student Video Reviews</p>
+            <h2 className={styles.title}>
+              What Our <span className={styles.highlight}>Students Say</span>
+            </h2>
+            <p className={styles.description}>
+              Hear learners share their experiences with practical training,
+              mentorship, and projects at NIDADS.
+            </p>
           </div>
 
-          <h2 className={styles.title}>
-            Watch Our <span className={styles.highlight}>Trainers & Students</span> in Action
-          </h2>
-
-          <p className={styles.description}>
-            Don&apos;t just take our word for it. Watch how our expert mentors teach and hear directly from real students who transformed their careers with NIDADS.
-          </p>
-
-          {/* Trust Highlights */}
-          <div className={styles.trustBar}>
-            <div className={styles.trustItem}>
-              <span><strong>4.9 / 5</strong> Student Rating</span>
-            </div>
-            <div className={styles.trustDivider} />
-            <div className={styles.trustItem}>
-              <span><strong>25,000+</strong> Trained Learners</span>
-            </div>
-            <div className={styles.trustDivider} />
-            <div className={styles.trustItem}>
-              <span><strong>100%</strong> Placement Assistance</span>
-            </div>
-            <div className={styles.trustDivider} />
-            <div className={styles.trustItem}>
-              <span><strong>18+</strong> Top Hiring Partners</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Slider Controls Header */}
-        <div className={styles.sliderHeader}>
-          <div className={styles.sliderHint}>
-            <span>Select any video to play directly right here</span>
-          </div>
-          <div className={styles.controls}>
+          <div className={styles.controls} aria-label="Review carousel controls">
             <button
               className={styles.controlBtn}
               onClick={() => scroll("left")}
-              aria-label="Scroll left"
+              aria-label="Previous student reviews"
+              type="button"
             >
-              Previous
+              <ArrowLeft size={18} aria-hidden="true" />
             </button>
             <button
               className={styles.controlBtn}
               onClick={() => scroll("right")}
-              aria-label="Scroll right"
+              aria-label="Next student reviews"
+              type="button"
             >
-              Next
+              <ArrowRight size={18} aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* Video Track */}
         <div className={styles.sliderTrack} ref={trackRef}>
-          {VIDEOS.map((item) => {
-            const isPlaying = playingId === item.id;
-            const embedUrl = `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1${
-              item.startTime ? `&start=${item.startTime}` : ""
-            }`;
+          {VIDEOS.map((item) => (
+            <button
+              key={item.id}
+              className={styles.videoCard}
+              onClick={() => setSelectedVideo(item)}
+              type="button"
+              aria-label={`Watch ${item.name}: ${item.title}`}
+            >
+              <span className={styles.thumbnail}>
+                <Image
+                  className={styles.thumbImg}
+                  src={`https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`}
+                  alt={`${item.name} sharing a NIDADS learning experience`}
+                  loading="lazy"
+                  fill
+                  sizes="(max-width: 640px) 82vw, (max-width: 1024px) 50vw, 25vw"
+                  unoptimized
+                />
+                <span className={styles.gradientOverlay} aria-hidden="true" />
+                <span className={styles.playPill}>
+                  <Play size={13} fill="currentColor" aria-hidden="true" />
+                  Watch Video
+                </span>
+              </span>
 
-            return (
-              <div
-                key={item.id}
-                className={`${styles.videoCard} ${isPlaying ? styles.videoCardActive : ""}`}
-                onClick={() => !isPlaying && handlePlay(item.id)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    handlePlay(item.id);
-                  }
-                }}
-                aria-label={`Play video of ${item.name}`}
-              >
-                {isPlaying ? (
-                  <div className={styles.playerFrameWrapper}>
-                    <button
-                      className={styles.closePlayerBtn}
-                      onClick={handleClose}
-                      aria-label="Close video player"
-                    >
-                      Close
-                    </button>
-                    <iframe
-                      className={styles.iframePlayer}
-                      src={embedUrl}
-                      title={item.title}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                    />
-                  </div>
-                ) : (
-                  <div className={styles.thumbWrap}>
-                    <img
-                      className={styles.thumbImg}
-                      src={`https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`}
-                      alt={item.title}
-                      loading="lazy"
-                    />
-                    <div className={styles.gradientOverlay} />
-
-                    {/* Top Badges */}
-                    <div className={styles.cardTopRow}>
-                      <span className={styles.tagBadge}>{item.badge}</span>
-                      <span className={styles.shortIconBadge}>Shorts</span>
-                    </div>
-
-                    {/* Clean Play Pill Button */}
-                    <div className={styles.playBtnWrapper}>
-                      <div className={styles.playPill}>PLAY</div>
-                    </div>
-
-                    {/* Bottom Metadata */}
-                    <div className={styles.cardBottom}>
-                      <div className={styles.ratingTag}>{item.rating}</div>
-                      <h3 className={styles.cardTitle}>{item.title}</h3>
-                      <div className={styles.cardMeta}>
-                        <span>{item.name}</span>
-                        <span className={styles.cardCourse}>{item.course}</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Bottom CTA */}
-        <div className={styles.bottomCta}>
-          <p className={styles.bottomText}>
-            Want to transform your career like these learners? <strong>Talk to our mentors today.</strong>
-          </p>
-          <PopupButton className="btn btn--primary" style={{ padding: "14px 34px", fontSize: "16px" }}>
-            Book Free Career Counselling
-          </PopupButton>
+              <span className={styles.cardContent}>
+                <span className={styles.reviewSummary}>{item.title}</span>
+                <span className={styles.cardDivider} aria-hidden="true" />
+                <span className={styles.studentDetails}>
+                  <span className={styles.studentName}>{item.name}</span>
+                  <span className={styles.courseTag}>{item.course}</span>
+                </span>
+              </span>
+            </button>
+          ))}
         </div>
       </div>
+
+      {selectedVideo && (
+        <div
+          className={styles.lightbox}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Video review from ${selectedVideo.name}`}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setSelectedVideo(null);
+          }}
+        >
+          <div className={styles.lightboxContent}>
+            <button
+              className={styles.closePlayerBtn}
+              onClick={() => setSelectedVideo(null)}
+              aria-label="Close video"
+              type="button"
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
+            <div className={styles.playerFrame}>
+              <iframe
+                className={styles.iframePlayer}
+                src={`https://www.youtube-nocookie.com/embed/${selectedVideo.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1${
+                  selectedVideo.startTime ? `&start=${selectedVideo.startTime}` : ""
+                }`}
+                title={`${selectedVideo.name} - ${selectedVideo.title}`}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
