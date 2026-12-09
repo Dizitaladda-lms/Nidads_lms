@@ -44,6 +44,14 @@ const VIDEOS = [
     course: "Data Science & AI",
     embedUrl: "https://www.instagram.com/reel/DgtzfFgCIb3/embed/",
   },
+  {
+    id: "DguYdHAh8dN",
+    type: "instagram",
+    name: "NIDADS Learner",
+    title: "Practical Training & Mentorship Review",
+    course: "Data Analytics & AI",
+    embedUrl: "https://www.instagram.com/reel/DguYdHAh8dN/embed/",
+  },
 ];
 
 export default function VideoTestimonials() {

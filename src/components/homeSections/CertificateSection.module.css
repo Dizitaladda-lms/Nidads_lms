@@ -65,8 +65,8 @@
 .closedFolder {
   position: relative;
   width: 100%;
-  max-width: 500px;
-  padding: 16px 16px 16px 26px;
+  max-width: 390px;
+  padding: 14px 14px 14px 24px;
   background:
     radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.05), transparent 60%),
     linear-gradient(145deg, #1f1f22 0%, #0b0b0d 55%, #17171a 100%);
@@ -128,13 +128,13 @@
 
 .stitchedInner {
   border: 1px dashed rgba(212, 175, 55, 0.42);
-  padding: 22px 18px 22px;
+  padding: 28px 16px 26px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  min-height: 460px;
+  gap: 24px;
+  min-height: 540px;
 }
 
 .folderTopBlock {

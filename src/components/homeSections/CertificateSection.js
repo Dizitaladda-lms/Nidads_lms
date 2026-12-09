@@ -53,6 +53,15 @@ export default function CertificateSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flipDir, setFlipDir] = useState("next");
 
+  // Preload all certificate images on mount for instant folder open & page flip
+  useEffect(() => {
+    certificates.forEach((cert) => {
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = cert.image;
+    });
+  }, []);
+
   const nextSlide = useCallback(() => {
     setFlipDir("next");
     setCurrentIndex((prev) => (prev === certificates.length - 1 ? 0 : prev + 1));
