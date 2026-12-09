@@ -86,9 +86,9 @@ export default function CourseDetailClient({ course }) {
                 <h2 className={styles.sectionTitle}>{"What you'll learn"}</h2>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "20px" }}>
                   {course.whatYouWillLearn?.map((item, index) => (
-                    <div key={index} style={{ background: "rgba(6,26,43,0.7)", borderRadius: "12px", padding: "20px", display: "flex", alignItems: "flex-start", gap: "14px", boxShadow: "0 2px 8px rgba(30,41,59,0.08)" }}>
-                      <span style={{ color: "#4ade80", fontSize: "22px", marginTop: "2px" }}>✔️</span>
-                      <span style={{ color: "#c7ddff", fontSize: "15px", lineHeight: 1.6 }}>{item}</span>
+                    <div key={index} style={{ background: "var(--color-bg)", border: "1px solid var(--color-border)", borderRadius: "12px", padding: "20px", display: "flex", alignItems: "flex-start", gap: "14px", boxShadow: "var(--shadow-card)" }}>
+                      <span style={{ color: "var(--color-accent)", fontSize: "20px", marginTop: "2px" }}>✔️</span>
+                      <span style={{ color: "var(--color-text)", fontSize: "15px", lineHeight: 1.6 }}>{item}</span>
                     </div>
                   ))}
                 </div>

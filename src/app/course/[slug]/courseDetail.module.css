@@ -104,9 +104,10 @@
 /* ================= RIGHT COURSE CARD ================= */
 
 .courseCard {
-  background: radial-gradient(circle at top, #0f172a 0, #020617 60%);
+  background: var(--color-bg);
   border-radius: 16px;
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
   height: fit-content;
   position: sticky;
@@ -140,13 +141,13 @@
 
 .metaLabel {
   font-size: 13px;
-  color: #9ca3c7;
+  color: var(--color-muted);
 }
 
 .metaValue {
   font-size: 14px;
   font-weight: 600;
-  color: #e5f0ff;
+  color: var(--color-text);
   display: flex;
   align-items: center;
   gap: 4px;
@@ -178,7 +179,7 @@
 .priceAmount {
   font-size: 24px;
   font-weight: 700;
-  color: #f9fafb;
+  color: var(--color-text);
   line-height: 1;
 }
 
@@ -217,21 +218,21 @@
 .enrollButton {
   width: 100%;
   padding: 14px 20px;
-  background: linear-gradient(135deg, #38bdf8, #2563eb);
-  color: #020617;
+  background: var(--color-accent);
+  color: #ffffff;
   border: none;
   border-radius: 8px;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.3s ease;
-  margin-bottom: 24px;
+  margin-bottom: 12px;
 }
 
 .enrollButton:hover {
-  background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+  background: var(--color-accent-strong);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.5);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.28);
 }
 
 .includesSection {
@@ -272,17 +273,17 @@
 }
 
 .sectionBox {
-  padding: 32px;
-  background: radial-gradient(circle at top, #0f172a 0, #020617 60%);
+  padding: 28px;
+  background: var(--color-surface);
   border-radius: 16px;
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  border: 1px solid var(--color-border);
 }
 
 .sectionTitle {
   font-size: clamp(22px, 3vw, 28px);
   font-weight: 700;
-  color: #e5f0ff;
-  margin: 0 0 24px 0;
+  color: var(--color-text);
+  margin: 0 0 20px 0;
 }
 
 /* Modules */
@@ -291,13 +292,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .moduleCount {
   padding: 6px 14px;
-  background: rgba(37, 99, 235, 0.22);
-  color: #bfdbfe;
+  background: var(--color-bg);
+  color: var(--color-accent);
+  border: 1px solid var(--color-border);
   border-radius: 20px;
   font-size: 13px;
   font-weight: 600;
@@ -306,17 +308,18 @@
 .moduleSummaryList {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 10px;
+  margin-bottom: 20px;
   padding: 0;
   list-style: none;
 }
 
 .moduleSummaryChip {
-  background: rgba(37, 99, 235, 0.16);
-  color: #bfdbfe;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
-  padding: 6px 16px;
+  padding: 6px 14px;
   font-weight: 600;
   font-size: 13px;
 }
@@ -328,20 +331,20 @@
 }
 
 .moduleItem {
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(30, 64, 175, 0.4);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   overflow: hidden;
-  transition: border-color 0.3s ease;
+  transition: border-color 0.25s ease;
 }
 
 .moduleItem:hover {
-  border-color: rgba(56, 189, 248, 0.7);
+  border-color: var(--color-accent);
 }
 
 .moduleHeader {
   width: 100%;
-  padding: 20px 24px;
+  padding: 18px 22px;
   background: transparent;
   border: none;
   display: flex;
@@ -352,7 +355,7 @@
 }
 
 .moduleHeader:hover {
-  background: rgba(37, 99, 235, 0.18);
+  background: var(--color-surface);
 }
 
 .moduleInfo {
@@ -363,18 +366,18 @@
 .moduleTitle {
   font-size: 16px;
   font-weight: 600;
-  color: #ffffff;
-  margin: 0 0 6px 0;
+  color: var(--color-text);
+  margin: 0 0 4px 0;
 }
 
 .moduleSubtitle {
   font-size: 13px;
-  color: #94a3b8;
+  color: var(--color-muted);
   margin: 0;
 }
 
 .moduleIcon {
-  color: #38bdf8;
+  color: var(--color-accent);
   flex-shrink: 0;
   transition: transform 0.3s ease;
 }
@@ -384,15 +387,15 @@
 }
 
 .moduleContent {
-  padding: 0 24px 20px;
-  border-top: 1px solid rgba(30, 64, 175, 0.5);
+  padding: 0 22px 18px;
+  border-top: 1px solid var(--color-border);
 }
 
 .lectureItem {
   display: flex;
   gap: 12px;
-  padding: 16px 0;
-  border-bottom: 1px solid rgba(30, 64, 175, 0.4);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .lectureItem:last-child {
@@ -411,30 +414,28 @@
 .lectureTitle {
   font-size: 14px;
   font-weight: 500;
-  color: #e5f0ff;
+  color: var(--color-text);
   margin: 0 0 4px 0;
 }
 
 .lectureDuration {
   font-size: 12px;
-  color: #9ca3ff;
+  color: var(--color-muted);
   margin: 0;
 }
 
 /* ================= MEET YOUR TRAINER ================= */
 
 .fullWidthSection {
-  width: 100vw;
-    background-color: #090d15;
-  margin-left: calc(50% - 50vw);
+  width: 100%;
+  background-color: var(--color-bg);
   padding: 32px 0 40px;
-  /* background: radial-gradient(circle at top, #020617 0, #020617 50%, #020617 100%); */
 }
 
 .fullWidthInner {
-  max-width: 1400px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 clamp(16px, 2vw, 28px);
 }
 
 .trainerSectionTitle {
@@ -540,16 +541,16 @@
   margin-top: auto;
 }
 .recommendedSectionTitle {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
-  margin: 0 0 4px 0;
-  color: #e5f0ff;
+  margin: 0 0 6px 0;
+  color: var(--color-text);
 }
 
 .recommendedSubtitle {
-  font-size: 13px;
-  color: #9ca3c7;
-  margin: 0 0 16px 0;
+  font-size: 14px;
+  color: var(--color-muted);
+  margin: 0 0 18px 0;
 }
 
 .recommendedGrid {
@@ -559,19 +560,22 @@
 }
 
 .recoCard {
-  background: radial-gradient(circle at top, #0b1220 0, #020617 70%);
+  background: var(--color-bg);
   border-radius: 14px;
-  border: 1px solid rgba(30, 64, 175, 0.7);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
   transition: transform 0.2s ease, box-shadow 0.2s ease,
     border-color 0.2s ease;
 }
 
 .recoCard:hover {
   transform: translateY(-4px);
-  border-color: rgba(56, 189, 248, 0.9);
-  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-glow);
 }
 
 .recoImageWrap {
@@ -607,15 +611,15 @@
 }
 
 .recoTitle {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  color: #e5f0ff;
+  color: var(--color-text);
   margin: 0 0 6px 0;
 }
 
 .recoProvider {
-  font-size: 11px;
-  color: #9ca3c7;
+  font-size: 12px;
+  color: var(--color-muted);
   margin: 0 0 8px 0;
 }
 
@@ -623,24 +627,26 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
-  color: #9ca3ff;
+  font-size: 12px;
+  color: var(--color-muted);
   margin-bottom: 6px;
 }
 
 .recoPrice {
   font-size: 13px;
   font-weight: 700;
-  color: #e5f0ff;
+  color: var(--color-text);
 }
 
 .recoDurationChip {
   margin-left: auto;
   padding: 4px 10px;
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 600;
   border-radius: 999px;
-  background: rgba(37, 99, 235, 0.25);
-  color: #dbeafe;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-accent);
 }
 
 /* Not found */

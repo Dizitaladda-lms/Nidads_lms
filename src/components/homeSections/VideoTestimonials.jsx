@@ -11,6 +11,7 @@ const VIDEOS = [
     name: "NIDADS Student",
     title: "Real Learning Experience at NIDADS",
     course: "Data Analytics & AI",
+    cover: "/video-covers/student-journey-cover.jpg",
     startTime: 0,
   },
   {
@@ -18,6 +19,7 @@ const VIDEOS = [
     name: "Pranjal",
     title: "Happy Learning Journey in Data Science",
     course: "Data Science & Analytics",
+    cover: "/video-covers/pranjal-cover.jpg",
     startTime: 0,
   },
   {
@@ -113,7 +115,7 @@ export default function VideoTestimonials() {
               <span className={styles.thumbnail}>
                 <Image
                   className={styles.thumbImg}
-                  src={`https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`}
+                  src={item.cover || `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`}
                   alt={`${item.name} sharing a NIDADS learning experience`}
                   loading="lazy"
                   fill
