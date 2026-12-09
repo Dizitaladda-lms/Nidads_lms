@@ -69,7 +69,10 @@ export default function ExpertMentors() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(4);
   const [isPaused, setIsPaused] = useState(false);
-  const touchStartX = useRef(null);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragState = useRef(null);
+  const suppressClickUntil = useRef(0);
 
   const maxIndex = Math.max(0, trainers.length - cardsPerView);
   const safeIndex = Math.min(currentIndex, maxIndex);
@@ -126,19 +129,64 @@ export default function ExpertMentors() {
     }
   };
 
-  const handleTouchStart = (event) => {
-    touchStartX.current = event.touches[0]?.clientX ?? null;
+  const handlePointerDown = (event) => {
+    if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) {
+      return;
+    }
+
+    if (event.target.closest("button, a")) return;
+
+    dragState.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      currentX: event.clientX,
+    };
+    setIsDragging(true);
+    setIsPaused(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
-  const handleTouchEnd = (event) => {
-    if (touchStartX.current === null) return;
-    const endX = event.changedTouches[0]?.clientX ?? touchStartX.current;
-    const diff = touchStartX.current - endX;
-    if (Math.abs(diff) > 45) {
-      if (diff > 0) handleNext();
-      else handlePrev();
+  const handlePointerMove = (event) => {
+    if (dragState.current?.pointerId !== event.pointerId) return;
+
+    dragState.current.currentX = event.clientX;
+    setDragOffset(event.clientX - dragState.current.startX);
+  };
+
+  const finishPointerDrag = (event) => {
+    if (dragState.current?.pointerId !== event.pointerId) return;
+
+    const diff = dragState.current.startX - dragState.current.currentX;
+    const cardWidth =
+      event.currentTarget.clientWidth / Math.max(1, cardsPerView);
+    const steps = Math.max(1, Math.round(Math.abs(diff) / cardWidth));
+
+    if (Math.abs(diff) > 45 && maxIndex > 0) {
+      const direction = diff > 0 ? 1 : -1;
+      const nextIndex = safeIndex + direction * steps;
+      setCurrentIndex(((nextIndex % (maxIndex + 1)) + maxIndex + 1) % (maxIndex + 1));
+      suppressClickUntil.current = Date.now() + 250;
     }
-    touchStartX.current = null;
+
+    dragState.current = null;
+    setDragOffset(0);
+    setIsDragging(false);
+    setIsPaused(false);
+  };
+
+  const cancelPointerDrag = (event) => {
+    if (dragState.current?.pointerId !== event.pointerId) return;
+    dragState.current = null;
+    setDragOffset(0);
+    setIsDragging(false);
+    setIsPaused(false);
+  };
+
+  const handleClickCapture = (event) => {
+    if (Date.now() > suppressClickUntil.current) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressClickUntil.current = 0;
   };
 
   useEffect(() => {
@@ -178,18 +226,20 @@ export default function ExpertMentors() {
           aria-roledescription="carousel"
           aria-label="Our mentors carousel"
           onKeyDown={handleCarouselKeyDown}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
           onFocus={() => setIsPaused(true)}
           onBlur={() => setIsPaused(false)}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={finishPointerDrag}
+          onPointerCancel={cancelPointerDrag}
+          onClickCapture={handleClickCapture}
         >
           <div className={styles.carouselViewport}>
             <div
               className={styles.carouselTrack}
               style={{
-                transform: `translateX(-${(safeIndex * 100) / cardsPerView}%)`,
+                transform: `translate3d(calc(-${(safeIndex * 100) / cardsPerView}% + ${dragOffset}px), 0, 0)`,
+                transition: isDragging ? "none" : undefined,
               }}
             >
               {trainers.map((trainer) => (

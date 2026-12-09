@@ -23,6 +23,7 @@ import VideoTestimonials from "@/components/homeSections/VideoTestimonials";
 // import PrSection from "@/components/homeSections/PrSection";
 import CourseSection2 from "../components/CourseSection/CourseSection2";
 import { buildMeta } from "@/lib/seo";
+import styles from "./homepageSections.module.css";
 
 const _baseMeta = buildMeta({
   title: "Data Science & Analytics Institute in Delhi | NIDADS",
@@ -116,30 +117,32 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collegeOrUniversitySchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <HomeSection1 />
-      <PlatformRatings />
-      <HomeSection2 />
-      <TrustedCompanies />
-      <WhyLearnWithNidads />
-      <ExpertMentors />
-      <WhatYouWillLearn />
-      <TechStackMarquee />
-      <CourseSection2 />
-      {/* <CourseCardsSection/> */}
-      <NewSection />
-      <CareerPrograms />
-      <ProjectComparison />
-      <ProjectsShowcase />
-      <CertificateSection />
-      <PostGraduationProgram />
-      <GallerySection />
-      <Videostest />
+      <div className={styles.sections}>
+        <HomeSection1 />
+        <PlatformRatings />
+        <HomeSection2 />
+        <TrustedCompanies />
+        <WhyLearnWithNidads />
+        <ExpertMentors />
+        <WhatYouWillLearn />
+        <TechStackMarquee />
+        <CourseSection2 />
+        {/* <CourseCardsSection/> */}
+        <NewSection />
+        <CareerPrograms />
+        <ProjectComparison />
+        <ProjectsShowcase />
+        <CertificateSection />
+        <PostGraduationProgram />
+        <GallerySection />
+        <Videostest />
 
-      <Hero9 />
-      <VideoTestimonials />
-      {/* <PrSection /> */}
-      <FormEnd />
-      <Hero8 />
+        <Hero9 />
+        <VideoTestimonials />
+        {/* <PrSection /> */}
+        <FormEnd />
+        <Hero8 />
+      </div>
     </>
   );
 }
