@@ -22,7 +22,7 @@ export default function StudentReviews() {
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef(null);
 
-  const visibleReviews = studentReviews.slice(0, 5);
+  const visibleReviews = studentReviews;
   const totalItems = visibleReviews.length;
   const maxIndex = Math.max(0, totalItems - cardsPerView);
   const safeIndex = Math.min(currentIndex, maxIndex);

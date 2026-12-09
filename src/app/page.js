@@ -1,7 +1,6 @@
 import CareerPrograms from "@/components/homeSections/CareerPrograms";
 import GallerySection from "@/components/homeSections/gallerySection";
 import Hero8 from "@/components/homeSections/Hero8";
-import Hero9 from "@/components/homeSections/Hero9";
 import HomeSection1 from "@/components/homeSections/homeSection1";
 import PlatformRatings from "@/components/homeSections/PlatformRatings";
 import HomeSection2 from "@/components/homeSections/homeSection2";
@@ -138,7 +137,6 @@ export default function Home() {
         <GallerySection />
         <Videostest />
 
-        <Hero9 />
         <VideoTestimonials />
         <StudentReviews />
         {/* <PrSection /> */}
