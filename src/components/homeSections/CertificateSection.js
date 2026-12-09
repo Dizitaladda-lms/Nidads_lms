@@ -50,6 +50,12 @@ const certificates = [
 
 export default function CertificateSection() {
   const [isOpen, setIsOpen] = useState(false);
+  const [hasUnlocked, setHasUnlocked] = useState(false);
+  const [showGateModal, setShowGateModal] = useState(false);
+  const [leadName, setLeadName] = useState("");
+  const [leadPhone, setLeadPhone] = useState("");
+  const [leadError, setLeadError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flipDir, setFlipDir] = useState("next");
 
@@ -61,6 +67,72 @@ export default function CertificateSection() {
       img.src = cert.image;
     });
   }, []);
+
+  const handleFolderClick = () => {
+    if (hasUnlocked) {
+      setIsOpen(true);
+    } else {
+      setLeadError("");
+      setShowGateModal(true);
+    }
+  };
+
+  const handleLeadSubmit = async (event) => {
+    event.preventDefault();
+    const cleanName = leadName.trim();
+    const digitsOnly = leadPhone.replace(/\D/g, "");
+
+    if (cleanName.length < 2) {
+      setLeadError("Please enter your full name.");
+      return;
+    }
+    if (digitsOnly.length < 10) {
+      setLeadError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    setSubmitting(true);
+    setLeadError("");
+
+    try {
+      const response = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: cleanName,
+          mobile: digitsOnly,
+          phone: digitsOnly,
+          course: "Certificate Folder Access",
+          source: "Certificate Folder",
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+      if (!response.ok || data?.success === false) {
+        setLeadError(
+          data?.error || "Unable to submit details. Please try again."
+        );
+        return;
+      }
+
+      setHasUnlocked(true);
+      setShowGateModal(false);
+      setIsOpen(true);
+    } catch {
+      setLeadError("Network error. Please check your connection and try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!showGateModal) return;
+    const onEsc = (event) => {
+      if (event.key === "Escape") setShowGateModal(false);
+    };
+    window.addEventListener("keydown", onEsc);
+    return () => window.removeEventListener("keydown", onEsc);
+  }, [showGateModal]);
 
   const nextSlide = useCallback(() => {
     setFlipDir("next");
@@ -116,7 +188,7 @@ export default function CertificateSection() {
             <button
               type="button"
               className={styles.closedFolder}
-              onClick={() => setIsOpen(true)}
+              onClick={handleFolderClick}
               aria-label="Open NIDADS certificate folder to view certificates"
             >
               <span className={styles.cornerTopRight} aria-hidden="true" />
@@ -303,6 +375,81 @@ export default function CertificateSection() {
                   onClick={() => goToSlide(index)}
                 />
               ))}
+            </div>
+          </div>
+        )}
+
+        {/* NAME & MOBILE NUMBER LEAD MODAL BEFORE OPENING FOLDER */}
+        {showGateModal && (
+          <div
+            className={styles.gateBackdrop}
+            role="presentation"
+            onClick={() => setShowGateModal(false)}
+          >
+            <div
+              className={styles.gateDialog}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="certificate-gate-title"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className={styles.gateClose}
+                onClick={() => setShowGateModal(false)}
+                aria-label="Close form"
+              >
+                ×
+              </button>
+
+              <span className={styles.gateEyebrow}>NIDADS Certificates</span>
+              <h3 id="certificate-gate-title" className={styles.gateTitle}>
+                Unlock Certificate Folder
+              </h3>
+              <p className={styles.gateDesc}>
+                Enter your name and mobile number to open the folder and view
+                real NIDADS student certificates.
+              </p>
+
+              <form className={styles.gateForm} onSubmit={handleLeadSubmit}>
+                <label className={styles.gateLabel}>
+                  <span>Full Name *</span>
+                  <input
+                    type="text"
+                    className={styles.gateInput}
+                    placeholder="Enter your full name"
+                    value={leadName}
+                    onChange={(e) => setLeadName(e.target.value)}
+                    required
+                  />
+                </label>
+
+                <label className={styles.gateLabel}>
+                  <span>Mobile Number *</span>
+                  <input
+                    type="tel"
+                    className={styles.gateInput}
+                    placeholder="Enter 10-digit mobile number"
+                    value={leadPhone}
+                    onChange={(e) => setLeadPhone(e.target.value)}
+                    required
+                  />
+                </label>
+
+                {leadError && (
+                  <p className={styles.gateError} role="alert">
+                    {leadError}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  className={styles.gateSubmitBtn}
+                  disabled={submitting}
+                >
+                  {submitting ? "Opening Folder..." : "Unlock & View Certificates"}
+                </button>
+              </form>
             </div>
           </div>
         )}
