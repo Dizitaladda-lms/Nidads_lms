@@ -724,3 +724,18 @@ body[data-site-theme="light"]:not(:has(.blog-page))
   border: 0 !important;
   box-shadow: none !important;
 }
+
+/* Edge-to-edge full-screen sections without wide side gaps */
+.app-shell section[class] {
+  padding-inline: clamp(12px, 1.5vw, 24px) !important;
+}
+
+.app-shell section[class] > div[class*="container" i],
+.app-shell section[class] > div[class*="panel" i],
+.app-shell section[class] > div[class*="inner" i],
+.app-shell section[class] > div[class*="wrapper" i],
+.app-shell section[class] > div[class*="layout" i],
+.app-shell section[class] > div[class*="sectionHeader" i] {
+  max-width: 100% !important;
+  width: 100% !important;
+}

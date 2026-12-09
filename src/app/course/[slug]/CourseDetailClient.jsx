@@ -42,21 +42,13 @@ export default function CourseDetailClient({ course }) {
         <div className={styles.layout}>
           {/* LEFT COLUMN */}
           <div className={styles.leftColumn}>
-            {/* HERO CARD */}
+            {/* HERO CARD (no duplicate image — image is shown in the right card) */}
             <section className={styles.heroSection}>
               <div className={styles.heroCard}>
-                <div className={styles.heroImageWrap}>
-                  {course.level === "certificate" && (
-                    <span className={styles.bestsellerBadge}>Bestseller</span>
-                  )}
-                  <img
-                    src={course.image}
-                    alt={course.title}
-                    className={styles.heroImage}
-                  />
-                </div>
-
                 <div className={styles.heroBody}>
+                  {course.level === "certificate" && (
+                    <span className={styles.bestsellerBadgeInline}>Bestseller</span>
+                  )}
                   <h1 className={styles.heroTitle}>{course.title}</h1>
                   <p className={styles.heroSubtitle}>{course.description}</p>
 

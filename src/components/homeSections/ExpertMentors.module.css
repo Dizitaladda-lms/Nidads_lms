@@ -59,6 +59,8 @@
 
 /* Single-row Carousel: 4 desktop, 2 tablet, 1 mobile */
 .carouselShell {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
   outline: none;
   margin-bottom: 44px;
 }
@@ -70,7 +72,8 @@
 
 .carouselViewport {
   overflow: hidden;
-  width: 100%;
+  width: calc(100% + 20px);
+  margin-left: -10px;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
