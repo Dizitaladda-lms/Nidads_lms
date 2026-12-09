@@ -98,8 +98,9 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
+  max-width: 100%;
+  padding-inline: clamp(8px, 1.5vw, 24px);
+  box-sizing: border-box;
 }
 
 .videoCard {
@@ -129,7 +130,7 @@
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #dbeafe;
 }
