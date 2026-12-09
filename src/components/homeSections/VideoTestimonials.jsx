@@ -36,6 +36,14 @@ const VIDEOS = [
     course: "Data Science Master Program",
     startTime: 0,
   },
+  {
+    id: "DgtzfFgCIb3",
+    type: "instagram",
+    name: "NIDADS Student",
+    title: "Student Journey & Classroom Experience",
+    course: "Data Science & AI",
+    embedUrl: "https://www.instagram.com/reel/DgtzfFgCIb3/embed/",
+  },
 ];
 
 export default function VideoTestimonials() {
@@ -101,9 +109,13 @@ export default function VideoTestimonials() {
                     <>
                       <iframe
                         className={styles.inlineIframe}
-                        src={`https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1${
-                          item.startTime ? `&start=${item.startTime}` : ""
-                        }`}
+                        src={
+                          item.type === "instagram"
+                            ? item.embedUrl
+                            : `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1${
+                                item.startTime ? `&start=${item.startTime}` : ""
+                              }`
+                        }
                         title={`${item.name} - ${item.title}`}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowFullScreen
@@ -124,18 +136,26 @@ export default function VideoTestimonials() {
                       onClick={() => setPlayingId(item.id)}
                       aria-label={`Watch ${item.name}: ${item.title}`}
                     >
-                      <Image
-                        className={styles.thumbImg}
-                        src={
-                          item.cover ||
-                          `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`
-                        }
-                        alt={`${item.name} sharing a NIDADS learning experience`}
-                        loading="lazy"
-                        fill
-                        sizes="(max-width: 640px) 82vw, (max-width: 1024px) 50vw, 25vw"
-                        unoptimized
-                      />
+                      {item.type === "instagram" && !item.cover ? (
+                        <div className={styles.reelCoverFallback}>
+                          <span className={styles.reelTag}>Instagram Reel</span>
+                          <span className={styles.reelHeading}>nidads</span>
+                          <p className={styles.reelSub}>{item.title}</p>
+                        </div>
+                      ) : (
+                        <Image
+                          className={styles.thumbImg}
+                          src={
+                            item.cover ||
+                            `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`
+                          }
+                          alt={`${item.name} sharing a NIDADS learning experience`}
+                          loading="lazy"
+                          fill
+                          sizes="(max-width: 640px) 82vw, (max-width: 1024px) 50vw, 25vw"
+                          unoptimized
+                        />
+                      )}
                       <span className={styles.playPill}>
                         <Play size={13} fill="currentColor" aria-hidden="true" />
                         Watch Video
