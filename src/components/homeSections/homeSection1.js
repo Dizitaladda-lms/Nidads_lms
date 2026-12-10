@@ -43,16 +43,16 @@ export default function Banner() {
             {/* Enrolled Students */}
             <div className={Style.statBlock}>
               <div className={Style.avatarGroup}>
-                <Image src={encodeURI("/studentImages/Abhishek Rawat .png")} alt="Student 1" className={Style.avatar} width={40} height={40} priority sizes="40px" />
-                <Image src={encodeURI("/studentImages/Pallavi Yadav .webp")} alt="Student 2" className={Style.avatar} width={40} height={40} priority sizes="40px" />
-                <Image src={encodeURI("/studentImages/Priya Data .webp")} alt="Student 3" className={Style.avatar} width={40} height={40} priority sizes="40px" />
+                <Image src={encodeURI("/studentImages/Abhishek Rawat .png")} alt="Student 1" className={Style.avatar} width={40} height={40} sizes="40px" />
+                <Image src={encodeURI("/studentImages/Pallavi Yadav .webp")} alt="Student 2" className={Style.avatar} width={40} height={40} sizes="40px" />
+                <Image src={encodeURI("/studentImages/Priya Data .webp")} alt="Student 3" className={Style.avatar} width={40} height={40} sizes="40px" />
               </div>
               <span className={Style.statText}>25,000+ enrolled</span>
             </div>
 
             {/* Google Reviews */}
             <div className={Style.statBlock}>
-              <Image src="/google (1).svg" alt="Google" className={Style.googleLogo} width={20} height={20} priority />
+              <Image src="/google (1).svg" alt="Google" className={Style.googleLogo} width={20} height={20} />
               <div className={Style.starRating}>
                 {[1, 2, 3, 4, 5].map((star) => (
                   <svg key={star} className={Style.star} width="14" height="14" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
