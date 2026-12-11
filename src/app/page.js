@@ -141,13 +141,13 @@ export default async function Home() {
         <VideoTestimonials />
         <StudentReviews />
         <TechStackMarquee />
+        <NewSection />
+        <ProjectsShowcase />
         <ExpertMentors />
         <WhatYouWillLearn />
         <TrustedCompanies />
-        <NewSection />
         <CareerPrograms />
         <ProjectComparison />
-        <ProjectsShowcase />
         <CertificateSection />
         <PostGraduationProgram />
         <GallerySection />

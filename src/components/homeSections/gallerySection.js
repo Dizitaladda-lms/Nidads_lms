@@ -6,19 +6,15 @@ import styles from "./GallerySection.module.css";
 import PopupButton from "@/components/PopupButton";
 
 const CARDS = [
-  { id: 6, label: "Breakout", img: "/center/6.webp" },
-  { id: 7, label: "Mentor pod", img: "/center/7.webp" },
+  { id: 6, label: "Collaborative classroom", img: "/center/6.webp" },
+  { id: 7, label: "Student learning space", img: "/center/7.webp" },
   { id: 12, label: "Design studio", img: "/center/IMG_4066.webp" },
-  { id: 13, label: "Learning bays", img: "/center/IMG_4067.webp" },
+  { id: 13, label: "Campus workspace", img: "/center/IMG_4067.webp" },
   { id: 14, label: "Workshop zone", img: "/center/IMG_4068.webp" },
-  { id: 15, label: "Breakout", img: "/center/IMG_4071.webp" },
-  { id: 16, label: "Mentor pod", img: "/center/IMG_4072.webp" },
+  { id: 15, label: "Campus lounge", img: "/center/IMG_4071.webp" },
+  { id: 16, label: "Mentor session", img: "/center/IMG_4072.webp" },
   { id: 17, label: "Library nook", img: "/center/IMG_4076.webp" },
-  { id: 18, label: "Studio hall", img: "/center/IMG_4077.webp" },
 ];
-
-const ROW_ONE = CARDS.slice(0, 5);
-const ROW_TWO = CARDS.slice(5);
 
 export default function GallerySection() {
   return (
@@ -49,41 +45,19 @@ export default function GallerySection() {
         </div>
       </div>
 
-      {/* 2-ROW HORIZONTAL PHOTO GALLERY (Like Reference Image) */}
-      <div className={styles.marqueeContainer}>
-        {/* Row 1 */}
-        <div className={styles.marqueeTrack}>
-          {[...ROW_ONE, ...ROW_ONE].map((card, idx) => (
-            <div key={`r1-${card.id}-${idx}`} className={styles.card}>
-              <Image
-                src={card.img}
-                alt={card.label}
-                width={380}
-                height={230}
-                loading="lazy"
-                sizes="(max-width: 768px) 260px, 360px"
-              />
-              <span className={styles.label}>{card.label}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Row 2 (Reverse / Staggered Direction) */}
-        <div className={`${styles.marqueeTrack} ${styles.marqueeReverse}`}>
-          {[...ROW_TWO, ...ROW_TWO, ...ROW_TWO.slice(0, 2)].map((card, idx) => (
-            <div key={`r2-${card.id}-${idx}`} className={styles.card}>
-              <Image
-                src={card.img}
-                alt={card.label}
-                width={380}
-                height={230}
-                loading="lazy"
-                sizes="(max-width: 768px) 260px, 360px"
-              />
-              <span className={styles.label}>{card.label}</span>
-            </div>
-          ))}
-        </div>
+      {/* Asymmetric campus-photo grid inspired by the supplied reference. */}
+      <div className={styles.photoGrid}>
+        {CARDS.map((card, index) => (
+          <figure key={card.id} className={`${styles.photoCard} ${styles[`photoCard${index + 1}`]}`}>
+            <Image
+              src={card.img}
+              alt={card.label}
+              fill
+              loading="lazy"
+              sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw"
+            />
+          </figure>
+        ))}
       </div>
 
       {/* CENTERED CTA ACTIONS */}
