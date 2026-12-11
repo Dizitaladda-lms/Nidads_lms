@@ -64,19 +64,9 @@
 .metaRow {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   margin-bottom: 10px;
-}
-
-.academy {
-  min-width: 0;
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: #475569;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .durationPill {
@@ -88,29 +78,6 @@
   padding: 3px 10px;
   border-radius: 999px;
   white-space: nowrap;
-}
-
-/* Star Rating Row */
-.ratingRow {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 16px;
-  font-size: 0.84rem;
-}
-
-.star {
-  color: #f59e0b;
-  font-size: 0.95rem;
-}
-
-.ratingValue {
-  font-weight: 700;
-  color: #0B1B3A;
-}
-
-.reviews {
-  color: #475569;
 }
 
 /* Tools List */

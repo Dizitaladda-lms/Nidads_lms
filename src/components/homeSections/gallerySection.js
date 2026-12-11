@@ -6,14 +6,14 @@ import styles from "./GallerySection.module.css";
 import PopupButton from "@/components/PopupButton";
 
 const CARDS = [
-  { id: 6, label: "Collaborative classroom", img: "/center/6.webp" },
-  { id: 7, label: "Student learning space", img: "/center/7.webp" },
-  { id: 12, label: "Design studio", img: "/center/IMG_4066.webp" },
-  { id: 13, label: "Campus workspace", img: "/center/IMG_4067.webp" },
-  { id: 14, label: "Workshop zone", img: "/center/IMG_4068.webp" },
-  { id: 15, label: "Campus lounge", img: "/center/IMG_4071.webp" },
-  { id: 16, label: "Mentor session", img: "/center/IMG_4072.webp" },
-  { id: 17, label: "Library nook", img: "/center/IMG_4076.webp" },
+  { id: 1, label: "Collaborative classroom", img: "/center/campus-classroom.png" },
+  { id: 2, label: "Students learning in the computer lab", img: "/center/campus-computer-lab.png" },
+  { id: 3, label: "Campus breakout area", img: "/center/campus-breakout.png" },
+  { id: 4, label: "Campus meeting room", img: "/center/campus-meeting-room.png" },
+  { id: 5, label: "Campus café", img: "/center/campus-cafe.png" },
+  { id: 6, label: "Student learning space", img: "/center/7.webp" },
+  { id: 7, label: "Mentor session", img: "/center/IMG_4072.webp" },
+  { id: 8, label: "Campus workspace", img: "/center/IMG_4076.webp" },
 ];
 
 export default function GallerySection() {

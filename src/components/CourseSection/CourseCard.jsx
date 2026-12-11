@@ -210,12 +210,6 @@ function ToolIcon({ tool }) {
  */
 export default function CourseCard({ course }) {
   const visibleTools = normalizeTools(course).slice(0, MAX_TOOLS);
-  const academy = course.academy || "NIDADS Academy";
-  const numericReviews =
-    typeof course.reviews === "number"
-      ? course.reviews
-      : course.students ?? (Array.isArray(course.reviews) ? course.reviews.length : 0);
-  const reviewsCount = numericReviews.toLocaleString();
 
   return (
     <article className={styles.card}>
@@ -233,20 +227,11 @@ export default function CourseCard({ course }) {
       <div className={styles.body}>
         <h3 className={styles.title}>{course.title}</h3>
 
-        {/* Academy on left, Duration pill on right */}
+        {/* Duration pill */}
         <div className={styles.metaRow}>
-          <span className={styles.academy}>{academy}</span>
           <span className={styles.durationPill}>{course.duration}</span>
         </div>
 
-        {/* Star rating row */}
-        <div className={styles.ratingRow}>
-          <span className={styles.star} aria-hidden="true">
-            ★
-          </span>
-          <span className={styles.ratingValue}>{course.rating}</span>
-          <span className={styles.reviews}>({reviewsCount} reviews)</span>
-        </div>
 
         {/* Tools list (capped at MAX_TOOLS) */}
         {visibleTools.length > 0 && (
