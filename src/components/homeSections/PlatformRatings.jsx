@@ -36,11 +36,6 @@ export default function PlatformRatings() {
             RATED BY STUDENTS ACROSS INDIA
           </span>
 
-          <h2 className={styles.heading}>
-            Verified Student Trust &amp;{" "}
-            <span className={styles.accent}>Top Platform Ratings</span>
-          </h2>
-
           <p className={styles.subtitle}>
             Average rating <strong className={styles.avgNum}>4.7/5</strong> across 5
             leading education platforms
