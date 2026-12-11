@@ -51,6 +51,11 @@
   gap: 0;
 }
 
+.main {
+  width: 100%;
+  min-width: 0;
+}
+
 /* ===== SIDEBAR (REFERENCE MATCH) ===== */
 .sidebar {
   width: 280px;
@@ -193,8 +198,10 @@
 /* ===== MAIN ===== */
 .tabs {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 12px;
   margin: 0 24px 18px;
 }
@@ -230,12 +237,24 @@
 .carouselWrap {
   position: relative;
   width: 100%;
+  min-width: 0;
 }
 
 .carousel {
+  display: block;
   width: 100%;
+  min-width: 0;
   padding: 4px 24px 12px;
   box-sizing: border-box;
+}
+
+.carousel :global(.swiper-wrapper) {
+  align-items: stretch;
+}
+
+.carousel :global(.swiper-slide) {
+  height: auto;
+  min-width: 0;
 }
 
 .slide {
