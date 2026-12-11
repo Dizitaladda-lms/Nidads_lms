@@ -4,15 +4,15 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import styles from "./newsection.module.css";
 
-// Replace these sample records with approved placement details and student photos.
+// Replace with verified placement details and photos before publishing.
 // Keep images in /public and use paths such as "/studentImages/student-name.webp".
 const STUDENTS = [
-  { name: "Abhishek Rawat", role: "Data Engineer", company: "TechNova Analytics", img: encodeURI("/studentImages/Abhishek Rawat .png") },
-  { name: "Mohit Kumar", role: "Data Analyst", company: "DeepVision Labs", img: encodeURI("/studentImages/Mohit Kumar- .webp") },
-  { name: "Pallavi Yadav", role: "ML Engineer", company: "FinAI Solutions", img: encodeURI("/studentImages/Pallavi Yadav .webp") },
-  { name: "Priya", role: "Business Analyst", company: "Insight Grid", img: encodeURI("/studentImages/Priya Data .webp") },
-  { name: "Shubham Negi", role: "Mis Executive", company: "", img: encodeURI("/studentImages/Shubham Negi .webp") },
-  { name: "Divyanshu Mishra", role: "Junior Software Engineer", company: "DizitalAdda", img: encodeURI("/studentImages/Divyanshu Mishra  .png") },
+  { name: "Abhishek Rawat", role: "Data Engineer", company: "TechNova Analytics", pkg: "₹9 LPA", img: encodeURI("/studentImages/Abhishek Rawat .png") },
+  { name: "Mohit Kumar", role: "Data Analyst", company: "DeepVision Labs", pkg: "₹8 LPA", img: encodeURI("/studentImages/Mohit Kumar- .webp") },
+  { name: "Pallavi Yadav", role: "ML Engineer", company: "FinAI Solutions", pkg: "₹10 LPA", img: encodeURI("/studentImages/Pallavi Yadav .webp") },
+  { name: "Priya", role: "Business Analyst", company: "Insight Grid", pkg: "₹7.5 LPA", img: encodeURI("/studentImages/Priya Data .webp") },
+  { name: "Shubham Negi", role: "MIS Executive", company: "Salarynow", pkg: "₹6 LPA", img: encodeURI("/studentImages/Shubham Negi .webp") },
+  { name: "Divyanshu Mishra", role: "Junior Software Engineer", company: "DizitalAdda", pkg: "₹8.5 LPA", img: encodeURI("/studentImages/Divyanshu Mishra  .png") },
 ];
 
 const STATS = [
@@ -29,13 +29,14 @@ function getOffset(index, activeIndex, length) {
 export default function NewSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [touchStart, setTouchStart] = useState(null);
   const studentCount = STUDENTS.length;
 
   useEffect(() => {
     if (isPaused || studentCount < 2) return undefined;
     const timer = window.setInterval(() => {
       setActiveIndex((current) => (current + 1) % studentCount);
-    }, 3000);
+    }, 2800);
     return () => window.clearInterval(timer);
   }, [isPaused, studentCount]);
 
@@ -43,6 +44,12 @@ export default function NewSection() {
   const showNext = () => setActiveIndex((current) => (current + 1) % studentCount);
   const resumeAfterFocus = (event) => {
     if (!event.currentTarget.contains(event.relatedTarget)) setIsPaused(false);
+  };
+  const handleTouchEnd = (event) => {
+    if (touchStart === null) return;
+    const delta = event.changedTouches[0].clientX - touchStart;
+    if (Math.abs(delta) > 45) (delta > 0 ? showPrevious : showNext)();
+    setTouchStart(null);
   };
 
   return (
@@ -77,6 +84,8 @@ export default function NewSection() {
           onMouseLeave={() => setIsPaused(false)}
           onFocus={() => setIsPaused(true)}
           onBlur={resumeAfterFocus}
+          onTouchStart={(event) => setTouchStart(event.touches[0].clientX)}
+          onTouchEnd={handleTouchEnd}
           aria-label="Student placement stories"
         >
           <div className={styles.stage}>
@@ -101,20 +110,31 @@ export default function NewSection() {
                   aria-label={`${student.name}, ${student.role} at ${student.company}`}
                   aria-current={offset === 0 ? "true" : undefined}
                 >
-                  <Image
-                    src={student.img}
-                    alt={`${student.name} placement portrait`}
-                    fill
-                    sizes="(max-width: 600px) 230px, 320px"
-                    className={styles.studentImage}
-                    priority={offset === 0}
-                  />
+                  {student.img ? (
+                    <Image
+                      src={student.img}
+                      alt={`${student.name} placement portrait`}
+                      fill
+                      sizes="(max-width: 600px) 240px, 300px"
+                      className={styles.studentImage}
+                      priority={offset === 0}
+                    />
+                  ) : (
+                    <span className={styles.photoPlaceholder} aria-hidden="true">
+                      {student.name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("")}
+                    </span>
+                  )}
                   <span className={styles.imageShade} aria-hidden="true" />
+                  <span className={styles.placedPill}>✓ Placed</span>
+                  {student.pkg && <span className={styles.packagePill}>{student.pkg}</span>}
                   <span className={styles.studentDetails}>
                     <span className={styles.studentMain}>
                       <span className={styles.studentName}>{student.name}</span>
                       <span className={styles.studentRole}>{student.role}</span>
-                      <span className={styles.companyBadge}>{student.company}</span>
+                      <span className={styles.companyRow}>
+                        <span className={styles.companyIcon} aria-hidden="true">{student.company?.[0] || "C"}</span>
+                        <span className={styles.companyName}>{student.company}</span>
+                      </span>
                     </span>
                   </span>
                 </button>
