@@ -138,6 +138,7 @@ export default async function Home() {
         <WhyLearnWithNidads />
         <CourseSection2 />
         <VideoTestimonials />
+        <StudentReviews />
         <ExpertMentors />
         <WhatYouWillLearn />
         <TrustedCompanies />
@@ -150,7 +151,6 @@ export default async function Home() {
         <GallerySection />
         <Videostest />
 
-        <StudentReviews />
         {/* <PrSection /> */}
         <FormEnd />
         <Hero8 faqs={homeFaqs} />

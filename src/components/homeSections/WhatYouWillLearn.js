@@ -99,6 +99,23 @@ export function ToolLogo({ name }) {
         </svg>
       );
 
+    case "Keras":
+      return (
+        <svg viewBox="0 0 24 24" className={styles.toolSvg} aria-hidden="true">
+          <path d="M5 3h4v7l6-7h5l-7 8 7 10h-5l-5-7-1 1v6H5z" fill="#D00000" />
+          <path d="M9 10h4v5H9z" fill="#F04B45" />
+        </svg>
+      );
+
+    case "OpenAI":
+      return (
+        <svg viewBox="0 0 24 24" className={styles.toolSvg} fill="none" aria-hidden="true">
+          <path d="M12 3.2 17.1 6v5.8L12 14.7 6.9 11.8V6L12 3.2Z" stroke="#10A37F" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="m6.9 6 5.1 2.9L17.1 6M12 8.9v5.8m-5.1-2.9V18l5.1 2.8 5.1-2.8v-6.2" stroke="#10A37F" strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="m6.9 18 5.1-2.9 5.1 2.9" stroke="#10A37F" strokeWidth="1.8" strokeLinejoin="round" />
+        </svg>
+      );
+
     case "MySQL":
       return (
         <svg viewBox="0 0 24 24" className={styles.toolSvg} fill="none" aria-hidden="true">

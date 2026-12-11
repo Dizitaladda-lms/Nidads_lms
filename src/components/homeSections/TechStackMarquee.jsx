@@ -9,6 +9,8 @@ const aiTools = [
   "Scikit-learn",
   "TensorFlow",
   "PyTorch",
+  "Keras",
+  "OpenAI",
   "Jupyter",
   "Hugging Face",
   "Spark",
@@ -32,6 +34,7 @@ export default function TechStackMarquee() {
             aria-hidden={i >= aiTools.length ? "true" : undefined}
           >
             <ToolLogo name={tool} />
+            <span className={styles.techLabel}>{tool}</span>
           </span>
         ))}
       </div>

@@ -675,12 +675,14 @@
 }
 
 .techItem {
-  width: 58px;
-  height: 58px;
-  flex: 0 0 58px;
+  width: 106px;
+  height: 88px;
+  flex: 0 0 106px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   border: 1px solid rgba(148, 163, 184, 0.2);
   border-radius: 14px;
   background: #ffffff;
@@ -688,8 +690,18 @@
 }
 
 .techItem svg {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+}
+
+.techLabel {
+  color: #334155;
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .techMarqueeWrapper:hover .techMarquee {
