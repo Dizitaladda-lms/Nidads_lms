@@ -4,172 +4,136 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import styles from "./newsection.module.css";
 
-const successStories = [
-  {
-    id: 1,
-    name: "Abhishek Rawat",
-    role: "Data Engineer",
-    location: "Bangalore",
-    company: "TechNova Analytics",
-    image: encodeURI("/studentImages/Abhishek Rawat .png"),
-    quote:
-      "NIDADS' project-based approach and mock interviews helped me switch careers confidently. I'm now working as a Data Engineer."
-  },
-  {
-    id: 2,
-    name: "Mohit Kumar",
-    role: "Data Analyst",
-    location: "Pune",
-    company: "DeepVision Labs",
-    image: encodeURI("/studentImages/Mohit Kumar- .webp"),
-    quote:
-      "Hands-on projects and mentorship helped me build a strong portfolio. I cracked interviews faster than expected."
-  },
-  {
-    id: 3,
-    name: "Pallavi Yadav",
-    role: "ML Engineer",
-    location: "Gurgaon",
-    company: "FinAI Solutions",
-    image: encodeURI("/studentImages/Pallavi Yadav .webp"),
-    quote:
-      "The structured roadmap and placement guidance made all the difference. This felt like real industry training."
-  },
-  {
-    id: 4,
-    name: "Priya",
-    role: "Business Analyst",
-    location: "Noida",
-    company: "Insight Grid",
-    image: encodeURI("/studentImages/Priya Data .webp"),
-    quote:
-      "From SQL practice to interview drills, every step was aligned to the job I wanted. The transition felt realistic and fast."
-  },
-  {
-    id: 5,
-    name: "Shubham Negi",
-    role: "Data Analyst Intern",
-    location: "New Delhi",
-    company: "DizitalAdda ",
-    image: encodeURI("/studentImages/Shubham Negi .webp"),
-    quote:
-      "The placement cell kept me accountable, and the live projects gave me proof of work that recruiters immediately understood."
-  },
-  {
-    id: 6,
-    name: "Divyanshu Mishra",
-    role: "Analytics Intern",
-    location: "Delhi NCR",
-    company: "DizitalAdda ",
-    image: encodeURI("/studentImages/Divyanshu Mishra  .png"),
-    quote:
-      "I came in with theory and left with execution skills. That shift is what helped me convert interviews into offers."
-  }
+// Replace these sample records with approved placement details and student photos.
+// Keep images in /public and use paths such as "/studentImages/student-name.webp".
+const STUDENTS = [
+  { name: "Abhishek Rawat", role: "Data Engineer", company: "TechNova Analytics", pkg: "Update package", img: encodeURI("/studentImages/Abhishek Rawat .png") },
+  { name: "Mohit Kumar", role: "Data Analyst", company: "DeepVision Labs", pkg: "Update package", img: encodeURI("/studentImages/Mohit Kumar- .webp") },
+  { name: "Pallavi Yadav", role: "ML Engineer", company: "FinAI Solutions", pkg: "Update package", img: encodeURI("/studentImages/Pallavi Yadav .webp") },
+  { name: "Priya", role: "Business Analyst", company: "Insight Grid", pkg: "Update package", img: encodeURI("/studentImages/Priya Data .webp") },
+  { name: "Shubham Negi", role: "Data Analyst Intern", company: "DizitalAdda", pkg: "Update package", img: encodeURI("/studentImages/Shubham Negi .webp") },
+  { name: "Divyanshu Mishra", role: "Analytics Intern", company: "DizitalAdda", pkg: "Update package", img: encodeURI("/studentImages/Divyanshu Mishra  .png") },
 ];
 
+const STATS = [
+  { value: "100%", label: "Placement Assistance" },
+  { value: "₹22 LPA", label: "Highest Package" },
+  { value: "₹9.5 LPA", label: "Average Package" },
+];
+
+function getOffset(index, activeIndex, length) {
+  // Shortest circular distance keeps the carousel moving continuously in either direction.
+  return ((index - activeIndex + length + Math.floor(length / 2)) % length) - Math.floor(length / 2);
+}
+
 export default function NewSection() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const studentCount = STUDENTS.length;
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % successStories.length);
-    }, 3500);
+    if (isPaused || studentCount < 2) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % studentCount);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [isPaused, studentCount]);
 
-    return () => clearInterval(interval);
-  }, []);
-
-  const currentStory = successStories[currentIndex];
+  const showPrevious = () => setActiveIndex((current) => (current - 1 + studentCount) % studentCount);
+  const showNext = () => setActiveIndex((current) => (current + 1) % studentCount);
+  const resumeAfterFocus = (event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setIsPaused(false);
+  };
 
   return (
-    <section className={styles.section}>
+    <section className={styles.section} aria-labelledby="placement-success-title">
       <div className={styles.container}>
-        {/* LEFT SIDE */}
-        <div className={styles.left}>
+        <header className={styles.header}>
           <span className={styles.badge}>PLACEMENT SUCCESS</span>
-
-          <h2 className={styles.heading}>
-            Delhi&apos;s Best{" "}
-            <span style={{color:"#38b6ff"}}>Data Science &amp; Data Analytics Course with Placement</span>
+          <h2 className={styles.heading} id="placement-success-title">
+            Delhi&apos;s Best <span>Data Science &amp; Data Analytics Course with Placement</span>
           </h2>
-
           <p className={styles.subtext}>
-            Our Data Science and Data Analytics courses are built around one goal: your first offer.
-            Live industry projects, mock interviews, and 100% placement assistance help
-            you go from learning to hired — whether you&apos;re a beginner or a working professional.
+            Build practical skills, work on industry projects, and get dedicated career support as you prepare for your next role.
           </p>
+        </header>
 
-          <div className={styles.stats}>
-            <div className={styles.statCard}>
-              <h3>100%</h3>
-              <p>Placement Assistance</p>
-              <span>Dedicated Support</span>
+        <div className={styles.stats} aria-label="Placement highlights">
+          {STATS.map((stat) => (
+            <div className={styles.statCard} key={stat.label}>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
             </div>
-
-            <div className={styles.statCard}>
-              <h3>₹22 LPA</h3>
-              <p>Highest Package</p>
-              <span>International Role</span>
-            </div>
-
-            <div className={styles.statCard}>
-              <h3>₹9.5 LPA</h3>
-              <p>Average Package</p>
-              <span>Recent Batches</span>
-            </div>
-          </div>
-
-          <ul className={styles.points}>
-            <li>1:1 mock interviews for Data Science &amp; Analytics roles</li>
-            <li>Resume &amp; portfolio reviews for Data Analyst and Data Scientist positions</li>
-            <li>Interview prep covering Python, SQL, Machine Learning, Big Data &amp; case studies</li>
-          </ul>
+          ))}
         </div>
 
-        {/* RIGHT SIDE */}
-        <div className={styles.right}>
-          <h3 className={styles.rightTitle}>Student Success Stories</h3>
-          <p className={styles.rightSubtitle}>
-            Real offers. Real companies. Real career shifts.
-          </p>
+        <div
+          className={styles.carousel}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocus={() => setIsPaused(true)}
+          onBlur={resumeAfterFocus}
+          aria-label="Student placement stories"
+        >
+          <div className={styles.stage}>
+            {STUDENTS.map((student, index) => {
+              const offset = getOffset(index, activeIndex, studentCount);
+              const distance = Math.abs(offset);
+              const positionClass = offset === 0
+                ? styles.center
+                : distance === 1
+                  ? (offset < 0 ? styles.nearLeft : styles.nearRight)
+                  : distance === 2
+                    ? (offset < 0 ? styles.farLeft : styles.farRight)
+                    : (offset < 0 ? styles.hiddenLeft : styles.hiddenRight);
 
-          <div className={styles.testimonials}>
-            <article key={currentStory.id} className={styles.card}>
-              <div className={styles.imageFrame}>
-                <Image
-                  src={currentStory.image}
-                  alt={`${currentStory.name} success story portrait`}
-                  fill
-                  sizes="(max-width: 900px) 100vw, 420px"
-                  className={styles.studentImage}
-                />
-              </div>
-
-              <div className={styles.cardContent}>
-                <div className={styles.profile}>
-                  <h4>{currentStory.name}</h4>
-                  <span>
-                    {currentStory.role} · {currentStory.location}
-                  </span>
-                  <small>{currentStory.company}</small>
-                </div>
-
-                <p>&ldquo;{currentStory.quote}&rdquo;</p>
-              </div>
-            </article>
-
-            <div className={styles.indicators}>
-              {successStories.map((story, index) => (
+              return (
                 <button
-                  key={story.id}
+                  className={`${styles.studentCard} ${positionClass}`}
+                  key={`${student.name}-${student.company}`}
                   type="button"
-                  className={`${styles.indicator} ${
-                    index === currentIndex ? styles.indicatorActive : ""
-                  }`}
-                  onClick={() => setCurrentIndex(index)}
-                  aria-label={`Show success story ${index + 1}`}
+                  onClick={() => setActiveIndex(index)}
+                  tabIndex={distance <= 1 ? 0 : -1}
+                  aria-label={`${student.name}, ${student.role} at ${student.company}`}
+                  aria-current={offset === 0 ? "true" : undefined}
+                >
+                  <Image
+                    src={student.img}
+                    alt={`${student.name} placement portrait`}
+                    fill
+                    sizes="(max-width: 600px) 230px, 320px"
+                    className={styles.studentImage}
+                    priority={offset === 0}
+                  />
+                  <span className={styles.imageShade} aria-hidden="true" />
+                  <span className={styles.studentDetails}>
+                    <span className={styles.studentMain}>
+                      <span className={styles.studentName}>{student.name}</span>
+                      <span className={styles.studentRole}>{student.role}</span>
+                      <span className={styles.companyBadge}>{student.company}</span>
+                    </span>
+                    <span className={styles.package}>{student.pkg}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className={styles.controls} aria-label="Carousel controls">
+            <button type="button" className={styles.arrow} onClick={showPrevious} aria-label="Previous student">←</button>
+            <div className={styles.dots} role="group" aria-label="Choose a student">
+              {STUDENTS.map((student, index) => (
+                <button
+                  type="button"
+                  key={`${student.name}-dot`}
+                  className={`${styles.dot} ${index === activeIndex ? styles.activeDot : ""}`}
+                  onClick={() => setActiveIndex(index)}
+                  aria-label={`Show ${student.name}`}
+                  aria-pressed={index === activeIndex}
                 />
               ))}
             </div>
+            <button type="button" className={styles.arrow} onClick={showNext} aria-label="Next student">→</button>
           </div>
         </div>
       </div>

@@ -18,6 +18,7 @@ const GallerySection = dynamic(() => import("@/components/homeSections/gallerySe
 const Videostest = dynamic(() => import("@/components/homeSections/videostest"));
 const VideoTestimonials = dynamic(() => import("@/components/homeSections/VideoTestimonials"));
 const StudentReviews = dynamic(() => import("@/components/homeSections/StudentReviews"));
+const TechStackMarquee = dynamic(() => import("@/components/homeSections/TechStackMarquee"));
 const FormEnd = dynamic(() => import("@/components/homeSections/formend.jsx"));
 const Hero8 = dynamic(() => import("@/components/homeSections/Hero8"));
 import { buildMeta } from "@/lib/seo";
@@ -139,6 +140,7 @@ export default async function Home() {
         <CourseSection2 />
         <VideoTestimonials />
         <StudentReviews />
+        <TechStackMarquee />
         <ExpertMentors />
         <WhatYouWillLearn />
         <TrustedCompanies />

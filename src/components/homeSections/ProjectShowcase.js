@@ -1,324 +1,288 @@
-﻿"use client";
+"use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Github } from "lucide-react";
 import styles from "./ProjectShowcase.module.css";
 
-/**
- * Single source of truth for Portfolio Projects.
- * Replace `image` paths with your real screenshots in /public/projects/
- */
-const PROJECTS = [
-  {
-    tag: "Data Science",
-    title: "Dark Store Demand Twin",
-    description:
-      "Forecast hyperlocal grocery demand and simulate stock movement across delivery hubs before the rush hits.",
-    stack: ["Python", "XGBoost", "Prophet", "FastAPI"],
-    stat: "Stockouts reduced by 30% across 18 dark stores",
-    image: "/projects/project-01.svg",
-    demoUrl: "#demo-dark-store",
-    githubUrl: "https://github.com",
-  },
-  {
-    tag: "Data Analyst",
-    title: "Midnight Basket Drop Analysis",
-    description:
-      "Uncover why late-night ecommerce users abandon carts and which nudges actually recover revenue.",
-    stack: ["SQL", "Python", "Power BI", "Cohort Analysis"],
-    stat: "Recovered 14.5% of abandoned checkout revenue",
-    image: "/projects/project-02.svg",
-    demoUrl: "#demo-midnight-basket",
-    githubUrl: "https://github.com",
-  },
-  {
-    tag: "Data Science",
-    title: "Hospital Readmission Radar",
-    description:
-      "Build a risk scoring engine that flags high-risk patients early and explains the drivers behind each prediction.",
-    stack: ["Scikit-learn", "SHAP", "Pandas", "Streamlit"],
-    stat: "89% AUC score on 30-day readmission risk",
-    image: "/projects/project-03.svg",
-    demoUrl: "#demo-hospital-radar",
-    githubUrl: "https://github.com",
-  },
-  {
-    tag: "Data Analyst",
-    title: "Airport Delay Storyboard",
-    description:
-      "Break down route, carrier, and seasonal delay patterns into a dashboard built for operations teams.",
-    stack: ["Tableau", "BigQuery", "SQL", "Excel"],
-    stat: "Cut operations reporting time from 4 hrs to 5 mins",
-    image: "/projects/project-04.svg",
-    demoUrl: "#demo-airport-delay",
-    githubUrl: "https://github.com",
-  },
-  {
-    tag: "Data Science",
-    title: "Fraud Constellation Mapper",
-    description:
-      "Detect suspicious payment behavior by combining anomaly detection with relationship graphs between merchants and users.",
-    stack: ["Python", "Isolation Forest", "NetworkX", "PostgreSQL"],
-    stat: "False positives dropped by 24% in simulated tests",
-    image: "/projects/project-05.svg",
-    demoUrl: "#demo-fraud-mapper",
-    githubUrl: "https://github.com",
-  },
-  {
-    tag: "Data Analyst",
-    title: "Subscription Rescue Room",
-    description:
-      "Track churn signals, payment failures, and feature adoption to surface the strongest renewal levers.",
-    stack: ["SQL", "dbt", "Power BI", "DAX"],
-    stat: "Identified top 3 churn triggers saving 11% MRR",
-    image: "/projects/project-06.svg",
-    demoUrl: "#demo-subscription-rescue",
-    githubUrl: "https://github.com",
-  },
-  {
-    tag: "Data Science",
-    title: "Crop Stress Vision Engine",
-    description:
-      "Use image-based classification to identify disease and water stress signals in farm imagery.",
-    stack: ["TensorFlow", "Keras", "OpenCV", "Python"],
-    stat: "93.4% classification accuracy across 6 crop classes",
-    image: "/projects/project-07.svg",
-    demoUrl: "#demo-crop-vision",
-    githubUrl: "https://github.com",
-  },
-  {
-    tag: "Data Analyst",
-    title: "Retail Shelf Heatmap",
-    description:
-      "Analyze SKU performance, dead inventory, and category cannibalization across store clusters.",
-    stack: ["Python", "Pandas", "Tableau", "SQL"],
-    stat: "Freed up 19% dead inventory working capital",
-    image: "/projects/project-08.svg",
-    demoUrl: "#demo-retail-heatmap",
-    githubUrl: "https://github.com",
-  },
-  {
-    tag: "Data Science",
-    title: "Creator Churn Oracle",
-    description:
-      "Predict which creators are about to go inactive and recommend retention interventions based on engagement patterns.",
-    stack: ["PyTorch", "LightGBM", "Feature Store", "SQL"],
-    stat: "Improved 60-day creator retention by 17%",
-    image: "/projects/project-09.svg",
-    demoUrl: "#demo-creator-oracle",
-    githubUrl: "https://github.com",
-  },
-  {
-    tag: "Data Analyst",
-    title: "EdTech Cohort Pulseboard",
-    description:
-      "Measure learner retention, assignment completion, and mentor impact across student cohorts.",
-    stack: ["Power BI", "SQL", "Python", "Statistics"],
-    stat: "Tracked 15,000+ learner milestones in real time",
-    image: "/projects/project-10.svg",
-    demoUrl: "#demo-edtech-pulse",
-    githubUrl: "https://github.com",
-  },
+// Paste public student repository URLs here. Profile-only URLs are not accepted.
+const GITHUB_LINKS = [
+  "https://github.com/Jai3502/Medical-Insurance-Cost-Prediction-using-Machine-Learning",
+  "https://github.com/clusterZX98/AI-PDF-Chatbot",
+  "https://github.com/rajputdisha62-gif/datacom-kudos-system",
+  "https://github.com/Tusharkumar202/Expense-tracker-",
+  "https://github.com/Pranjal-withcodes/expense_tracker",
+  "https://github.com/Niralishingadiya/TO_DO_LIST",
 ];
 
+// Optional manual student-name override, keyed by GitHub username.
+const STUDENT_NAME_OVERRIDES = {
+  // "github-owner": "Student Real Name",
+};
+
+// Optional manual hero-image override, keyed by "owner/repository".
+const PROJECT_IMAGE_OVERRIDES = {
+  // "github-owner/repository": "https://example.com/project-image.jpg",
+};
+
+const SESSION_CACHE_KEY = "nidads:student-projects:v1";
+let memoryCache = null;
+
+function getCircularOffset(index, activeIndex, length) {
+  return ((index - activeIndex + length + Math.floor(length / 2)) % length) - Math.floor(length / 2);
+}
+
+function getProjectImageList(project) {
+  const override = PROJECT_IMAGE_OVERRIDES[project.fullName];
+  return [...new Set([override, ...(project.imageCandidates || [])].filter(Boolean))];
+}
+
+function CoverflowCard({ project, offset, onSelect }) {
+  const imageCandidates = getProjectImageList(project);
+  const [candidateIndex, setCandidateIndex] = useState(0);
+  const [imageFailed, setImageFailed] = useState(false);
+  const distance = Math.abs(offset);
+  const active = offset === 0;
+  const positionClass = active
+    ? styles.center
+    : distance === 1
+      ? offset < 0 ? styles.nearLeft : styles.nearRight
+      : distance === 2
+        ? offset < 0 ? styles.farLeft : styles.farRight
+        : offset < 0 ? styles.hiddenLeft : styles.hiddenRight;
+
+  const handleKeyDown = (event) => {
+    if (!active && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      onSelect();
+    }
+  };
+
+  return (
+    <article
+      className={`${styles.projectCard} ${positionClass} ${active ? styles.activeCard : ""}`}
+      onClick={!active ? onSelect : undefined}
+      onKeyDown={handleKeyDown}
+      role={!active ? "button" : undefined}
+      tabIndex={!active && distance <= 2 ? 0 : active ? undefined : -1}
+      aria-label={`${project.title}, by ${project.studentName}`}
+      aria-current={active ? "true" : undefined}
+    >
+      {imageCandidates.length > 0 && !imageFailed ? (
+        <img
+          className={styles.projectImage}
+          src={imageCandidates[candidateIndex]}
+          alt={`${project.title} project preview`}
+          loading={distance > 1 ? "lazy" : "eager"}
+          draggable="false"
+          onError={() => {
+            if (candidateIndex + 1 < imageCandidates.length) setCandidateIndex((index) => index + 1);
+            else setImageFailed(true);
+          }}
+        />
+      ) : (
+        <div className={styles.imageFallback} aria-label={`${project.title} image placeholder`}>
+          <span className={styles.fallbackOrb} aria-hidden="true" />
+          <span className={styles.fallbackTitle}>{project.title}</span>
+        </div>
+      )}
+
+      {active && (
+        <div className={styles.overlay}>
+          <span className={styles.category}>{project.category}</span>
+          <h3 className={styles.projectTitle}>{project.title}</h3>
+          <p className={styles.studentByline}>by {project.studentName}</p>
+          {project.description && <p className={styles.projectDescription}>{project.description}</p>}
+          {project.techTags.length > 0 && (
+            <div className={styles.techTags} aria-label="Technologies">
+              {project.techTags.map((tag) => <span key={tag}>{tag}</span>)}
+            </div>
+          )}
+          <a
+            className={styles.githubLink}
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <Github size={17} aria-hidden="true" />
+            View on GitHub
+          </a>
+        </div>
+      )}
+    </article>
+  );
+}
+
+function SkeletonCard({ className }) {
+  return <div className={`${styles.skeletonCard} ${className}`} aria-hidden="true" />;
+}
+
 export default function ProjectShowcase() {
-  const [active, setActive] = useState(0);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [imgError, setImgError] = useState({});
-  const n = PROJECTS.length;
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef(null);
 
-  const handleNext = useCallback(() => {
-    setActive((prev) => (prev + 1) % n);
-  }, [n]);
-
-  const handlePrev = useCallback(() => {
-    setActive((prev) => (prev - 1 + n) % n);
-  }, [n]);
-
-  // Keyboard navigation: Esc closes lightbox, Arrow keys switch projects
   useEffect(() => {
-    const onKeyDown = (e) => {
-      if (lightboxOpen) {
-        if (e.key === "Escape") {
-          setLightboxOpen(false);
-        }
+    let cancelled = false;
+    const cacheKey = `${SESSION_CACHE_KEY}:${GITHUB_LINKS.join("|")}`;
+
+    async function loadProjects() {
+      if (memoryCache) {
+        setProjects(memoryCache);
+        setLoading(false);
         return;
       }
 
-      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
-        e.preventDefault();
-        handleNext();
-      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
-        e.preventDefault();
-        handlePrev();
+      try {
+        const saved = window.sessionStorage.getItem(cacheKey);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length) {
+            memoryCache = parsed;
+            if (!cancelled) {
+              setProjects(parsed);
+              setLoading(false);
+            }
+            return;
+          }
+        }
+      } catch {
+        // Storage may be disabled; continue with the server request.
       }
-    };
 
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxOpen, handleNext, handlePrev]);
+      try {
+        const query = new URLSearchParams();
+        GITHUB_LINKS.forEach((link) => query.append("repo", link));
+        const response = await fetch(`/api/student-projects?${query.toString()}`);
+        if (!response.ok) throw new Error("Could not load GitHub projects");
 
-  const project = PROJECTS[active];
-  const numberLabel = String(active + 1).padStart(2, "0");
-  const totalLabel = String(n).padStart(2, "0");
-  const hasImgError = Boolean(imgError[active]);
+        const data = await response.json();
+        const hydrated = (data.projects || []).map((project) => ({
+          ...project,
+          studentName: STUDENT_NAME_OVERRIDES[project.owner] || project.studentName || project.owner,
+          techTags: Array.isArray(project.techTags) ? project.techTags.slice(0, 4) : [],
+          imageCandidates: getProjectImageList(project),
+        }));
+        memoryCache = hydrated;
+        try {
+          window.sessionStorage.setItem(cacheKey, JSON.stringify(hydrated));
+        } catch {
+          // Keep the in-memory copy when sessionStorage is full or blocked.
+        }
+        if (!cancelled) setProjects(hydrated);
+      } catch {
+        const fallback = GITHUB_LINKS.map((link) => {
+          const parts = link.replace(/\/$/, "").split("/");
+          const owner = parts[parts.length - 2] || "student";
+          const repo = parts[parts.length - 1] || "project";
+          const title = repo.replace(/[-_]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+          return {
+            owner,
+            fullName: `${owner}/${repo}`,
+            title,
+            description: "",
+            studentName: STUDENT_NAME_OVERRIDES[owner] || owner,
+            category: "Project",
+            techTags: [],
+            imageCandidates: [PROJECT_IMAGE_OVERRIDES[`${owner}/${repo}`], `https://opengraph.githubassets.com/1/${owner}/${repo}`].filter(Boolean),
+            githubUrl: `https://github.com/${owner}/${repo}`,
+          };
+        });
+        memoryCache = fallback;
+        if (!cancelled) setProjects(fallback);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    loadProjects();
+    return () => { cancelled = true; };
+  }, []);
+
+  const showNext = useCallback(() => {
+    setActiveIndex((current) => (current + 1) % Math.max(projects.length, 1));
+  }, [projects.length]);
+
+  const showPrevious = useCallback(() => {
+    setActiveIndex((current) => (current - 1 + Math.max(projects.length, 1)) % Math.max(projects.length, 1));
+  }, [projects.length]);
+
+  useEffect(() => {
+    if (isPaused || loading || projects.length < 2) return undefined;
+    const timer = window.setInterval(showNext, 3000);
+    return () => window.clearInterval(timer);
+  }, [isPaused, loading, projects.length, showNext]);
+
+  const handleTouchStart = (event) => { touchStartX.current = event.touches[0]?.clientX ?? null; };
+  const handleTouchEnd = (event) => {
+    if (touchStartX.current === null) return;
+    const delta = event.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(delta) > 45) {
+      event.preventDefault();
+      (delta < 0 ? showNext : showPrevious)();
+    }
+    touchStartX.current = null;
+  };
 
   return (
-    <section className={styles.section} aria-label="Portfolio Projects">
+    <section className={styles.section} aria-labelledby="student-projects-title">
       <div className={styles.inner}>
-        {/* ── LEFT COLUMN: Project Details & Navigation ── */}
-        <div className={styles.leftPanel} key={`left-${active}`}>
-          <span className={styles.sectionTag}>PORTFOLIO PROJECTS</span>
+        <header className={styles.header}>
+          <span className={styles.sectionTag}>STUDENT PROJECTS</span>
+          <h2 className={styles.heading} id="student-projects-title">
+            Projects Built by Our <span>Students</span>
+          </h2>
+          <p className={styles.subtext}>
+            Explore practical work our learners have built across data science, analytics, and AI.
+          </p>
+        </header>
 
-          <div className={styles.counterRow}>
-            <span className={styles.counterCur}>{numberLabel}</span>
-            <span className={styles.counterSep}>&nbsp;/&nbsp;</span>
-            <span className={styles.counterTotal}>{totalLabel}</span>
-          </div>
-
-          <span className={styles.trackBadge}>{project.tag}</span>
-
-          <h2 className={styles.projectTitle}>{project.title}</h2>
-
-          <p className={styles.projectBlurb}>{project.description}</p>
-
-          {/* Tech Stack Chips */}
-          <div className={styles.stackRow} aria-label="Tech stack">
-            {project.stack.map((tech) => (
-              <span key={tech} className={styles.stackChip}>
-                {tech}
-              </span>
+        <div
+          className={styles.carousel}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          aria-label="Student project carousel"
+        >
+          <div className={styles.stage} aria-live="off">
+            {loading ? (
+              <>
+                <SkeletonCard className={styles.nearLeft} />
+                <SkeletonCard className={styles.center} />
+                <SkeletonCard className={styles.nearRight} />
+              </>
+            ) : projects.map((project, index) => (
+              <CoverflowCard
+                key={project.fullName}
+                project={project}
+                offset={getCircularOffset(index, activeIndex, projects.length)}
+                onSelect={() => setActiveIndex(index)}
+              />
             ))}
           </div>
 
-          {/* Key Result Line */}
-          <div className={styles.statLine}>
-            <span className={styles.statDot} aria-hidden="true" />
-            <span>{project.stat}</span>
-          </div>
-
-          {/* Up / Down Arrow Buttons + Dots */}
-          <div className={styles.navRow}>
-            <button
-              type="button"
-              onClick={handlePrev}
-              className={styles.navBtn}
-              aria-label="Previous project"
-            >
-              ↑
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              className={styles.navBtn}
-              aria-label="Next project"
-            >
-              ↓
-            </button>
-
-            <div className={styles.dots} role="tablist" aria-label="Select project">
-              {PROJECTS.map((item, i) => (
+          <div className={styles.controls}>
+            <button type="button" className={styles.arrow} onClick={showPrevious} aria-label="Previous project"><ChevronLeft size={20} aria-hidden="true" /></button>
+            <div className={styles.dots} role="group" aria-label="Choose a project">
+              {(loading ? GITHUB_LINKS : projects).map((project, index) => (
                 <button
-                  key={item.title}
+                  key={loading ? project : project.fullName}
                   type="button"
-                  role="tab"
-                  aria-selected={i === active}
-                  aria-label={`Project ${i + 1}: ${item.title}`}
-                  onClick={() => setActive(i)}
-                  className={`${styles.dot} ${i === active ? styles.dotActive : ""}`}
+                  className={`${styles.dot} ${index === activeIndex ? styles.activeDot : ""}`}
+                  onClick={() => !loading && setActiveIndex(index)}
+                  aria-label={`Show project ${index + 1}${loading ? "" : `: ${project.title}`}`}
+                  aria-pressed={!loading && index === activeIndex}
+                  disabled={loading}
                 />
               ))}
             </div>
+            <button type="button" className={styles.arrow} onClick={showNext} aria-label="Next project"><ChevronRight size={20} aria-hidden="true" /></button>
           </div>
-        </div>
-
-        {/* ── RIGHT COLUMN: White Card with Gradient Top Border & 16:9 Image ── */}
-        <div className={styles.rightPanel}>
-          <article className={styles.card} key={`card-${active}`}>
-            <div className={styles.cardTopBar}>
-              <span className={styles.cardNumBadge}>{numberLabel}</span>
-              <span className={styles.cardCategory}>{project.tag}</span>
-            </div>
-
-            <h3 className={styles.cardTitle}>{project.title}</h3>
-            <p className={styles.cardDesc}>{project.description}</p>
-
-            {/* 16:9 Clickable Image Area */}
-            <button
-              type="button"
-              className={styles.imageTrigger}
-              onClick={() => !hasImgError && setLightboxOpen(true)}
-              aria-label={`Expand preview image for ${project.title}`}
-            >
-              {hasImgError ? (
-                <div className={styles.imagePlaceholder}>
-                  <span className={styles.placeholderTitle}>{project.title}</span>
-                  <span className={styles.placeholderPath}>{project.image}</span>
-                </div>
-              ) : (
-                <img
-                  src={project.image}
-                  alt={`${project.title} — ${project.tag} dashboard preview`}
-                  loading="lazy"
-                  className={styles.projectImage}
-                  onError={() =>
-                    setImgError((prev) => ({ ...prev, [active]: true }))
-                  }
-                />
-              )}
-            </button>
-
-            {/* Action Buttons */}
-            <div className={styles.cardActions}>
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.demoBtn}
-              >
-                Live demo
-              </a>
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.githubBtn}
-              >
-                GitHub
-              </a>
-            </div>
-          </article>
         </div>
       </div>
-
-      {/* ── LIGHTBOX MODAL ── */}
-      {lightboxOpen && !hasImgError && (
-        <div
-          className={styles.lightboxOverlay}
-          onClick={() => setLightboxOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${project.title} image preview`}
-        >
-          <div
-            className={styles.lightboxContent}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              className={styles.lightboxClose}
-              onClick={() => setLightboxOpen(false)}
-              aria-label="Close preview"
-            >
-              ✕
-            </button>
-            <img
-              src={project.image}
-              alt={`${project.title} enlarged preview`}
-              className={styles.lightboxImage}
-            />
-          </div>
-        </div>
-      )}
     </section>
   );
 }

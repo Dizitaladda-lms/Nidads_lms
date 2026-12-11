@@ -658,7 +658,7 @@
 .techMarqueeWrapper {
   width: 100%;
   overflow: hidden;
-  margin-top: 24px;
+  margin-top: 0;
   padding: 16px 0;
   background: linear-gradient(180deg, #090d15, #060b14);
   border-top: 1px solid rgba(56, 182, 255, 0.18);
@@ -669,9 +669,23 @@
 .techMarquee {
   display: flex;
   width: max-content;
-  animation: marquee-left 32s linear infinite;
+  animation-duration: 38s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
   gap: clamp(14px, 2vw, 28px);
   align-items: center;
+}
+
+.techMarquee + .techMarquee {
+  margin-top: 12px;
+}
+
+.techMarqueeLeft {
+  animation-name: marquee-left;
+}
+
+.techMarqueeRight {
+  animation-name: marquee-right;
 }
 
 .techItem {
@@ -720,6 +734,15 @@
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
   }
 }
 
