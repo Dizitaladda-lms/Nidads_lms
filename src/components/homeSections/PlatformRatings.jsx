@@ -23,7 +23,7 @@ const PLATFORMS = [
   { id: "mouthshut", name: "Mouthshut", rating: "4.6", logo: "/logos/mouthshut.jpg" },
   { id: "shiksha", name: "Shiksha", rating: "4.7", logo: "/logos/shiksha.png" },
   { id: "trustpilot", name: "Trustpilot", rating: "4.6", logo: "/logos/trustpilot.svg" },
-  { id: "collegedunia", name: "Collegedunia", rating: "4.8", logo: "/logos/collegedunia.png" },
+  { id: "collegedunia", name: "Collegedunia", rating: "4.8", logo: "/logos/collegedunia-app-icon.webp" },
 ];
 
 export default function PlatformRatings() {

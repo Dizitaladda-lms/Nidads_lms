@@ -9,7 +9,7 @@ import styles from "./WhatYouWillLearn.module.css";
 const MAX_TOOLS = 3;
 
 // Official brand-colored SVG logos for light tool tiles
-function ToolLogo({ name }) {
+export function ToolLogo({ name }) {
   switch (name) {
     case "Python":
       return (

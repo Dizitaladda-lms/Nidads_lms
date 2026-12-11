@@ -7,7 +7,6 @@ import WhyLearnWithNidads from "@/components/homeSections/WhyLearnWithNidads";
 import ExpertMentors from "@/components/homeSections/ExpertMentors";
 import WhatYouWillLearn from "@/components/homeSections/WhatYouWillLearn";
 import NewSection from "@/components/homeSections/placement";
-import TechStackMarquee from "@/components/homeSections/TechStackMarquee";
 import ProjectComparison from "@/components/homeSections/ProjectComparison";
 import PostGraduationProgram from "@/components/homeSections/PostGraduationProgram";
 
@@ -138,9 +137,9 @@ export default async function Home() {
         <PlatformRatings />
         <WhyLearnWithNidads />
         <CourseSection2 />
+        <VideoTestimonials />
         <ExpertMentors />
         <WhatYouWillLearn />
-        <TechStackMarquee />
         <TrustedCompanies />
         <NewSection />
         <CareerPrograms />
@@ -151,7 +150,6 @@ export default async function Home() {
         <GallerySection />
         <Videostest />
 
-        <VideoTestimonials />
         <StudentReviews />
         {/* <PrSection /> */}
         <FormEnd />

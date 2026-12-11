@@ -4,6 +4,7 @@ import React, { useState, useMemo, useRef } from "react";
 import styles from "./CourseSection2.module.css";
 import { courses } from "@/data/courses";
 import CourseCard from "./CourseCard";
+import TechStackMarquee from "@/components/homeSections/TechStackMarquee";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 
@@ -96,6 +97,8 @@ export default function CourseSection2() {
 
         </main>
       </div>
+
+      <TechStackMarquee />
     </section>
   );
 }
