@@ -2,11 +2,7 @@
 import { useState } from 'react';
 import styles from './Hero8.module.css';
 
-const Hero8 = () => {
-  const [openIndex, setOpenIndex] = useState(0);
-  const [showAll, setShowAll] = useState(false);
-
-  const faqs = [
+const DEFAULT_FAQS = [
     {
       id: 1,
       question: 'What is included in the NIDADS Data Science and AI course?',
@@ -108,6 +104,11 @@ const Hero8 = () => {
       answer: 'NIDADS stands out for its project-driven curriculum, expert mentorship, live market simulations, placement support, and strong focus on practical skills that hiring teams demand in analytics and AI roles.'
     }
   ];
+
+const Hero8 = ({ faqs: propFaqs }) => {
+  const [openIndex, setOpenIndex] = useState(0);
+  const [showAll, setShowAll] = useState(false);
+  const faqs = Array.isArray(propFaqs) && propFaqs.length > 0 ? propFaqs : DEFAULT_FAQS;
 
   const toggleAccordion = (index) => {
     setOpenIndex(openIndex === index ? null : index);

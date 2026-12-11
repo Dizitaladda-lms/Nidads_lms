@@ -1,28 +1,28 @@
+import dynamic from "next/dynamic";
 import CareerPrograms from "@/components/homeSections/CareerPrograms";
-import GallerySection from "@/components/homeSections/gallerySection";
-import Hero8 from "@/components/homeSections/Hero8";
 import HomeSection1 from "@/components/homeSections/homeSection1";
 import PlatformRatings from "@/components/homeSections/PlatformRatings";
-import HomeSection2 from "@/components/homeSections/homeSection2";
 import TrustedCompanies from "@/components/homeSections/TrustedCompanies";
 import WhyLearnWithNidads from "@/components/homeSections/WhyLearnWithNidads";
 import ExpertMentors from "@/components/homeSections/ExpertMentors";
 import WhatYouWillLearn from "@/components/homeSections/WhatYouWillLearn";
 import NewSection from "@/components/homeSections/placement";
 import TechStackMarquee from "@/components/homeSections/TechStackMarquee";
-
-import Videostest from "@/components/homeSections/videostest";
-// import CourseCardsSection from "@/components/homeSections/CourseCardsSection";
 import ProjectComparison from "@/components/homeSections/ProjectComparison";
-import ProjectsShowcase from "@/components/homeSections/ProjectShowcase";
 import PostGraduationProgram from "@/components/homeSections/PostGraduationProgram";
-import CertificateSection from "@/components/homeSections/CertificateSection";
-import FormEnd from "@/components/homeSections/formend.jsx";
-import VideoTestimonials from "@/components/homeSections/VideoTestimonials";
-import StudentReviews from "@/components/homeSections/StudentReviews";
-// import PrSection from "@/components/homeSections/PrSection";
-import CourseSection2 from "../components/CourseSection/CourseSection2";
+
+// Lazy-load below-the-fold interactive sections to reduce initial JS bundle & improve FCP/TBT
+const CourseSection2 = dynamic(() => import("../components/CourseSection/CourseSection2"));
+const ProjectsShowcase = dynamic(() => import("@/components/homeSections/ProjectShowcase"));
+const CertificateSection = dynamic(() => import("@/components/homeSections/CertificateSection"));
+const GallerySection = dynamic(() => import("@/components/homeSections/gallerySection"));
+const Videostest = dynamic(() => import("@/components/homeSections/videostest"));
+const VideoTestimonials = dynamic(() => import("@/components/homeSections/VideoTestimonials"));
+const StudentReviews = dynamic(() => import("@/components/homeSections/StudentReviews"));
+const FormEnd = dynamic(() => import("@/components/homeSections/formend.jsx"));
+const Hero8 = dynamic(() => import("@/components/homeSections/Hero8"));
 import { buildMeta } from "@/lib/seo";
+import { getHomeFaqs } from "@/lib/home-faqs";
 import styles from "./homepageSections.module.css";
 
 const _baseMeta = buildMeta({
@@ -111,23 +111,37 @@ const faqSchema = {
   ]
 };
 
-export default function Home() {
+export const revalidate = 3600;
+
+export default async function Home() {
+  const homeFaqs = await getHomeFaqs();
+  const dynamicFaqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: homeFaqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collegeOrUniversitySchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dynamicFaqSchema) }} />
       <div className={styles.sections}>
         <HomeSection1 />
         <PlatformRatings />
-        <HomeSection2 />
-        <TrustedCompanies />
         <WhyLearnWithNidads />
         <ExpertMentors />
         <WhatYouWillLearn />
         <TechStackMarquee />
         <CourseSection2 />
-        {/* <CourseCardsSection/> */}
+        <TrustedCompanies />
         <NewSection />
         <CareerPrograms />
         <ProjectComparison />
@@ -141,7 +155,7 @@ export default function Home() {
         <StudentReviews />
         {/* <PrSection /> */}
         <FormEnd />
-        <Hero8 />
+        <Hero8 faqs={homeFaqs} />
       </div>
     </>
   );

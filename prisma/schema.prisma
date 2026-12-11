@@ -52,3 +52,12 @@ model AdminAudit {
   @@index([action, createdAt])
   @@index([entity, entityId])
 }
+
+model HomeFaq {
+  id        Int      @id @default(autoincrement())
+  question  String
+  answer    String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

@@ -1,14 +1,16 @@
 /* ===== BASE ===== */
 .section {
   background: #090d15;
-  padding: 60px 24px 60PX 24PX;
+  padding: 48px 0 56px;
   color: #fff;
+  width: 100%;
+  overflow: hidden;
 }
 
 /* ===== HEADER ===== */
 .sectionHeader {
-  max-width: 1400px;
-  margin: 0 auto 24px;
+  max-width: none;
+  margin: 0 24px 20px;
   text-align: center;
 }
 
@@ -41,11 +43,12 @@
 
 /* ===== LAYOUT ===== */
 .layout {
-  max-width: 1400px;
-  margin: 0 auto;
+  max-width: none;
+  width: 100%;
+  margin: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
+  gap: 0;
 }
 
 /* ===== SIDEBAR (REFERENCE MATCH) ===== */
@@ -193,7 +196,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-bottom: 24px;
+  margin: 0 24px 18px;
 }
 
 .tabs button {
@@ -224,10 +227,43 @@
 }
 
 /* ===== GRID ===== */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+.carouselWrap {
+  position: relative;
+  width: 100%;
+}
+
+.carousel {
+  width: 100%;
+  padding: 4px 24px 12px;
+  box-sizing: border-box;
+}
+
+.slide {
+  height: auto;
+}
+
+.carouselArrow {
+  position: absolute;
+  z-index: 5;
+  top: 42%;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(147, 197, 253, 0.65);
+  background: rgba(15, 23, 42, 0.94);
+  color: #fff;
+  font-size: 30px;
+  line-height: 36px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.carouselArrowPrev {
+  left: 8px;
+}
+
+.carouselArrowNext {
+  right: 8px;
 }
 
 /* ===== CARD ===== */
@@ -459,7 +495,19 @@
 }
 
 @media (max-width: 640px) {
-  .grid {
-    grid-template-columns: 1fr;
+  .sectionHeader {
+    margin-inline: 16px;
+  }
+
+  .tabs {
+    margin-inline: 16px;
+  }
+
+  .carousel {
+    padding-inline: 12px;
+  }
+
+  .carouselArrow {
+    display: none;
   }
 }

@@ -9,6 +9,7 @@ const AdminLayout = ({ children }) => (
       <nav>
         <Link href="/admin/blog">All Posts</Link>
         <Link href="/admin/blog/create">Create Post</Link>
+        <Link href="/admin/faq">Home FAQs</Link>
       </nav>
       <AdminLogoutButton />
       <Link href="/blog" className="admin-nav__link">
