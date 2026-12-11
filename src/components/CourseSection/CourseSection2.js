@@ -23,9 +23,8 @@ export default function CourseSection2() {
 
       {/* ===== SECTION HEADER ===== */}
       <div className={styles.sectionHeader}>
-        <span className={styles.eyebrow}>COURSE CATALOG</span>
         <h2 className={styles.title}>
-          Industry-Focused <span>AI & Data Science Programs</span>
+          Our <span>Popular Courses</span>
         </h2>
         <p className={styles.subtitle}>
           Choose from carefully designed programs focused on real tools,

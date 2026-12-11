@@ -324,6 +324,7 @@
 
 .authorizations {
   width: 100%;
+  max-width: 760px;
   margin-top: 1.25rem;
 }
 
@@ -340,43 +341,43 @@
 .authorizationsList {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 8px;
 }
 
 .authorizationItem {
   min-width: 0;
-  min-height: 104px;
-  padding: 10px 12px;
+  min-height: 78px;
+  padding: 6px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 0;
   border: 1px solid #d6e4f7;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 5px 16px rgba(11, 27, 58, 0.06);
   color: #334155;
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-align: center;
 }
 
 .skillIndiaLogo {
-  width: 74px;
-  height: 58px;
-  object-fit: contain;
-}
-
-.digitalIndiaLogo {
-  width: 132px;
+  width: 56px;
   height: 48px;
   object-fit: contain;
 }
 
+.digitalIndiaLogo {
+  width: 108px;
+  height: 38px;
+  object-fit: contain;
+}
+
 .googlePartnerLogo {
-  width: 132px;
-  height: 58px;
+  width: 96px;
+  height: 44px;
   object-fit: cover;
   object-position: center;
 }
@@ -788,24 +789,23 @@
   }
 
   .authorizationItem {
-    min-height: 92px;
-    padding: 8px 6px;
-    font-size: 0.68rem;
+    min-height: 70px;
+    padding: 5px 4px;
   }
 
   .skillIndiaLogo {
-    width: 62px;
-    height: 50px;
+    width: 48px;
+    height: 42px;
   }
 
   .digitalIndiaLogo {
-    width: 104px;
-    height: 40px;
+    width: 92px;
+    height: 34px;
   }
 
   .googlePartnerLogo {
-    width: 104px;
-    height: 46px;
+    width: 84px;
+    height: 38px;
   }
 
   .techItem {

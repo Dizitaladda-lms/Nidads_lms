@@ -43,15 +43,14 @@ export default function Banner() {
             <div className={Style.authorizationsList}>
               <div className={Style.authorizationItem}>
                 <Image
-                  src="/authorizations/skill-india.png"
+                  src="/authorizations/skill-india.svg"
                   alt=""
                   aria-hidden="true"
                   className={Style.skillIndiaLogo}
-                  width={638}
-                  height={466}
+                  width={129}
+                  height={108}
                   priority
                 />
-                <span>Skill India</span>
               </div>
               <div className={Style.authorizationItem}>
                 <Image
@@ -62,7 +61,6 @@ export default function Banner() {
                   width={320}
                   height={123}
                 />
-                <span>Digital India</span>
               </div>
               <div className={Style.authorizationItem}>
                 <Image
@@ -73,7 +71,6 @@ export default function Banner() {
                   width={600}
                   height={600}
                 />
-                <span>Google Partners</span>
               </div>
             </div>
           </div>
