@@ -700,7 +700,9 @@
 
 .blog-card__image {
   position: relative;
-  height: 280px;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -1510,10 +1512,6 @@
   /* Cards */
   .blog-card__body {
     padding: 1.1rem;
-  }
-
-  .blog-card__image {
-    height: 200px;
   }
 
   /* Article */

@@ -27,94 +27,71 @@ const PROJECT_IMAGE_OVERRIDES = {
 const SESSION_CACHE_KEY = "nidads:student-projects:v1";
 let memoryCache = null;
 
-function getCircularOffset(index, activeIndex, length) {
-  return ((index - activeIndex + length + Math.floor(length / 2)) % length) - Math.floor(length / 2);
-}
-
-function getProjectImageList(project) {
+function imageListFor(project) {
   const override = PROJECT_IMAGE_OVERRIDES[project.fullName];
   return [...new Set([override, ...(project.imageCandidates || [])].filter(Boolean))];
 }
 
-function CoverflowCard({ project, offset, onSelect }) {
-  const imageCandidates = getProjectImageList(project);
-  const [candidateIndex, setCandidateIndex] = useState(0);
-  const [imageFailed, setImageFailed] = useState(false);
-  const distance = Math.abs(offset);
-  const active = offset === 0;
-  const positionClass = active
-    ? styles.center
-    : distance === 1
-      ? offset < 0 ? styles.nearLeft : styles.nearRight
-      : distance === 2
-        ? offset < 0 ? styles.farLeft : styles.farRight
-        : offset < 0 ? styles.hiddenLeft : styles.hiddenRight;
+function getLoopWidth(track, itemCount) {
+  if (!track || !itemCount || !track.children[itemCount]) return track?.scrollWidth / 2 || 0;
+  return track.children[itemCount].offsetLeft - track.children[0].offsetLeft;
+}
 
-  const handleKeyDown = (event) => {
-    if (!active && (event.key === "Enter" || event.key === " ")) {
-      event.preventDefault();
-      onSelect();
-    }
-  };
+function ProjectCard({ project, duplicate = false }) {
+  const [imageIndex, setImageIndex] = useState(0);
+  const [imageFailed, setImageFailed] = useState(false);
+  const imageCandidates = imageListFor(project);
 
   return (
-    <article
-      className={`${styles.projectCard} ${positionClass} ${active ? styles.activeCard : ""}`}
-      onClick={!active ? onSelect : undefined}
-      onKeyDown={handleKeyDown}
-      role={!active ? "button" : undefined}
-      tabIndex={!active && distance <= 2 ? 0 : active ? undefined : -1}
-      aria-label={`${project.title}, by ${project.studentName}`}
-      aria-current={active ? "true" : undefined}
-    >
-      {imageCandidates.length > 0 && !imageFailed ? (
-        <img
-          className={styles.projectImage}
-          src={imageCandidates[candidateIndex]}
-          alt={`${project.title} project preview`}
-          loading={distance > 1 ? "lazy" : "eager"}
-          draggable="false"
-          onError={() => {
-            if (candidateIndex + 1 < imageCandidates.length) setCandidateIndex((index) => index + 1);
-            else setImageFailed(true);
-          }}
-        />
-      ) : (
-        <div className={styles.imageFallback} aria-label={`${project.title} image placeholder`}>
-          <span className={styles.fallbackOrb} aria-hidden="true" />
-          <span className={styles.fallbackTitle}>{project.title}</span>
-        </div>
-      )}
+    <article className={styles.projectCard} aria-label={`${project.title} by ${project.studentName}`}>
+      <div className={styles.imageFrame}>
+        {imageCandidates.length > 0 && !imageFailed ? (
+          <img
+            className={styles.projectImage}
+            src={imageCandidates[imageIndex]}
+            alt={`${project.title} project preview`}
+            loading="lazy"
+            draggable="false"
+            onError={() => {
+              if (imageIndex + 1 < imageCandidates.length) setImageIndex((current) => current + 1);
+              else setImageFailed(true);
+            }}
+          />
+        ) : (
+          <div className={styles.imageFallback}>
+            <span className={styles.fallbackGlow} aria-hidden="true" />
+            <span className={styles.fallbackMonogram} aria-hidden="true">{project.title.slice(0, 1)}</span>
+          </div>
+        )}
+        <span className={styles.category}>{project.category}</span>
+      </div>
 
-      {active && (
-        <div className={styles.overlay}>
-          <span className={styles.category}>{project.category}</span>
-          <h3 className={styles.projectTitle}>{project.title}</h3>
-          <p className={styles.studentByline}>by {project.studentName}</p>
-          {project.description && <p className={styles.projectDescription}>{project.description}</p>}
-          {project.techTags.length > 0 && (
-            <div className={styles.techTags} aria-label="Technologies">
-              {project.techTags.map((tag) => <span key={tag}>{tag}</span>)}
-            </div>
-          )}
+      <div className={styles.cardBody}>
+        <h3 className={styles.projectTitle}>{project.title}</h3>
+        <p className={styles.studentByline}>by {project.studentName}</p>
+        {project.description && <p className={styles.projectDescription}>{project.description}</p>}
+        <div className={styles.cardFooter}>
+          <div className={styles.techTags} aria-label="Technologies">
+            {project.techTags.slice(0, 4).map((tag) => <span key={tag}>{tag}</span>)}
+          </div>
           <a
             className={styles.githubLink}
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={(event) => event.stopPropagation()}
+            tabIndex={duplicate ? -1 : 0}
+            aria-label={`View ${project.title} on GitHub`}
           >
             <Github size={17} aria-hidden="true" />
-            View on GitHub
           </a>
         </div>
-      )}
+      </div>
     </article>
   );
 }
 
-function SkeletonCard({ className }) {
-  return <div className={`${styles.skeletonCard} ${className}`} aria-hidden="true" />;
+function SkeletonCard() {
+  return <div className={styles.skeletonCard} aria-hidden="true" />;
 }
 
 export default function ProjectShowcase() {
@@ -122,7 +99,8 @@ export default function ProjectShowcase() {
   const [loading, setLoading] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const touchStartX = useRef(null);
+  const trackRef = useRef(null);
+  const hoverPausedRef = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -163,7 +141,6 @@ export default function ProjectShowcase() {
           ...project,
           studentName: STUDENT_NAME_OVERRIDES[project.owner] || project.studentName || project.owner,
           techTags: Array.isArray(project.techTags) ? project.techTags.slice(0, 4) : [],
-          imageCandidates: getProjectImageList(project),
         }));
         memoryCache = hydrated;
         try {
@@ -173,6 +150,7 @@ export default function ProjectShowcase() {
         }
         if (!cancelled) setProjects(hydrated);
       } catch {
+        // Keep each card usable when GitHub is unavailable.
         const fallback = GITHUB_LINKS.map((link) => {
           const parts = link.replace(/\/$/, "").split("/");
           const owner = parts[parts.length - 2] || "student";
@@ -201,29 +179,72 @@ export default function ProjectShowcase() {
     return () => { cancelled = true; };
   }, []);
 
-  const showNext = useCallback(() => {
-    setActiveIndex((current) => (current + 1) % Math.max(projects.length, 1));
-  }, [projects.length]);
+  const updateActiveIndex = useCallback(() => {
+    const track = trackRef.current;
+    const count = projects.length;
+    if (!track || !count || track.children.length < count * 2) return;
 
-  const showPrevious = useCallback(() => {
-    setActiveIndex((current) => (current - 1 + Math.max(projects.length, 1)) % Math.max(projects.length, 1));
+    const loopWidth = getLoopWidth(track, count);
+    const position = loopWidth
+      ? track.children[0].offsetLeft + ((track.scrollLeft % loopWidth) + loopWidth) % loopWidth
+      : track.scrollLeft;
+    let closestIndex = 0;
+    let closestDistance = Number.POSITIVE_INFINITY;
+    for (let index = 0; index < count; index += 1) {
+      const distance = Math.abs(track.children[index].offsetLeft - position);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    }
+    setActiveIndex(closestIndex);
   }, [projects.length]);
 
   useEffect(() => {
-    if (isPaused || loading || projects.length < 2) return undefined;
-    const timer = window.setInterval(showNext, 3000);
-    return () => window.clearInterval(timer);
-  }, [isPaused, loading, projects.length, showNext]);
+    const track = trackRef.current;
+    if (!track || loading || projects.length < 2) return undefined;
 
-  const handleTouchStart = (event) => { touchStartX.current = event.touches[0]?.clientX ?? null; };
-  const handleTouchEnd = (event) => {
-    if (touchStartX.current === null) return;
-    const delta = event.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(delta) > 45) {
-      event.preventDefault();
-      (delta < 0 ? showNext : showPrevious)();
-    }
-    touchStartX.current = null;
+    let frameId;
+    let previousTime = 0;
+    const pixelsPerSecond = 34;
+
+    const animate = (time) => {
+      if (previousTime && !isPaused) {
+        track.scrollLeft += ((time - previousTime) / 1000) * pixelsPerSecond;
+        const loopWidth = getLoopWidth(track, projects.length);
+        if (loopWidth > 0 && track.scrollLeft >= loopWidth) track.scrollLeft -= loopWidth;
+        updateActiveIndex();
+      }
+      previousTime = time;
+      frameId = window.requestAnimationFrame(animate);
+    };
+
+    frameId = window.requestAnimationFrame(animate);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [isPaused, loading, projects.length, updateActiveIndex]);
+
+  const moveOneCard = (direction) => {
+    const track = trackRef.current;
+    if (!track || projects.length < 2) return;
+    const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+    const loopWidth = getLoopWidth(track, projects.length);
+
+    if (direction < 0 && track.scrollLeft < step) track.scrollLeft += loopWidth;
+    if (direction > 0 && track.scrollLeft > loopWidth - step) track.scrollLeft -= loopWidth;
+    track.scrollBy({ left: direction * step, behavior: "smooth" });
+  };
+
+  const goToProject = (index) => {
+    const track = trackRef.current;
+    if (!track || !track.children[index]) return;
+    const loopWidth = getLoopWidth(track, projects.length);
+    const firstCopy = track.children[index].offsetLeft;
+    const secondCopy = track.children[index + projects.length]?.offsetLeft;
+    const target = secondCopy !== undefined && Math.abs(secondCopy - track.scrollLeft) < Math.abs(firstCopy - track.scrollLeft)
+      ? secondCopy
+      : firstCopy;
+    track.scrollTo({ left: target, behavior: "smooth" });
+    if (loopWidth) setActiveIndex(index);
   };
 
   return (
@@ -241,46 +262,41 @@ export default function ProjectShowcase() {
 
         <div
           className={styles.carousel}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
+          onMouseEnter={() => { hoverPausedRef.current = true; setIsPaused(true); }}
+          onMouseLeave={() => { hoverPausedRef.current = false; setIsPaused(false); }}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => setIsPaused(false)}
           aria-label="Student project carousel"
         >
-          <div className={styles.stage} aria-live="off">
-            {loading ? (
-              <>
-                <SkeletonCard className={styles.nearLeft} />
-                <SkeletonCard className={styles.center} />
-                <SkeletonCard className={styles.nearRight} />
-              </>
-            ) : projects.map((project, index) => (
-              <CoverflowCard
-                key={project.fullName}
-                project={project}
-                offset={getCircularOffset(index, activeIndex, projects.length)}
-                onSelect={() => setActiveIndex(index)}
-              />
-            ))}
+          <div className={styles.track} ref={trackRef} onScroll={updateActiveIndex}>
+            {loading
+              ? Array.from({ length: 4 }, (_, index) => <SkeletonCard key={`skeleton-${index}`} />)
+              : (
+                <>
+                  {projects.map((project) => <ProjectCard key={project.fullName} project={project} />)}
+                  {projects.map((project) => <ProjectCard key={`${project.fullName}-duplicate`} project={project} duplicate />)}
+                </>
+              )}
           </div>
 
-          <div className={styles.controls}>
-            <button type="button" className={styles.arrow} onClick={showPrevious} aria-label="Previous project"><ChevronLeft size={20} aria-hidden="true" /></button>
-            <div className={styles.dots} role="group" aria-label="Choose a project">
-              {(loading ? GITHUB_LINKS : projects).map((project, index) => (
-                <button
-                  key={loading ? project : project.fullName}
-                  type="button"
-                  className={`${styles.dot} ${index === activeIndex ? styles.activeDot : ""}`}
-                  onClick={() => !loading && setActiveIndex(index)}
-                  aria-label={`Show project ${index + 1}${loading ? "" : `: ${project.title}`}`}
-                  aria-pressed={!loading && index === activeIndex}
-                  disabled={loading}
-                />
-              ))}
+          {!loading && projects.length > 1 && (
+            <div className={styles.controls}>
+              <button type="button" className={styles.arrow} onClick={() => moveOneCard(-1)} aria-label="Previous project"><ChevronLeft size={20} /></button>
+              <div className={styles.dots} role="group" aria-label="Choose a project">
+                {projects.map((project, index) => (
+                  <button
+                    type="button"
+                    key={project.fullName}
+                    className={`${styles.dot} ${index === activeIndex ? styles.activeDot : ""}`}
+                    onClick={() => goToProject(index)}
+                    aria-label={`Show project ${index + 1}: ${project.title}`}
+                    aria-pressed={index === activeIndex}
+                  />
+                ))}
+              </div>
+              <button type="button" className={styles.arrow} onClick={() => moveOneCard(1)} aria-label="Next project"><ChevronRight size={20} /></button>
             </div>
-            <button type="button" className={styles.arrow} onClick={showNext} aria-label="Next project"><ChevronRight size={20} aria-hidden="true" /></button>
-          </div>
+          )}
         </div>
       </div>
     </section>

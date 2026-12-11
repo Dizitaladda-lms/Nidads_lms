@@ -7,12 +7,12 @@ import styles from "./newsection.module.css";
 // Replace these sample records with approved placement details and student photos.
 // Keep images in /public and use paths such as "/studentImages/student-name.webp".
 const STUDENTS = [
-  { name: "Abhishek Rawat", role: "Data Engineer", company: "TechNova Analytics", pkg: "Update package", img: encodeURI("/studentImages/Abhishek Rawat .png") },
-  { name: "Mohit Kumar", role: "Data Analyst", company: "DeepVision Labs", pkg: "Update package", img: encodeURI("/studentImages/Mohit Kumar- .webp") },
-  { name: "Pallavi Yadav", role: "ML Engineer", company: "FinAI Solutions", pkg: "Update package", img: encodeURI("/studentImages/Pallavi Yadav .webp") },
-  { name: "Priya", role: "Business Analyst", company: "Insight Grid", pkg: "Update package", img: encodeURI("/studentImages/Priya Data .webp") },
-  { name: "Shubham Negi", role: "Data Analyst Intern", company: "DizitalAdda", pkg: "Update package", img: encodeURI("/studentImages/Shubham Negi .webp") },
-  { name: "Divyanshu Mishra", role: "Analytics Intern", company: "DizitalAdda", pkg: "Update package", img: encodeURI("/studentImages/Divyanshu Mishra  .png") },
+  { name: "Abhishek Rawat", role: "Data Engineer", company: "TechNova Analytics", img: encodeURI("/studentImages/Abhishek Rawat .png") },
+  { name: "Mohit Kumar", role: "Data Analyst", company: "DeepVision Labs", img: encodeURI("/studentImages/Mohit Kumar- .webp") },
+  { name: "Pallavi Yadav", role: "ML Engineer", company: "FinAI Solutions", img: encodeURI("/studentImages/Pallavi Yadav .webp") },
+  { name: "Priya", role: "Business Analyst", company: "Insight Grid", img: encodeURI("/studentImages/Priya Data .webp") },
+  { name: "Shubham Negi", role: "Data Analyst Intern", company: "DizitalAdda", img: encodeURI("/studentImages/Shubham Negi .webp") },
+  { name: "Divyanshu Mishra", role: "Analytics Intern", company: "DizitalAdda", img: encodeURI("/studentImages/Divyanshu Mishra  .png") },
 ];
 
 const STATS = [
@@ -112,7 +112,6 @@ export default function NewSection() {
                       <span className={styles.studentRole}>{student.role}</span>
                       <span className={styles.companyBadge}>{student.company}</span>
                     </span>
-                    <span className={styles.package}>{student.pkg}</span>
                   </span>
                 </button>
               );

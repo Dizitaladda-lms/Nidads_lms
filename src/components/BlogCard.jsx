@@ -41,7 +41,6 @@ const BlogCard = ({ blog }) => {
           quality={75}
           loading="lazy"
           decoding="async"
-          style={{ objectFit: "contain" }}
           unoptimized={isExternalCover}
         />
         {!hasCover ? <span>No cover image set.</span> : null}
