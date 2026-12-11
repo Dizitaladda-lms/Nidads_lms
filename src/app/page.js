@@ -137,10 +137,10 @@ export default async function Home() {
         <HomeSection1 />
         <PlatformRatings />
         <WhyLearnWithNidads />
+        <CourseSection2 />
         <ExpertMentors />
         <WhatYouWillLearn />
         <TechStackMarquee />
-        <CourseSection2 />
         <TrustedCompanies />
         <NewSection />
         <CareerPrograms />

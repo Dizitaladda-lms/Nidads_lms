@@ -149,39 +149,39 @@ function IllustrationCareer() {
 const FEATURES = [
   {
     num: "01",
-    title: "Learn by Doing",
-    description: "Get hands-on experience with real datasets and practical projects.",
-    Illustration: IllustrationDoing,
+    title: "100% Placement Support",
+    description: "Get dedicated placement assistance as you prepare for your next role.",
+    Illustration: IllustrationCareer,
   },
   {
     num: "02",
-    title: "Industry-Relevant Curriculum",
-    description: "Learn Python, SQL, Power BI, Machine Learning and AI.",
-    Illustration: IllustrationCurriculum,
-  },
-  {
-    num: "03",
-    title: "Expert Guidance",
-    description: "Get mentorship from experienced trainers and industry professionals.",
+    title: "Lifetime Support",
+    description: "Continue to get guidance and support from NIDADS beyond your course.",
     Illustration: IllustrationGuidance,
   },
   {
+    num: "03",
+    title: "AI-Integrated Courses",
+    description: "Build practical skills with AI integrated into your learning.",
+    Illustration: IllustrationCurriculum,
+  },
+  {
     num: "04",
-    title: "Real-World Projects",
-    description: "Work on industry-based projects to build a strong portfolio.",
+    title: "In-House Internship",
+    description: "Gain practical experience through an internship at NIDADS.",
     Illustration: IllustrationProjects,
   },
   {
     num: "05",
-    title: "Flexible Learning",
-    description: "Choose between online and offline modes as per your convenience.",
-    Illustration: IllustrationFlexible,
+    title: "Live Projects",
+    description: "Work on live projects and build a portfolio of practical work.",
+    Illustration: IllustrationDoing,
   },
   {
     num: "06",
-    title: "Career Preparation",
-    description: "Get support with resume building, interview prep and career guidance.",
-    Illustration: IllustrationCareer,
+    title: "Online & Offline Classes",
+    description: "Choose online or in-person classes to fit your schedule.",
+    Illustration: IllustrationFlexible,
   },
 ];
 
