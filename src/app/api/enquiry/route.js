@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getClientIp } from "@/lib/request-info";
 import { recordFormSubmission } from "@/lib/rate-limit";
 import { consumeTokenBucket } from "@/lib/token-bucket";
+import prisma from "@/lib/prisma";
 
 const CRM_API_URL = process.env.CRM_API_URL;
 const SITE_URL =
@@ -189,12 +190,29 @@ export async function POST(request) {
       email: normalized.email,
     });
 
+    let remainingSeats;
+    if (asText(payload.source) === "Project Journey Form") {
+      const [counter] = await prisma.$queryRaw`
+        INSERT INTO "BatchSeatCounter" ("id", "remainingSeats", "updatedAt")
+        VALUES ('project-journey', 11, NOW())
+        ON CONFLICT ("id") DO UPDATE
+        SET "remainingSeats" = CASE
+              WHEN "BatchSeatCounter"."remainingSeats" <= 0 THEN 11
+              ELSE "BatchSeatCounter"."remainingSeats" - 1
+            END,
+            "updatedAt" = NOW()
+        RETURNING "remainingSeats"
+      `;
+      remainingSeats = counter.remainingSeats;
+    }
+
     return NextResponse.json(
       {
         success: true,
         message: "Lead submitted successfully",
         leadId: crmResult?.data?.lead?.lead_code || crmResult?.data?.lead?.id,
         remainingAttempts: rateCheck.remaining,
+        ...(remainingSeats !== undefined ? { remainingSeats } : {}),
       },
       {
         headers: {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./formend.module.css";
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -9,7 +9,7 @@ const MONTHS = [
   "July","August","September","October","November","December",
 ];
 
-function Calendar({ selectedDate, onSelect }) {
+function Calendar({ selectedDate, onSelect, remainingSeats }) {
   const today = new Date();
   const [view, setView] = useState({ year: today.getFullYear(), month: today.getMonth() });
 
@@ -61,6 +61,16 @@ function Calendar({ selectedDate, onSelect }) {
         <button className={styles.navBtn} onClick={next} aria-label="Next month">&#8250;</button>
       </div>
 
+      <div className={styles.seatsNotice} role="status" aria-live="polite">
+        <span className={styles.seatsDot} />
+        <span>
+          {remainingSeats === null
+            ? "Checking current batch availability…"
+            : `${remainingSeats} ${remainingSeats === 1 ? "seat" : "seats"} left in this batch`}
+        </span>
+        <strong>{remainingSeats === null ? "— / 12" : `${remainingSeats} / 12`}</strong>
+      </div>
+
       <div className={styles.dayNames}>
         {DAYS.map((d) => <span key={d}>{d}</span>)}
       </div>
@@ -107,6 +117,24 @@ export default function FormEnd() {
   const [loading, setLoading] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [isBlocked, setIsBlocked] = useState(false);
+  const [remainingSeats, setRemainingSeats] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/batch-capacity", { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error("Availability unavailable");
+        return response.json();
+      })
+      .then((data) => {
+        if (active && Number.isInteger(data.remainingSeats)) {
+          setRemainingSeats(data.remainingSeats);
+        }
+      })
+      .catch((error) => console.error("Unable to load batch seats:", error));
+
+    return () => { active = false; };
+  }, []);
 
   const handleDateSelect = (date) => {
     setSelectedDate(date);
@@ -152,6 +180,9 @@ export default function FormEnd() {
         throw new Error(payload?.error || "Unable to submit form");
       }
 
+      if (Number.isInteger(payload.remainingSeats)) {
+        setRemainingSeats(payload.remainingSeats);
+      }
       setSubmitted(true);
     } catch (error) {
       console.error("Submission failed:", error);
@@ -178,7 +209,7 @@ export default function FormEnd() {
           {/* LEFT — CALENDAR */}
           <div className={styles.leftCol}>
             <p className={styles.colLabel}>Choose a preferred date</p>
-            <Calendar selectedDate={selectedDate} onSelect={handleDateSelect} />
+            <Calendar selectedDate={selectedDate} onSelect={handleDateSelect} remainingSeats={remainingSeats} />
             <div className={styles.legend}>
               <span className={styles.legendToday} /> Today
               <span className={styles.legendSelected} /> Selected
