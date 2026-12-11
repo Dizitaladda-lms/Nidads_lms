@@ -322,6 +322,65 @@
   line-height: 1.1;
 }
 
+.authorizations {
+  width: 100%;
+  margin-top: 1.25rem;
+}
+
+.authorizationsHeading {
+  display: block;
+  margin-bottom: 10px;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.authorizationsList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.authorizationItem {
+  min-width: 0;
+  min-height: 104px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #d6e4f7;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 5px 16px rgba(11, 27, 58, 0.06);
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.skillIndiaLogo {
+  width: 74px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.digitalIndiaLogo {
+  width: 132px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.googlePartnerLogo {
+  width: 132px;
+  height: 58px;
+  object-fit: cover;
+  object-position: center;
+}
+
 /* ===============================
    RIGHT COLUMN: COUNSELLOR FORM CARD
 ================================ */
@@ -676,10 +735,13 @@
   }
 
   .spanButton,
-  .courseActions,
-  .socialProof,
-  .keyStatsSection {
+  .courseActions {
     justify-content: center;
+  }
+
+  .authorizations {
+    max-width: 640px;
+    text-align: center;
   }
 
   .rightFormWrapper {
@@ -721,16 +783,36 @@
     padding: 20px 16px;
   }
 
-  .socialProof {
-    gap: 1.25rem;
+  .authorizationsList {
+    gap: 8px;
+  }
+
+  .authorizationItem {
+    min-height: 92px;
+    padding: 8px 6px;
+    font-size: 0.68rem;
+  }
+
+  .skillIndiaLogo {
+    width: 62px;
+    height: 50px;
+  }
+
+  .digitalIndiaLogo {
+    width: 104px;
+    height: 40px;
+  }
+
+  .googlePartnerLogo {
+    width: 104px;
+    height: 46px;
   }
 
   .techItem {
     font-size: 16px;
   }
 
-  .keyStatsSection {
-    gap: 0.75rem;
-    margin-top: 1.25rem;
+  .authorizations {
+    margin-top: 1rem;
   }
 }

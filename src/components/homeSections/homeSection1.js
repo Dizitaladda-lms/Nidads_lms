@@ -38,69 +38,42 @@ export default function Banner() {
             </PopupButton>
           </div>
 
-          {/* SOCIAL PROOF */}
-          <div className={Style.socialProof}>
-            {/* Enrolled Students */}
-            <div className={Style.statBlock}>
-              <div className={Style.avatarGroup}>
-                <Image src={encodeURI("/studentImages/Abhishek Rawat .png")} alt="Student 1" className={Style.avatar} width={40} height={40} sizes="40px" />
-                <Image src={encodeURI("/studentImages/Pallavi Yadav .webp")} alt="Student 2" className={Style.avatar} width={40} height={40} sizes="40px" />
-                <Image src={encodeURI("/studentImages/Priya Data .webp")} alt="Student 3" className={Style.avatar} width={40} height={40} sizes="40px" />
+          <div className={Style.authorizations} aria-label="Authorisations and partnerships">
+            <span className={Style.authorizationsHeading}>Authorised by</span>
+            <div className={Style.authorizationsList}>
+              <div className={Style.authorizationItem}>
+                <Image
+                  src="/authorizations/skill-india.png"
+                  alt=""
+                  aria-hidden="true"
+                  className={Style.skillIndiaLogo}
+                  width={638}
+                  height={466}
+                  priority
+                />
+                <span>Skill India</span>
               </div>
-              <span className={Style.statText}>25,000+ enrolled</span>
-            </div>
-
-            {/* Google Reviews */}
-            <div className={Style.statBlock}>
-              <Image src="/google (1).svg" alt="Google" className={Style.googleLogo} width={20} height={20} />
-              <div className={Style.starRating}>
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <svg key={star} className={Style.star} width="14" height="14" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                  </svg>
-                ))}
+              <div className={Style.authorizationItem}>
+                <Image
+                  src="/authorizations/digital-india.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className={Style.digitalIndiaLogo}
+                  width={320}
+                  height={123}
+                />
+                <span>Digital India</span>
               </div>
-              <span className={Style.statText}>4.9/5 (12,872 ratings)</span>
-            </div>
-          </div>
-
-          {/* KEY STATISTICS SECTION */}
-          <div className={Style.keyStatsSection}>
-            <div className={`${Style.statCard} ${Style.statCard1}`}>
-              <div className={Style.statIcon}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="12" r="10" stroke="#fff" strokeWidth="2"/>
-                  <path d="M12 7V12L15.5 14.5" stroke="#fff" strokeWidth="2" strokeLinecap="round"/>
-                </svg>
-              </div>
-              <div className={Style.statText}>
-                <span className={Style.statLabel}>Students Trained</span>
-                <span className={Style.statValue}>15,000+</span>
-              </div>
-            </div>
-
-            <div className={`${Style.statCard} ${Style.statCard2}`}>
-              <div className={Style.statIcon}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z" fill="#fff"/>
-                </svg>
-              </div>
-              <div className={Style.statText}>
-                <span className={Style.statLabel}>Success Rate</span>
-                <span className={Style.statValue}>98%</span>
-              </div>
-            </div>
-
-            <div className={`${Style.statCard} ${Style.statCard3}`}>
-              <div className={Style.statIcon}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
-                    stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </div>
-              <div className={Style.statText}>
-                <span className={Style.statLabel}>Years Experience</span>
-                <span className={Style.statValue}>15+</span>
+              <div className={Style.authorizationItem}>
+                <Image
+                  src="/authorizations/google-partner.png"
+                  alt=""
+                  aria-hidden="true"
+                  className={Style.googlePartnerLogo}
+                  width={600}
+                  height={600}
+                />
+                <span>Google Partners</span>
               </div>
             </div>
           </div>
