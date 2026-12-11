@@ -9,7 +9,6 @@ import MissionSection from "@/components/AboutSection/MissionSection"
 import StatsSection from "@/components/AboutSection/StatsSection"
 import CertificationsSection from "@/components/AboutSection/CertificationsSection"
 import Form from "../../components/homeSections/formend"
-import "@/styles/blog.css";
 
 export const metadata = buildMeta({
   title: "About Us | Best Data Science & Analytics Institute in Delhi",

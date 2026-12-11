@@ -46,7 +46,11 @@ export default function NewSection() {
   };
 
   return (
-    <section className={styles.section} aria-labelledby="placement-success-title">
+    <section
+      className={styles.section}
+      aria-labelledby="placement-success-title"
+      data-no-scroll-animations
+    >
       <div className={styles.container}>
         <header className={styles.header}>
           <span className={styles.badge}>PLACEMENT SUCCESS</span>

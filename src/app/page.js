@@ -143,9 +143,9 @@ export default async function Home() {
         <TechStackMarquee />
         <NewSection />
         <ProjectsShowcase />
+        <TrustedCompanies />
         <ExpertMentors />
         <WhatYouWillLearn />
-        <TrustedCompanies />
         <CareerPrograms />
         <ProjectComparison />
         <CertificateSection />

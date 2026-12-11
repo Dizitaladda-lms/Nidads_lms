@@ -35,13 +35,6 @@ export default function Section1About() {
           </Link>
         </div>
       </div>
-      <div className={styles.slideControl} aria-hidden="true">
-        <span className={styles.arrow}>&lsaquo;</span>
-        <span className={styles.slideNumber}>01</span>
-        <span className={styles.slideLine} />
-        <span className={styles.slideNumber}>01</span>
-        <span className={styles.arrow}>&rsaquo;</span>
-      </div>
     </section>
   );
 }

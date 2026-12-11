@@ -1,6 +1,7 @@
 .section {
   --accent: #1da1f2;
-  padding: clamp(36px, 4vw, 56px) 24px;
+  scroll-margin-top: 96px;
+  padding: clamp(32px, 3vw, 44px) 24px;
   background: #eef4ff;
   color: #0f172a;
   font-family: var(--font-inter), Inter, Arial, sans-serif;
@@ -57,7 +58,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   width: min(100%, 900px);
-  margin: 24px auto 28px;
+  margin: 20px auto 20px;
 }
 
 .statCard {
@@ -96,7 +97,7 @@
 .stage {
   position: relative;
   width: 100%;
-  height: clamp(320px, 34vw, 390px);
+  height: clamp(340px, 31vw, 360px);
   perspective: 1200px;
   isolation: isolate;
 }
@@ -106,7 +107,7 @@
   top: 50%;
   left: 50%;
   display: block;
-  width: clamp(230px, 27vw, 320px);
+  width: clamp(210px, 22vw, 260px);
   aspect-ratio: 3 / 4;
   padding: 0;
   overflow: hidden;
@@ -330,28 +331,28 @@
   }
 
   .stage {
-    height: 320px;
+    height: 280px;
   }
 
   .studentCard {
-    width: 230px;
+    width: 200px;
     border-radius: 20px;
   }
 
   .nearLeft {
-    transform: translate(calc(-50% - 205px), -50%) scale(0.84);
+    transform: translate(calc(-50% - 176px), -50%) scale(0.84);
   }
 
   .nearRight {
-    transform: translate(calc(-50% + 205px), -50%) scale(0.84);
+    transform: translate(calc(-50% + 176px), -50%) scale(0.84);
   }
 
   .farLeft {
-    transform: translate(calc(-50% - 350px), -50%) scale(0.68);
+    transform: translate(calc(-50% - 295px), -50%) scale(0.68);
   }
 
   .farRight {
-    transform: translate(calc(-50% + 350px), -50%) scale(0.68);
+    transform: translate(calc(-50% + 295px), -50%) scale(0.68);
   }
 
   .studentDetails {
@@ -394,27 +395,27 @@
   }
 
   .stage {
-    height: 310px;
+    height: 266px;
   }
 
   .studentCard {
-    width: 220px;
+    width: 190px;
   }
 
   .nearLeft {
-    transform: translate(calc(-50% - 175px), -50%) scale(0.84);
+    transform: translate(calc(-50% - 160px), -50%) scale(0.84);
   }
 
   .nearRight {
-    transform: translate(calc(-50% + 175px), -50%) scale(0.84);
+    transform: translate(calc(-50% + 160px), -50%) scale(0.84);
   }
 
   .farLeft {
-    transform: translate(calc(-50% - 300px), -50%) scale(0.68);
+    transform: translate(calc(-50% - 270px), -50%) scale(0.68);
   }
 
   .farRight {
-    transform: translate(calc(-50% + 300px), -50%) scale(0.68);
+    transform: translate(calc(-50% + 270px), -50%) scale(0.68);
   }
 }
 
