@@ -189,6 +189,37 @@ export default function WhyLearnWithNidads() {
   return (
     <section className={styles.section}>
       <div className={styles.container}>
+        <div className={styles.header}>
+          <div className={styles.badgeRow}>
+            <span className={styles.badgeLine} />
+            <span className={styles.topBadge}>
+              Why <span className={styles.accent}>Choose</span> NIDADS?
+            </span>
+            <span className={styles.badgeLine} />
+          </div>
+
+          <h2 className={styles.title}>
+            Why Choose <span className={styles.accent}>NIDADS?</span>
+          </h2>
+
+          <p className={styles.tagline}>
+            Learn Skills That Go{" "}
+            <span className={styles.beyondWrap}>
+              Beyond
+              <svg viewBox="0 0 120 12" className={styles.beyondUnderline} preserveAspectRatio="none" aria-hidden="true">
+                <path d="M2 9 Q 60 1 118 7" stroke="#38b6ff" strokeWidth="3" fill="none" strokeLinecap="round" />
+              </svg>
+            </span>{" "}
+            the Classroom.
+          </p>
+
+          <p className={styles.description}>
+            At NIDADS, we combine practical learning, industry-relevant tools and
+            expert guidance to help you build a successful career in Data Science,
+            Data Analytics and AI.
+          </p>
+        </div>
+
         {/* 3x2 Cards Grid */}
         <div className={styles.grid}>
           {FEATURES.map((item) => {
