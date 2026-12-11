@@ -59,9 +59,9 @@
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 16px;
-  width: min(100%, 900px);
+  width: min(100%, 380px);
   margin: 20px auto 20px;
 }
 
@@ -162,8 +162,7 @@
   background: linear-gradient(180deg, transparent 12%, rgba(6, 15, 31, 0.22) 40%, rgba(6, 15, 31, 0.86) 100%);
 }
 
-.placedPill,
-.packagePill {
+.placedPill {
   position: absolute;
   z-index: 3;
   top: 16px;
@@ -184,13 +183,6 @@
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
   color: #fff;
   backdrop-filter: blur(12px);
-}
-
-.packagePill {
-  right: 16px;
-  background: linear-gradient(115deg, #fde68a, #f59e0b);
-  box-shadow: 0 8px 20px rgba(146, 87, 5, 0.28);
-  color: #542d05;
 }
 
 .studentDetails {

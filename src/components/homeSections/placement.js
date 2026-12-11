@@ -7,18 +7,16 @@ import styles from "./newsection.module.css";
 // Replace with verified placement details and photos before publishing.
 // Keep images in /public and use paths such as "/studentImages/student-name.webp".
 const STUDENTS = [
-  { name: "Abhishek Rawat", role: "Data Engineer", company: "TechNova Analytics", pkg: "₹9 LPA", img: encodeURI("/studentImages/Abhishek Rawat .png") },
-  { name: "Mohit Kumar", role: "Data Analyst", company: "DeepVision Labs", pkg: "₹8 LPA", img: encodeURI("/studentImages/Mohit Kumar- .webp") },
-  { name: "Pallavi Yadav", role: "ML Engineer", company: "FinAI Solutions", pkg: "₹10 LPA", img: encodeURI("/studentImages/Pallavi Yadav .webp") },
-  { name: "Priya", role: "Business Analyst", company: "Insight Grid", pkg: "₹7.5 LPA", img: encodeURI("/studentImages/Priya Data .webp") },
-  { name: "Shubham Negi", role: "MIS Executive", company: "Salarynow", pkg: "₹6 LPA", img: encodeURI("/studentImages/Shubham Negi .webp") },
-  { name: "Divyanshu Mishra", role: "Junior Software Engineer", company: "DizitalAdda", pkg: "₹8.5 LPA", img: encodeURI("/studentImages/Divyanshu Mishra  .png") },
+  { name: "Abhishek Rawat", role: "Data Engineer", company: "TechNova Analytics", img: encodeURI("/studentImages/Abhishek Rawat .png") },
+  { name: "Mohit Kumar", role: "Data Analyst", company: "DeepVision Labs", img: encodeURI("/studentImages/Mohit Kumar- .webp") },
+  { name: "Pallavi Yadav", role: "ML Engineer", company: "FinAI Solutions", img: encodeURI("/studentImages/Pallavi Yadav .webp") },
+  { name: "Priya", role: "Business Analyst", company: "Insight Grid", img: encodeURI("/studentImages/Priya Data .webp") },
+  { name: "Shubham Negi", role: "MIS Executive", company: "Salarynow", img: encodeURI("/studentImages/Shubham Negi .webp") },
+  { name: "Divyanshu Mishra", role: "Junior Software Engineer", company: "DizitalAdda", img: encodeURI("/studentImages/Divyanshu Mishra  .png") },
 ];
 
 const STATS = [
   { value: "100%", label: "Placement Assistance" },
-  { value: "₹22 LPA", label: "Highest Package" },
-  { value: "₹9.5 LPA", label: "Average Package" },
 ];
 
 function getOffset(index, activeIndex, length) {
@@ -126,7 +124,6 @@ export default function NewSection() {
                   )}
                   <span className={styles.imageShade} aria-hidden="true" />
                   <span className={styles.placedPill}>✓ Placed</span>
-                  {student.pkg && <span className={styles.packagePill}>{student.pkg}</span>}
                   <span className={styles.studentDetails}>
                     <span className={styles.studentMain}>
                       <span className={styles.studentName}>{student.name}</span>
