@@ -11,8 +11,8 @@ const STUDENTS = [
   { name: "Mohit Kumar", role: "Data Analyst", company: "DeepVision Labs", img: encodeURI("/studentImages/Mohit Kumar- .webp") },
   { name: "Pallavi Yadav", role: "ML Engineer", company: "FinAI Solutions", img: encodeURI("/studentImages/Pallavi Yadav .webp") },
   { name: "Priya", role: "Business Analyst", company: "Insight Grid", img: encodeURI("/studentImages/Priya Data .webp") },
-  { name: "Shubham Negi", role: "MIS Executive", company: "Salarynow", img: encodeURI("/studentImages/Shubham Negi .webp") },
-  { name: "Divyanshu Mishra", role: "Junior Software Engineer", company: "DizitalAdda", img: encodeURI("/studentImages/Divyanshu Mishra  .png") },
+  { name: "Shubham Negi", role: "MIS Executive", company: "Salarynow", companyLogo: "https://salarynow.in/img/Logo-white.png", img: encodeURI("/studentImages/Shubham Negi .webp") },
+  { name: "Divyanshu Mishra", role: "Junior Software Engineer", company: "DizitalAdda", companyLogo: "https://dizitaladda.com/assets/img/logo.png", img: encodeURI("/studentImages/Divyanshu Mishra  .png") },
 ];
 
 const STATS = [
@@ -129,7 +129,13 @@ export default function NewSection() {
                       <span className={styles.studentName}>{student.name}</span>
                       <span className={styles.studentRole}>{student.role}</span>
                       <span className={styles.companyRow}>
-                        <span className={styles.companyIcon} aria-hidden="true">{student.company?.[0] || "C"}</span>
+                        {student.companyLogo ? (
+                          <span className={styles.companyLogoFrame}>
+                            <img className={styles.companyLogo} src={student.companyLogo} alt={`${student.company} logo`} />
+                          </span>
+                        ) : (
+                          <span className={styles.companyIcon} aria-hidden="true">{student.company?.[0] || "C"}</span>
+                        )}
                         <span className={styles.companyName}>{student.company}</span>
                       </span>
                     </span>
