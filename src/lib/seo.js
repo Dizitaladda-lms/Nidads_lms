@@ -83,6 +83,9 @@ export function buildMeta({
     },
     other: {
       publisher: DEFAULT_PUBLISHER,
+      bingbot: noIndex
+        ? "noindex, nofollow, noarchive"
+        : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
     },
     ...(noIndex
       ? { robots: { index: false, follow: false } }

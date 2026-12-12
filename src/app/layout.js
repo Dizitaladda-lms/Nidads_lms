@@ -39,6 +39,7 @@ export const metadata = {
   description: "NIDADS is Delhi's leading Data Science and Data Analytics institute offering courses in Python, AI, Machine Learning and Business Analytics with placement support.",
   other: {
     publisher: "Team Nidads",
+    bingbot: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   keywords: [
     "data science course in Delhi",

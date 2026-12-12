@@ -9,6 +9,7 @@ export const metadata = {
     template: "%s | Blog Admin",
   },
   robots: { index: false, follow: false, noarchive: true, googleBot: { index: false, follow: false, noimageindex: true } },
+  other: { bingbot: "noindex, nofollow, noarchive" },
 };
 
 export default async function BlogAdminLayout({ children }) {
