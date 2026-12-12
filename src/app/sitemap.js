@@ -13,10 +13,11 @@ export default async function sitemap() {
     process.env.NEXT_PUBLIC_BASE_URL ||
     process.env.NEXT_PUBLIC_APP_URL ||
     "https://www.nidads.com";
+  const normalizedBaseUrl = baseUrl.replace(/\/+$/, "");
 
   // ── 1. Static pages ────────────────────────────────────────────────────────
   const staticEntries = STATIC_ROUTES.map((route) => ({
-    url: `${baseUrl}${route.path}`,
+    url: `${normalizedBaseUrl}${route.path}`,
     lastModified: new Date(),
     changeFrequency: route.changeFreq || "weekly",
     priority: route.priority ?? 0.8,
@@ -24,7 +25,7 @@ export default async function sitemap() {
 
   // ── 2. Course detail pages (from courses data) ─────────────────────────────
   const courseEntries = courses.map((course) => ({
-    url: `${baseUrl}/course/${course.slug}`,
+    url: `${normalizedBaseUrl}/course/${course.slug}`,
     lastModified: new Date(),
     changeFrequency: "weekly",
     priority: 0.9,
@@ -39,7 +40,7 @@ export default async function sitemap() {
       orderBy: { createdAt: "desc" },
     });
     blogEntries = blogs.map((blog) => ({
-      url: `${baseUrl}/blog/${blog.slug}`,
+      url: `${normalizedBaseUrl}/blog/${blog.slug}`,
       lastModified: blog.updatedAt || new Date(),
       changeFrequency: "weekly",
       priority: 0.85,

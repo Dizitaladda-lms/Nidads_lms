@@ -7,13 +7,17 @@ import FloatingContactButtons from "@/components/FloatingContactButtons";
 import ScrollAnimator from "@/components/ScrollAnimator";
 import DomErrorGuard from "@/components/NavigationErrorBoundary";
 
+const metadataBaseUrl = (
+  process.env.NEXT_PUBLIC_BASE_URL ||
+  process.env.NEXT_PUBLIC_APP_URL ||
+  "http://localhost:3000"
+).replace(/\/+$/, "");
+
 export const metadata = {
   verification: {
     google: "-uzJ_6qeakGANZNZjU1sWENiMJaNwWiis8PqEsMxcpw",
   },
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_BASE_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
-  ),
+  metadataBase: new URL(metadataBaseUrl),
   title: {
     default: "NIDADS — Best Data Science & Data Analytics Course in Delhi",
     template: "%s | NIDADS",

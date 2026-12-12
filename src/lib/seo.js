@@ -10,12 +10,24 @@
  *   });
  */
 
-const BASE_URL =
+const normalizeBaseUrl = (value) =>
+  String(value).trim().replace(/\/+$/, "");
+
+const BASE_URL = normalizeBaseUrl(
   process.env.NEXT_PUBLIC_BASE_URL ||
   process.env.NEXT_PUBLIC_APP_URL ||
-  "https://www.nidads.com";
+  "https://www.nidads.com"
+);
 
-const DEFAULT_OG_IMAGE = `${BASE_URL}/Nidads-2.webp`;
+const joinBaseUrl = (baseUrl, path) => {
+  const normalizedPath = String(path || "").replace(/^\/+|\/+$/g, "");
+  const normalizedBaseUrl = normalizeBaseUrl(baseUrl);
+  return normalizedPath
+    ? `${normalizedBaseUrl}/${normalizedPath}`
+    : `${normalizedBaseUrl}/`;
+};
+
+const DEFAULT_OG_IMAGE = joinBaseUrl(BASE_URL, "/Nidads-2.webp");
 const SITE_NAME = "NIDADS";
 const DEFAULT_PUBLISHER = "Team Nidads";
 
@@ -38,7 +50,7 @@ export function buildMeta({
   keywords = [],
   noIndex = false,
 }) {
-  const canonical = `${BASE_URL}${path}`;
+  const canonical = joinBaseUrl(BASE_URL, path);
   const image = ogImage || DEFAULT_OG_IMAGE;
 
   return {
@@ -85,7 +97,8 @@ export function buildMeta({
  * @param {string} baseUrl – site base URL
  */
 export function buildCourseSchema(course, baseUrl = BASE_URL) {
-  const courseUrl = `${baseUrl}/course/${course.slug}`;
+  const normalizedBaseUrl = normalizeBaseUrl(baseUrl);
+  const courseUrl = joinBaseUrl(normalizedBaseUrl, `/course/${course.slug}`);
   const numericPrice = course.price ? course.price.replace(/[^\d]/g, "") : "";
   const price = numericPrice || "29999";
 
@@ -95,7 +108,7 @@ export function buildCourseSchema(course, baseUrl = BASE_URL) {
     name: course.title,
     image: course.image?.startsWith("http")
       ? course.image
-      : `${baseUrl}${course.image}`,
+      : joinBaseUrl(normalizedBaseUrl, course.image),
     description: course.description,
     brand: {
       "@type": "Brand",
@@ -125,6 +138,7 @@ export function buildCourseSchema(course, baseUrl = BASE_URL) {
  * @param {string} baseUrl – site base URL
  */
 export function buildCourseBreadcrumbSchema(course, baseUrl = BASE_URL) {
+  const normalizedBaseUrl = normalizeBaseUrl(baseUrl);
   return {
     "@context": "https://schema.org/",
     "@type": "BreadcrumbList",
@@ -133,19 +147,19 @@ export function buildCourseBreadcrumbSchema(course, baseUrl = BASE_URL) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: `${baseUrl}/`,
+        item: joinBaseUrl(normalizedBaseUrl, "/"),
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Course",
-        item: `${baseUrl}/course`,
+        item: joinBaseUrl(normalizedBaseUrl, "/course"),
       },
       {
         "@type": "ListItem",
         position: 3,
         name: course.title,
-        item: `${baseUrl}/course/${course.slug}`,
+        item: joinBaseUrl(normalizedBaseUrl, `/course/${course.slug}`),
       },
     ],
   };
@@ -155,13 +169,14 @@ export function buildCourseBreadcrumbSchema(course, baseUrl = BASE_URL) {
  * Build LocalBusiness JSON-LD (reused across pages).
  */
 export function buildLocalBusinessSchema(baseUrl = BASE_URL) {
+  const normalizedBaseUrl = normalizeBaseUrl(baseUrl);
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: "National Institute of Data Analytics & Data Science",
     alternateName: "NIDADS",
-    image: `${baseUrl}/Nidads-2.webp`,
-    url: baseUrl,
+    image: joinBaseUrl(normalizedBaseUrl, "/Nidads-2.webp"),
+    url: joinBaseUrl(normalizedBaseUrl, "/"),
     telephone: "+919205436796",
     address: {
       "@type": "PostalAddress",

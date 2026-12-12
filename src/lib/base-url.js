@@ -27,7 +27,7 @@ export const getBaseUrl = async () => {
 
   const normalize = (value) => {
     if (!value || typeof value !== "string") return value;
-    let normalized = value.endsWith("/") ? value.slice(0, -1) : value;
+    let normalized = value.trim().replace(/\/+$/, "");
     if (!/^https?:\/\//i.test(normalized)) {
       const protocol = normalized.includes("localhost") || normalized.startsWith("127.") ? "http" : "https";
       normalized = `${protocol}://${normalized}`;
