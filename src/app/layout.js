@@ -14,6 +14,20 @@ const metadataBaseUrl = (
 ).replace(/\/+$/, "");
 
 export const metadata = {
+  robots: {
+    index: true,
+    follow: true,
+    maxSnippet: -1,
+    maxVideoPreview: -1,
+    maxImagePreview: "large",
+    googleBot: {
+      index: true,
+      follow: true,
+      maxSnippet: -1,
+      maxVideoPreview: -1,
+      maxImagePreview: "large",
+    },
+  },
   verification: {
     google: "-uzJ_6qeakGANZNZjU1sWENiMJaNwWiis8PqEsMxcpw",
   },
