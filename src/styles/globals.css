@@ -98,36 +98,36 @@ body[data-site-theme="light"] .app-shell {
   background: var(--bg);
 }
 
-body[data-site-theme="light"]:not(:has(.blog-page)) nav {
+body[data-site-theme="light"] nav {
   background: rgba(255, 255, 255, 0.94) !important;
   color: var(--navy) !important;
   border-bottom: 1px solid var(--line) !important;
   box-shadow: 0 2px 16px rgba(11, 27, 58, 0.06) !important;
 }
 
-body[data-site-theme="light"]:not(:has(.blog-page)) nav a,
-body[data-site-theme="light"]:not(:has(.blog-page)) nav button {
+body[data-site-theme="light"] nav a,
+body[data-site-theme="light"] nav button {
   color: var(--navy);
 }
 
-body[data-site-theme="light"]:not(:has(.blog-page)) nav [class$="__megaMenu"] {
+body[data-site-theme="light"] nav [class$="__megaMenu"] {
   background: rgba(255, 255, 255, 0.98) !important;
   border: 1px solid var(--line) !important;
   box-shadow: 0 20px 44px rgba(11, 27, 58, 0.12) !important;
   color: var(--navy) !important;
 }
 
-body[data-site-theme="light"]:not(:has(.blog-page)) nav [class$="__megaMenuInner"] {
+body[data-site-theme="light"] nav [class$="__megaMenuInner"] {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
 }
 
-body[data-site-theme="light"]:not(:has(.blog-page)) nav [class$="__megaMenu"] * {
+body[data-site-theme="light"] nav [class$="__megaMenu"] * {
   color: var(--navy);
 }
 
-body[data-site-theme="light"]:not(:has(.blog-page)) nav :is(
+body[data-site-theme="light"] nav :is(
   [class*="__promoCard"],
   [class*="__uniCoursesCol"],
   [class*="__whoCard"]
@@ -136,7 +136,7 @@ body[data-site-theme="light"]:not(:has(.blog-page)) nav :is(
   border: 1px solid var(--line) !important;
 }
 
-body[data-site-theme="light"]:not(:has(.blog-page)) nav :is(
+body[data-site-theme="light"] nav :is(
   [class*="__uniCourseCard"],
   [class*="__uniItemBtn"]
 ) {
@@ -144,7 +144,7 @@ body[data-site-theme="light"]:not(:has(.blog-page)) nav :is(
   border: 1px solid var(--line) !important;
 }
 
-body[data-site-theme="light"]:not(:has(.blog-page)) nav :is(
+body[data-site-theme="light"] nav :is(
   [class*="__promoBtn"],
   [class*="__viewAllUnisBtn"],
   [class*="__whoCtaBtn"]
@@ -154,7 +154,7 @@ body[data-site-theme="light"]:not(:has(.blog-page)) nav :is(
   border: none !important;
 }
 
-body[data-site-theme="light"]:not(:has(.blog-page)) nav [class*="logo"] img {
+body[data-site-theme="light"] nav [class*="logo"] img {
   filter: brightness(0) saturate(100%) invert(12%) sepia(56%) saturate(2600%) hue-rotate(210deg) brightness(92%);
 }
 
@@ -659,37 +659,6 @@ a:hover {
   .btn {
     width: 100%;
     justify-content: center;
-  }
-}
-
-/* Blog pages use a light navbar, unlike the site's default dark navbar. */
-:is(body[data-blog-theme="light"], body:has(.blog-page[data-theme="light"])) nav {
-  background: rgba(255, 255, 255, 0.88) !important;
-  box-shadow: 0 1px 0 rgba(0, 60, 160, 0.1);
-}
-
-:is(body[data-blog-theme="light"], body:has(.blog-page[data-theme="light"])) nav a,
-:is(body[data-blog-theme="light"], body:has(.blog-page[data-theme="light"])) nav li a {
-  color: #0d1f3c !important;
-}
-
-:is(body[data-blog-theme="light"], body:has(.blog-page[data-theme="light"])) nav a:hover,
-:is(body[data-blog-theme="light"], body:has(.blog-page[data-theme="light"])) nav li a:hover {
-  color: #1a72e8 !important;
-}
-
-:is(body[data-blog-theme="light"], body:has(.blog-page[data-theme="light"])) nav > a:first-child img {
-  filter: brightness(0) saturate(100%);
-}
-
-:is(body[data-blog-theme="light"], body:has(.blog-page[data-theme="light"])) nav button[aria-label="Open menu"],
-:is(body[data-blog-theme="light"], body:has(.blog-page[data-theme="light"])) nav button[aria-label="Close menu"] {
-  color: #0d1f3c !important;
-}
-
-@media (max-width: 768px) {
-  :is(body[data-blog-theme="light"], body:has(.blog-page[data-theme="light"])) nav #navbar-menu {
-    background: rgba(255, 255, 255, 0.96);
   }
 }
 

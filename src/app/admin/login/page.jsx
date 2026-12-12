@@ -10,7 +10,7 @@ export const revalidate = 0;
 export const metadata = {
   title: "Admin Login",
   robots: { index: false, follow: false, noarchive: true, googleBot: { index: false, follow: false, noimageindex: true } },
-  other: { bingbot: "noindex, nofollow, noarchive" },
+  other: { googlebot: "noindex, nofollow, noarchive", bingbot: "noindex, nofollow, noarchive" },
 };
 
 export default async function AdminLoginPage() {

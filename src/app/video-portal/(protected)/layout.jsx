@@ -3,7 +3,7 @@ import AdminLogoutButton from "@/components/AdminLogoutButton";
 import "@/styles/admin.css";
 
 export const dynamic = "force-dynamic";
-export const metadata = { robots: { index: false, follow: false, noarchive: true, googleBot: { index: false, follow: false, noimageindex: true } }, other: { bingbot: "noindex, nofollow, noarchive" } };
+export const metadata = { robots: { index: false, follow: false, noarchive: true, googleBot: { index: false, follow: false, noimageindex: true } }, other: { googlebot: "noindex, nofollow, noarchive", bingbot: "noindex, nofollow, noarchive" } };
 
 export default async function VideoPortalLayout({ children }) {
   await requireVideoPortalUser();

@@ -216,6 +216,7 @@ export async function generateMetadata(props) {
     keywords: resolvedKeywords,
     other: {
       publisher: blog.publisher?.trim() || "Team Nidads",
+      googlebot: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
       bingbot: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
     },
     alternates: { canonical },

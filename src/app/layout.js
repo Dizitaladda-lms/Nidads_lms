@@ -14,20 +14,7 @@ const metadataBaseUrl = (
 ).replace(/\/+$/, "");
 
 export const metadata = {
-  robots: {
-    index: true,
-    follow: true,
-    maxSnippet: -1,
-    maxVideoPreview: -1,
-    maxImagePreview: "large",
-    googleBot: {
-      index: true,
-      follow: true,
-      maxSnippet: -1,
-      maxVideoPreview: -1,
-      maxImagePreview: "large",
-    },
-  },
+  robots: "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
   verification: {
     google: "-uzJ_6qeakGANZNZjU1sWENiMJaNwWiis8PqEsMxcpw",
   },
@@ -39,6 +26,7 @@ export const metadata = {
   description: "NIDADS is Delhi's leading Data Science and Data Analytics institute offering courses in Python, AI, Machine Learning and Business Analytics with placement support.",
   other: {
     publisher: "Team Nidads",
+    googlebot: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
     bingbot: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   },
   keywords: [
