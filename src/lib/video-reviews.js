@@ -14,9 +14,9 @@ export async function ensureVideoReviewTable() {
   await prisma.$executeRawUnsafe(`
     CREATE TABLE IF NOT EXISTS "VideoReview" (
       "id" TEXT PRIMARY KEY,
-      "name" TEXT NOT NULL,
-      "title" TEXT NOT NULL,
-      "course" TEXT NOT NULL,
+      "name" TEXT NOT NULL DEFAULT '',
+      "title" TEXT NOT NULL DEFAULT '',
+      "course" TEXT NOT NULL DEFAULT '',
       "videoUrl" TEXT NOT NULL,
       "coverImage" TEXT NOT NULL,
       "isPublished" BOOLEAN NOT NULL DEFAULT FALSE,

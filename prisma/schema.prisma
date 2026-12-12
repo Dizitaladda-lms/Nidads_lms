@@ -70,9 +70,9 @@ model BatchSeatCounter {
 
 model VideoReview {
   id          String   @id
-  name        String
-  title       String
-  course      String
+  name        String   @default("")
+  title       String   @default("")
+  course      String   @default("")
   videoUrl    String
   coverImage  String
   isPublished Boolean  @default(false)

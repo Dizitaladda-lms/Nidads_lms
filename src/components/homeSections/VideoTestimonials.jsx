@@ -114,6 +114,7 @@ export default function VideoTestimonials({ reviews = VIDEOS, showAll = false })
         <div className={`${styles.sliderTrack} ${showAll ? styles.reviewsGrid : ""}`} ref={trackRef}>
           {(showAll ? reviews : reviews.slice(0, 6)).map((item) => {
             const isPlaying = playingId === item.id;
+            const reviewLabel = "Student video review";
             const embedUrl = item.embedUrl || (item.type === "instagram"
               ? `https://www.instagram.com/reel/${item.id}/embed/`
               : `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`);
@@ -126,7 +127,7 @@ export default function VideoTestimonials({ reviews = VIDEOS, showAll = false })
                       <iframe
                         className={styles.inlineIframe}
                         src={embedUrl}
-                        title={`${item.name} - ${item.title}`}
+                        title={reviewLabel}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowFullScreen
                       />
@@ -134,7 +135,7 @@ export default function VideoTestimonials({ reviews = VIDEOS, showAll = false })
                         type="button"
                         className={styles.inlineCloseBtn}
                         onClick={() => setPlayingId(null)}
-                        aria-label={`Stop ${item.name} video`}
+                        aria-label="Stop student review video"
                       >
                         <X size={15} aria-hidden="true" />
                       </button>
@@ -144,13 +145,12 @@ export default function VideoTestimonials({ reviews = VIDEOS, showAll = false })
                       type="button"
                       className={styles.thumbTrigger}
                       onClick={() => setPlayingId(item.id)}
-                      aria-label={`Watch ${item.name}: ${item.title}`}
+                      aria-label={`Watch ${reviewLabel}`}
                     >
                       {item.type === "instagram" && !item.cover && !item.coverImage ? (
                         <div className={styles.reelCoverFallback}>
                           <span className={styles.reelTag}>Instagram Reel</span>
                           <span className={styles.reelHeading}>nidads</span>
-                          <p className={styles.reelSub}>{item.title}</p>
                         </div>
                       ) : (
                         <Image
@@ -159,10 +159,7 @@ export default function VideoTestimonials({ reviews = VIDEOS, showAll = false })
                             item.coverImage || item.cover ||
                             `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`
                           }
-                          alt={
-                            item.coverAlt ||
-                            `${item.name} sharing a NIDADS learning experience`
-                          }
+                          alt={item.coverAlt || "Student video review cover"}
                           loading="lazy"
                           fill
                           sizes="(max-width: 640px) 82vw, (max-width: 1024px) 50vw, 25vw"
@@ -177,14 +174,6 @@ export default function VideoTestimonials({ reviews = VIDEOS, showAll = false })
                   )}
                 </div>
 
-                <div className={styles.cardContent}>
-                  <span className={styles.reviewSummary}>{item.title}</span>
-                  <span className={styles.cardDivider} aria-hidden="true" />
-                  <div className={styles.studentDetails}>
-                    <span className={styles.studentName}>{item.name}</span>
-                    <span className={styles.courseTag}>{item.course}</span>
-                  </div>
-                </div>
               </article>
             );
           })}

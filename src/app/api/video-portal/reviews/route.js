@@ -6,9 +6,6 @@ import prisma from "@/lib/prisma";
 import { ensureVideoReviewTable } from "@/lib/video-reviews";
 
 function cleanReview(body) {
-  const name = typeof body?.name === "string" ? body.name.trim() : "";
-  const title = typeof body?.title === "string" ? body.title.trim() : "";
-  const course = typeof body?.course === "string" ? body.course.trim() : "";
   const videoUrl = typeof body?.videoUrl === "string" ? body.videoUrl.trim() : "";
   const coverImage = typeof body?.coverImage === "string" ? body.coverImage.trim() : "";
   let parsed;
@@ -18,10 +15,10 @@ function cleanReview(body) {
       (parsed.hostname === "youtu.be" ? parsed.pathname.length > 1 : /\/watch|\/shorts\/|\/embed\//.test(parsed.pathname)) ||
     parsed.hostname === "instagram.com" || parsed.hostname === "www.instagram.com"
   );
-  if (!name || !title || !course || !videoUrl || !coverImage) return { error: "Name, review title, course, video link, and cover image are required." };
+  if (!videoUrl || !coverImage) return { error: "Video link and cover image are required." };
   if (!supportedVideo) return { error: "Please use a YouTube or Instagram video link." };
-  if (name.length > 100 || title.length > 160 || course.length > 120 || videoUrl.length > 1000 || coverImage.length > 2000) return { error: "One or more fields are too long." };
-  return { value: { name, title, course, videoUrl, coverImage, isPublished: body.isPublished === true } };
+  if (videoUrl.length > 1000 || coverImage.length > 2000) return { error: "One or more fields are too long." };
+  return { value: { name: "", title: "", course: "", videoUrl, coverImage, isPublished: body.isPublished === true } };
 }
 
 export async function GET(request) {
