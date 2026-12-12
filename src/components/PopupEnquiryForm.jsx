@@ -152,12 +152,14 @@ const SimpleNamePopup = ({ open, onClose, selectedCourseId, lockCourse }) => {
   return (
     <div className={styles.overlay} onClick={handleClose}>
       <div
-        className={styles.modal}
+        className={styles.popup}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
+        aria-labelledby="enquiry-title"
       >
         <button
+          type="button"
           className={styles.closeBtn}
           onClick={handleClose}
           aria-label="Close"
@@ -177,7 +179,14 @@ const SimpleNamePopup = ({ open, onClose, selectedCourseId, lockCourse }) => {
           </div>
         ) : (
           <form className={styles.form} onSubmit={handleSubmit}>
-            <h2 className={styles.title}>Enquire Now</h2>
+            <div className={styles.formHeader}>
+              <h2 className={styles.title} id="enquiry-title">
+                Enquire Now
+              </h2>
+              <p className={styles.description}>
+                Share your details and our admissions team will contact you.
+              </p>
+            </div>
 
             {submitError && (
               <div
@@ -200,10 +209,13 @@ const SimpleNamePopup = ({ open, onClose, selectedCourseId, lockCourse }) => {
             <div className={styles.formGrid}>
               {/* Name */}
               <div className={styles.fieldWrapper}>
-                <label className={styles.label}>Name</label>
+                <label className={styles.label} htmlFor="enquiry-name">
+                  Name
+                </label>
                 <input
                   type="text"
                   name="name"
+                  id="enquiry-name"
                   className={`${styles.input} ${
                     errors.name ? styles.inputError : ""
                   }`}
@@ -222,10 +234,13 @@ const SimpleNamePopup = ({ open, onClose, selectedCourseId, lockCourse }) => {
 
               {/* Email */}
               <div className={styles.fieldWrapper}>
-                <label className={styles.label}>Email</label>
+                <label className={styles.label} htmlFor="enquiry-email">
+                  Email
+                </label>
                 <input
                   type="email"
                   name="email"
+                  id="enquiry-email"
                   className={`${styles.input} ${
                     errors.email ? styles.inputError : ""
                   }`}
@@ -243,12 +258,15 @@ const SimpleNamePopup = ({ open, onClose, selectedCourseId, lockCourse }) => {
 
               {/* Mobile */}
               <div className={styles.fieldWrapper}>
-                <label className={styles.label}>Mobile Number</label>
+                <label className={styles.label} htmlFor="enquiry-mobile">
+                  Mobile Number
+                </label>
                 <div className={styles.mobileWrapper}>
                   <span className={styles.countryCode}>+91</span>
                   <input
                     type="tel"
                     name="mobile"
+                    id="enquiry-mobile"
                     className={`${styles.input} ${styles.mobileInput} ${
                       errors.mobile ? styles.inputError : ""
                     }`}
@@ -269,11 +287,14 @@ const SimpleNamePopup = ({ open, onClose, selectedCourseId, lockCourse }) => {
 
               {/* Course */}
               <div className={styles.fieldWrapper}>
-                <label className={styles.label}>Select Course</label>
+                <label className={styles.label} htmlFor="enquiry-course">
+                  Select Course
+                </label>
 
                 {lockCourse ? (
                   <input
                     type="text"
+                    id="enquiry-course"
                     className={styles.input}
                     value={selectedCourseLabel || ""}
                     disabled
@@ -281,6 +302,7 @@ const SimpleNamePopup = ({ open, onClose, selectedCourseId, lockCourse }) => {
                 ) : (
                   <select
                     name="course"
+                    id="enquiry-course"
                     className={`${styles.select} ${
                       errors.course ? styles.inputError : ""
                     }`}
