@@ -1,6 +1,15 @@
 import { unstable_noStore as noStore } from "next/cache";
 import prisma from "@/lib/prisma";
 
+const EXISTING_HOME_REVIEWS = [
+  { id: "legacy-pgg6p_TfrN8", name: "NIDADS Student", title: "Real Learning Experience at NIDADS", course: "Data Analytics & AI", videoUrl: "https://www.youtube.com/watch?v=pgg6p_TfrN8", coverImage: "/video-covers/student-journey-cover.jpg" },
+  { id: "legacy-miVSa95wPdg", name: "Pranjal", title: "Happy Learning Journey in Data Science", course: "Data Science & Analytics", videoUrl: "https://www.youtube.com/watch?v=miVSa95wPdg", coverImage: "/video-covers/pranjal-cover.jpg" },
+  { id: "legacy-GAphkSNI1Ao", name: "NIDADS Learner", title: "Practical Learning & Real Projects", course: "Data Science & ML", videoUrl: "https://www.youtube.com/watch?v=GAphkSNI1Ao", coverImage: "/video-covers/learning-growth-cover.jpg" },
+  { id: "legacy-fKCxptOFfic", name: "Palak", title: "Learning Experience & Mentorship", course: "Data Science Master Program", videoUrl: "https://www.youtube.com/watch?v=fKCxptOFfic", coverImage: "/video-covers/voices-of-learners-cover.jpg" },
+  { id: "legacy-DgtzfFgCIb3", name: "NIDADS Student", title: "Student Journey & Classroom Experience", course: "Data Science & AI", videoUrl: "https://www.instagram.com/reel/DgtzfFgCIb3/", coverImage: "" },
+  { id: "legacy-DguYdHAh8dN", name: "NIDADS Learner", title: "Practical Training & Mentorship Review", course: "Data Analytics & AI", videoUrl: "https://www.instagram.com/reel/DguYdHAh8dN/", coverImage: "" },
+];
+
 export async function ensureVideoReviewTable() {
   await prisma.$executeRawUnsafe(`
     CREATE TABLE IF NOT EXISTS "VideoReview" (
@@ -17,6 +26,20 @@ export async function ensureVideoReviewTable() {
     );
   `);
   await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "VideoReview_isPublished_sortOrder_idx" ON "VideoReview" ("isPublished", "sortOrder")`);
+
+  await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "VideoReviewSeed" ("id" TEXT PRIMARY KEY, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
+  const seeded = await prisma.$queryRawUnsafe(`SELECT "id" FROM "VideoReviewSeed" WHERE "id" = 'homepage-video-reviews-v1' LIMIT 1`);
+  if (seeded.length === 0) {
+    await prisma.$transaction(async (tx) => {
+      for (const [index, review] of EXISTING_HOME_REVIEWS.entries()) {
+        await tx.$executeRawUnsafe(
+          `INSERT INTO "VideoReview" ("id", "name", "title", "course", "videoUrl", "coverImage", "isPublished", "sortOrder") VALUES ($1,$2,$3,$4,$5,$6,TRUE,$7) ON CONFLICT ("id") DO NOTHING`,
+          review.id, review.name, review.title, review.course, review.videoUrl, review.coverImage, index + 1
+        );
+      }
+      await tx.$executeRawUnsafe(`INSERT INTO "VideoReviewSeed" ("id") VALUES ('homepage-video-reviews-v1') ON CONFLICT ("id") DO NOTHING`);
+    });
+  }
 }
 
 export function reviewForDisplay(row) {

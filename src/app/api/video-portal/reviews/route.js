@@ -47,7 +47,7 @@ export async function POST(request) {
     const { name, title, course, videoUrl, coverImage, isPublished } = cleaned.value;
     const id = randomUUID();
     const rows = await prisma.$queryRawUnsafe(
-      `INSERT INTO "VideoReview" ("id", "name", "title", "course", "videoUrl", "coverImage", "isPublished", "sortOrder") VALUES ($1,$2,$3,$4,$5,$6,$7,(SELECT COALESCE(MAX("sortOrder"),0)+1 FROM "VideoReview")) RETURNING *`,
+      `INSERT INTO "VideoReview" ("id", "name", "title", "course", "videoUrl", "coverImage", "isPublished", "sortOrder") VALUES ($1,$2,$3,$4,$5,$6,$7,0) RETURNING *`,
       id, name, title, course, videoUrl, coverImage, isPublished
     );
     revalidatePath("/"); revalidatePath("/reviews");

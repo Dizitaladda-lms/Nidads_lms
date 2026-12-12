@@ -75,15 +75,15 @@ export default function AdminVideoReviews({ initialReviews = [] }) {
       <div className="review-admin__upload"><label>Cover image<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => uploadCover(e.target.files?.[0])} /></label>{form.coverImage ? <img src={form.coverImage} alt="Selected cover preview" /> : <small>Upload a JPEG, PNG, or WebP image.</small>}</div>
       <label className="review-admin__check"><input type="checkbox" checked={form.isPublished} onChange={(e) => setField("isPublished", e.target.checked)} /> Publish immediately</label>
       {message ? <p role="status" className="review-admin__message">{message}</p> : null}
-      <button type="submit" disabled={busy || uploading}>{uploading ? "Uploading cover…" : busy ? "Saving…" : "Add video review"}</button>
+      <button className="review-admin__submit" type="submit" disabled={busy || uploading}>{uploading ? "Uploading cover…" : busy ? "Saving…" : "Add video review"}</button>
     </form>
     <hr />
     <h2>All reviews <span>({reviews.length})</span></h2>
     {reviews.length ? <div className="review-admin__list">{reviews.map((review) => <article key={review.id} className="review-admin__item">
-      <img src={review.coverImage} alt="" />
+      {review.coverImage ? <img src={review.coverImage} alt="" /> : <div className="review-admin__thumb-fallback"><span>▶</span>REEL</div>}
       <div className="review-admin__details"><strong>{review.name}</strong><span>{review.title}</span><small>{review.course}</small><a href={review.videoUrl} target="_blank" rel="noreferrer">Open video ↗</a></div>
       <span className={`review-admin__status ${review.isPublished ? "is-live" : ""}`}>{review.isPublished ? "Published" : "Draft"}</span>
-      <button type="button" onClick={() => togglePublish(review)}>{review.isPublished ? "Unpublish" : "Publish"}</button>
+      <button type="button" className="review-admin__action" onClick={() => togglePublish(review)}>{review.isPublished ? "Unpublish" : "Publish"}</button>
       <button type="button" className="review-admin__delete" onClick={() => remove(review)}>Delete</button>
     </article>)}</div> : <p>No video reviews yet. Add the first one above.</p>}
   </div>;
