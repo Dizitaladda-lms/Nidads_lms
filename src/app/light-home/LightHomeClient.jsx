@@ -128,7 +128,7 @@ const ALUMNI_WALL = [
 const MENTORS = [
   {
     initials: "SS",
-    name: "Miss Shagun Shrivastav",
+    name: "Miss Shagun",
     title: "Lead Data Science Trainer",
     bio: "4+ years in Machine Learning, Python & industry analytics training.",
   },

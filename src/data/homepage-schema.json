@@ -1,0 +1,801 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "EducationalOrganization",
+        "LocalBusiness"
+      ],
+      "@id": "https://www.nidads.com/#organization",
+      "name": "NIDADS",
+      "alternateName": [
+        "National Institute of Data Analytics & Data Science",
+        "Nidads"
+      ],
+      "url": "https://www.nidads.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.nidads.com/#logo",
+        "url": "https://www.nidads.com/Nidads-2.webp",
+        "caption": "NIDADS logo"
+      },
+      "image": [
+        "https://www.nidads.com/Nidads-2.webp",
+        "https://www.nidads.com/center/campus-classroom.png",
+        "https://www.nidads.com/center/campus-computer-lab.png",
+        "https://www.nidads.com/center/campus-breakout.png"
+      ],
+      "description": "NIDADS is a Delhi-based institute offering Data Science, Data Analytics and AI courses covering Python, SQL, Power BI, Tableau, machine learning and generative AI, with live projects, internships, placement assistance and online & offline batches.",
+      "telephone": "+91-92054-36796",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2nd Floor, Spacetime Management Pvt Ltd Design House, behind Savitri Cinema Complex, Greater Kailash II, Chittaranjan Park",
+        "addressLocality": "New Delhi",
+        "addressRegion": "Delhi",
+        "postalCode": "110048",
+        "addressCountry": "IN"
+      },
+      "hasMap": "https://www.google.com/maps?q=National+Institute+of+Data+Analytics+%26+Data+Science",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Delhi"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "admissions",
+          "telephone": "+91-92054-36796",
+          "url": "https://wa.me/919205436796",
+          "areaServed": "IN",
+          "availableLanguage": [
+            "English",
+            "Hindi"
+          ]
+        }
+      ],
+      "founder": {
+        "@id": "https://www.nidads.com/#person-dr-gulshan-kumar"
+      },
+      "employee": [
+        {
+          "@id": "https://www.nidads.com/#person-dr-gulshan-kumar"
+        },
+        {
+          "@id": "https://www.nidads.com/#person-shagun-shrivastav"
+        },
+        {
+          "@id": "https://www.nidads.com/#person-deepanshu-soni"
+        },
+        {
+          "@id": "https://www.nidads.com/#person-arjun-mehta"
+        },
+        {
+          "@id": "https://www.nidads.com/#person-priya-sharma"
+        },
+        {
+          "@id": "https://www.nidads.com/#person-neelam-sharma"
+        },
+        {
+          "@id": "https://www.nidads.com/#person-rohan-malhotra"
+        }
+      ],
+      "knowsAbout": [
+        "Data Science",
+        "Data Analytics",
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Generative AI",
+        "Python",
+        "SQL",
+        "Power BI",
+        "Tableau",
+        "Business Analytics"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "NIDADS Courses",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.nidads.com/course/diploma-in-data-science-and-ai#course"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.nidads.com/course/diploma-in-data-analytics-and-ai#course"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.nidads.com/course/advanced-certification-in-data-science-and-ai#course"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.nidads.com/course/advanced-certification-in-data-analytics-and-ai#course"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.nidads.com/course/certification-in-data-analytics-and-ai#course"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql#course"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.nidads.com/course/business-intelligence-with-power-bi#course"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.nidads.com/course/data-science-for-product-managers#course"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.nidads.com/course/advanced-data-visualization#course"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.nidads.com/course/degree-program-in-ai#course"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://www.nidads.com/course/pg-program-in-ai#course"
+            }
+          }
+        ]
+      },
+      "sameAs": [
+        "https://www.youtube.com/@nidads_official",
+        "https://www.instagram.com/nidads_official",
+        "https://www.linkedin.com/company/nidads/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.nidads.com/#website",
+      "url": "https://www.nidads.com/",
+      "name": "NIDADS",
+      "description": "Data Science, Data Analytics and AI courses in Delhi.",
+      "publisher": {
+        "@id": "https://www.nidads.com/#organization"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.nidads.com/#webpage",
+      "url": "https://www.nidads.com/",
+      "name": "Data Science & Analytics Institute in Delhi | NIDADS",
+      "description": "Learn Data Science, Analytics and AI at NIDADS, Delhi. Explore Python, SQL, Power BI, machine learning, practical projects and expert-led training.",
+      "isPartOf": {
+        "@id": "https://www.nidads.com/#website"
+      },
+      "about": {
+        "@id": "https://www.nidads.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://www.nidads.com/#organization"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://www.nidads.com/Nidads-2.webp",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": {
+        "@id": "https://www.nidads.com/#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://www.nidads.com/#courses"
+      },
+      "inLanguage": "en-IN",
+      "dateModified": "2026-12-12"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.nidads.com/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.nidads.com/"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.nidads.com/#courses",
+      "name": "Popular Data Science, Analytics & AI Courses at NIDADS",
+      "numberOfItems": 11,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://www.nidads.com/course/diploma-in-data-science-and-ai",
+          "name": "Diploma in Data Science & AI"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://www.nidads.com/course/diploma-in-data-analytics-and-ai",
+          "name": "Diploma in Data Analytics & AI"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://www.nidads.com/course/advanced-certification-in-data-science-and-ai",
+          "name": "Advanced Certification in Data Science & AI"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "url": "https://www.nidads.com/course/advanced-certification-in-data-analytics-and-ai",
+          "name": "Advanced Certification in Data Analytics & AI"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "url": "https://www.nidads.com/course/certification-in-data-analytics-and-ai",
+          "name": "Certification in Data Analytics & AI"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "url": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql",
+          "name": "Applied Data Analytics with Python & SQL"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "url": "https://www.nidads.com/course/business-intelligence-with-power-bi",
+          "name": "Business Intelligence with Power BI"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "url": "https://www.nidads.com/course/data-science-for-product-managers",
+          "name": "Data Science for Product Managers"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "url": "https://www.nidads.com/course/advanced-data-visualization",
+          "name": "Advanced Data Visualization"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "url": "https://www.nidads.com/course/degree-program-in-ai",
+          "name": "Degree Program in Artificial Intelligence"
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "url": "https://www.nidads.com/course/pg-program-in-ai",
+          "name": "Post Graduation Program in Artificial Intelligence"
+        }
+      ]
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.nidads.com/course/diploma-in-data-science-and-ai#course",
+      "url": "https://www.nidads.com/course/diploma-in-data-science-and-ai",
+      "name": "Diploma in Data Science & AI",
+      "description": "Diploma for beginners and working professionals covering Python, R, Machine Learning, Deep Learning, SQL, Statistics and BI tools through real projects.",
+      "provider": {
+        "@id": "https://www.nidads.com/#organization"
+      },
+      "educationalLevel": "Diploma",
+      "about": "Data Science",
+      "teaches": [
+        "Python",
+        "GitHub",
+        "Excel",
+        "Machine Learning",
+        "Deep Learning",
+        "SQL",
+        "Statistics"
+      ],
+      "timeRequired": "P12M",
+      "inLanguage": "en",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": [
+          "online",
+          "onsite"
+        ],
+        "courseWorkload": "P12M"
+      }
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.nidads.com/course/diploma-in-data-analytics-and-ai#course",
+      "url": "https://www.nidads.com/course/diploma-in-data-analytics-and-ai",
+      "name": "Diploma in Data Analytics & AI",
+      "description": "Job-ready diploma with industry-relevant skills, hands-on projects, certification and placement support in analytics and AI.",
+      "provider": {
+        "@id": "https://www.nidads.com/#organization"
+      },
+      "educationalLevel": "Diploma",
+      "about": "Data Analytics",
+      "teaches": [
+        "Advanced Excel",
+        "SQL",
+        "Python",
+        "Power BI",
+        "Data Analytics"
+      ],
+      "timeRequired": "P12M",
+      "inLanguage": "en",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": [
+          "online",
+          "onsite"
+        ],
+        "courseWorkload": "P12M"
+      }
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.nidads.com/course/advanced-certification-in-data-science-and-ai#course",
+      "url": "https://www.nidads.com/course/advanced-certification-in-data-science-and-ai",
+      "name": "Advanced Certification in Data Science & AI",
+      "description": "Advanced program covering machine learning, deep learning, NLP and generative AI with expert mentors and placement support.",
+      "provider": {
+        "@id": "https://www.nidads.com/#organization"
+      },
+      "educationalLevel": "Advanced Certification",
+      "about": "Data Science",
+      "teaches": [
+        "Advanced Machine Learning",
+        "AI Deployment",
+        "Statistical Techniques",
+        "NLP",
+        "Generative AI"
+      ],
+      "timeRequired": "P6M",
+      "inLanguage": "en",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": [
+          "online",
+          "onsite"
+        ],
+        "courseWorkload": "P6M"
+      }
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.nidads.com/course/advanced-certification-in-data-analytics-and-ai#course",
+      "url": "https://www.nidads.com/course/advanced-certification-in-data-analytics-and-ai",
+      "name": "Advanced Certification in Data Analytics & AI",
+      "description": "For upskillers in analytics: advanced data modeling, ML applications, dashboards and BI tools.",
+      "provider": {
+        "@id": "https://www.nidads.com/#organization"
+      },
+      "educationalLevel": "Advanced Certification",
+      "about": "Data Analytics",
+      "teaches": [
+        "Data Modeling",
+        "ML Applications",
+        "Advanced Dashboards",
+        "BI Tools"
+      ],
+      "timeRequired": "P6M",
+      "inLanguage": "en",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": [
+          "online",
+          "onsite"
+        ],
+        "courseWorkload": "P6M"
+      }
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.nidads.com/course/certification-in-data-analytics-and-ai#course",
+      "url": "https://www.nidads.com/course/certification-in-data-analytics-and-ai",
+      "name": "Certification in Data Analytics & AI",
+      "description": "Short beginner-friendly certification starting with Excel, SQL and Python basics.",
+      "provider": {
+        "@id": "https://www.nidads.com/#organization"
+      },
+      "educationalLevel": "Certification",
+      "about": "Data Analytics",
+      "teaches": [
+        "Excel",
+        "SQL",
+        "Python Basics",
+        "Data Analysis"
+      ],
+      "timeRequired": "P3M",
+      "inLanguage": "en",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": [
+          "online",
+          "onsite"
+        ],
+        "courseWorkload": "P3M"
+      }
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql#course",
+      "url": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql",
+      "name": "Applied Data Analytics with Python & SQL",
+      "description": "Hands-on course on Python, SQL and Pandas for practical data analysis.",
+      "provider": {
+        "@id": "https://www.nidads.com/#organization"
+      },
+      "educationalLevel": "Certification",
+      "about": "Data Analytics",
+      "teaches": [
+        "Python",
+        "SQL",
+        "Pandas"
+      ],
+      "timeRequired": "P3M",
+      "inLanguage": "en",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": [
+          "online",
+          "onsite"
+        ],
+        "courseWorkload": "P3M"
+      }
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.nidads.com/course/business-intelligence-with-power-bi#course",
+      "url": "https://www.nidads.com/course/business-intelligence-with-power-bi",
+      "name": "Business Intelligence with Power BI",
+      "description": "Learn Power BI dashboards, DAX formulas and data modeling for business intelligence.",
+      "provider": {
+        "@id": "https://www.nidads.com/#organization"
+      },
+      "educationalLevel": "Certification",
+      "about": "Business Intelligence",
+      "teaches": [
+        "Power BI",
+        "DAX",
+        "Data Modeling"
+      ],
+      "timeRequired": "P3M",
+      "inLanguage": "en",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": [
+          "online",
+          "onsite"
+        ],
+        "courseWorkload": "P3M"
+      }
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.nidads.com/course/data-science-for-product-managers#course",
+      "url": "https://www.nidads.com/course/data-science-for-product-managers",
+      "name": "Data Science for Product Managers",
+      "description": "Data science course for product managers covering product analytics, A/B testing and KPIs.",
+      "provider": {
+        "@id": "https://www.nidads.com/#organization"
+      },
+      "educationalLevel": "Certification",
+      "about": "Product Analytics",
+      "teaches": [
+        "Product Analytics",
+        "A/B Testing",
+        "KPIs"
+      ],
+      "timeRequired": "P3M",
+      "inLanguage": "en",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": [
+          "online",
+          "onsite"
+        ],
+        "courseWorkload": "P3M"
+      }
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.nidads.com/course/advanced-data-visualization#course",
+      "url": "https://www.nidads.com/course/advanced-data-visualization",
+      "name": "Advanced Data Visualization",
+      "description": "Advanced Tableau and Power BI with data storytelling.",
+      "provider": {
+        "@id": "https://www.nidads.com/#organization"
+      },
+      "educationalLevel": "Certification",
+      "about": "Data Visualization",
+      "teaches": [
+        "Tableau",
+        "Power BI",
+        "Data Storytelling"
+      ],
+      "timeRequired": "P3M",
+      "inLanguage": "en",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": [
+          "online",
+          "onsite"
+        ],
+        "courseWorkload": "P3M"
+      }
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.nidads.com/course/degree-program-in-ai#course",
+      "url": "https://www.nidads.com/course/degree-program-in-ai",
+      "name": "Degree Program in Artificial Intelligence",
+      "description": "3-year undergraduate AI program combining a university degree (DU SOL or Amity University Online, as stated on the page) with 300+ hours of NIDADS AI specialization.",
+      "provider": {
+        "@id": "https://www.nidads.com/#organization"
+      },
+      "educationalLevel": "Undergraduate Degree Program",
+      "about": "Artificial Intelligence",
+      "teaches": [
+        "Python",
+        "Machine Learning",
+        "Deep Learning"
+      ],
+      "timeRequired": "P3Y",
+      "inLanguage": "en",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": [
+          "online",
+          "onsite"
+        ],
+        "courseWorkload": "P3Y"
+      }
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.nidads.com/course/pg-program-in-ai#course",
+      "url": "https://www.nidads.com/course/pg-program-in-ai",
+      "name": "Post Graduation Program in Artificial Intelligence",
+      "description": "2-year postgraduate program in AI covering advanced machine learning, generative AI and LLMs.",
+      "provider": {
+        "@id": "https://www.nidads.com/#organization"
+      },
+      "educationalLevel": "Postgraduate Program",
+      "about": "Artificial Intelligence",
+      "teaches": [
+        "Advanced Machine Learning",
+        "Generative AI",
+        "LLMs"
+      ],
+      "timeRequired": "P2Y",
+      "inLanguage": "en",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": [
+          "online",
+          "onsite"
+        ],
+        "courseWorkload": "P2Y"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nidads.com/#person-dr-gulshan-kumar",
+      "name": "Dr. Gulshan Kumar",
+      "jobTitle": "Founder & Trainer",
+      "image": "https://www.nidads.com/about/gulshan-kumar.webp",
+      "knowsAbout": [
+        "Career Guidance",
+        "Python"
+      ],
+      "worksFor": {
+        "@id": "https://www.nidads.com/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nidads.com/#person-shagun-shrivastav",
+      "name": "Miss Shagun",
+      "jobTitle": "Lead Data Science Trainer",
+      "image": "https://www.nidads.com/shagun.png",
+      "knowsAbout": [
+        "Machine Learning",
+        "Artificial Intelligence"
+      ],
+      "worksFor": {
+        "@id": "https://www.nidads.com/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nidads.com/#person-deepanshu-soni",
+      "name": "Deepanshu Soni",
+      "jobTitle": "Senior Data Analyst",
+      "image": "https://www.nidads.com/deepanshu.jpeg",
+      "knowsAbout": [
+        "Power BI",
+        "SQL"
+      ],
+      "worksFor": {
+        "@id": "https://www.nidads.com/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nidads.com/#person-arjun-mehta",
+      "name": "Arjun Mehta",
+      "jobTitle": "Junior Trainer",
+      "image": "https://www.nidads.com/mentors/arjun-mehta.jpg",
+      "knowsAbout": [
+        "Python",
+        "SQL"
+      ],
+      "worksFor": {
+        "@id": "https://www.nidads.com/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nidads.com/#person-priya-sharma",
+      "name": "Priya Sharma",
+      "jobTitle": "Data Science Trainer",
+      "image": "https://www.nidads.com/mentors/priya-sharma.jpg",
+      "knowsAbout": [
+        "Machine Learning",
+        "Statistics"
+      ],
+      "worksFor": {
+        "@id": "https://www.nidads.com/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nidads.com/#person-neelam-sharma",
+      "name": "Neelam Sharma",
+      "jobTitle": "Associate Trainer",
+      "image": "https://www.nidads.com/mentors/neelam-sharma.jpg",
+      "knowsAbout": [
+        "Data Visualization",
+        "Excel"
+      ],
+      "worksFor": {
+        "@id": "https://www.nidads.com/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nidads.com/#person-rohan-malhotra",
+      "name": "Rohan Malhotra",
+      "jobTitle": "Associate Trainer",
+      "image": "https://www.nidads.com/mentors/rohan-malhotra.jpg",
+      "knowsAbout": [
+        "Power BI",
+        "Data Analytics"
+      ],
+      "worksFor": {
+        "@id": "https://www.nidads.com/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.nidads.com/#faq",
+      "isPartOf": {
+        "@id": "https://www.nidads.com/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which is the best data science course in Delhi with placement support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The best course depends on your background and goals. NIDADS offers a 12-month Diploma in Data Science & AI, a 6-month Advanced Certification, and shorter certification programs. Programs include live projects, mock interviews, resume reviews, and placement support. Book a free demo class to compare your options."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the fee of the data science course at NIDADS in Delhi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fees vary by program and learning mode. Contact admissions for the latest fee structure, current offers, and available payment or EMI options. Call or WhatsApp +91 92054 36796."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does the data science course take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Duration depends on the program: the Diploma in Data Science & AI runs for 12 months, the Advanced Certification for 6 months, and the Certification in Data Analytics & AI for 3 months. Weekday and weekend batches are available; contact admissions for current schedules."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a beginner or non-IT student join the data analytics course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. No prior coding experience is required. The course starts with Excel, SQL, and Python basics, then moves on to Power BI, statistics, and machine learning. Students from commerce, arts, engineering, and management backgrounds can start with regular practice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a data analyst course and a data science course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A data analytics course focuses on Excel, SQL, Power BI or Tableau, dashboards, and business reporting. A data science course also covers Python, statistics, machine learning, and AI model building. Analytics can be a starting point for business insight roles, while data science is suited to model-building paths."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What topics are covered in the syllabus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depending on the program, the syllabus can cover Excel, SQL, Python with Pandas, NumPy and Matplotlib, statistics, Power BI, Tableau, machine learning, deep learning, NLP, and generative AI. Students also complete live projects. Contact admissions for the current module-wise syllabus before enrolling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you offer online as well as offline (classroom) classes in Delhi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. NIDADS offers online and classroom batches. The campus is at Spacetime Management Pvt Ltd Design House, behind Savitri Cinema Complex, Greater Kailash II, Chittaranjan Park, New Delhi, Delhi 110048. Online learners can attend live sessions and access recordings through the student portal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the course suitable for working professionals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Weekend and flexible batches are available, and session recordings and mentor support help with revision and doubt-solving. Batch timings vary, so contact admissions for the current schedule."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What kind of placement support do you provide?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Placement support includes resume and LinkedIn reviews, portfolio guidance, mock interviews, and interview preparation for Python, SQL, and case studies. Job opportunities may also be shared through the hiring network. Outcomes depend on your skills, attendance, and effort; a job is not guaranteed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What jobs can I get after completing the course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depending on your program, projects, and interview performance, you can pursue roles such as Data Analyst, Business Analyst, BI Analyst, Junior Data Scientist, or Machine Learning Trainee. Salaries vary by city, company, role, and skills."
+          }
+        }
+      ]
+    }
+  ]
+}
+

@@ -7,7 +7,7 @@ import styles from "./ExpertMentors.module.css";
 // Data-driven trainers list — add or edit trainers here
 const trainers = [
   {
-    name: "Shagun Shrivastav",
+    name: "Miss Shagun",
     role: "Lead Data Science Trainer",
     experience: "4+ yrs experience",
     tags: ["Machine Learning", "AI"],

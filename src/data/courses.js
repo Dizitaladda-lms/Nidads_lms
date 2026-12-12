@@ -20,7 +20,7 @@ export const courses = [
     fullDescription:
       "This comprehensive 12-month diploma program is designed for beginners and working professionals who want to build a strong foundation in Data Science and AI. Master Python, SQL, Statistics, Machine Learning, Deep Learning, Big Data, Cloud Computing and MLOps through hands-on real-world projects, from foundational tools like Excel and GitHub all the way to production-grade model deployment. Career outcomes include Data Scientist, ML Engineer, and AI Specialist roles.",
     instructor: {
-      name: "Miss. Shagun",
+      name: "Miss Shagun",
       title: "Lead Instructor, Data Science",
       bio: "PhD in AI with 4+ years of industry experience in machine learning and data science",
       image: "/shagun.png",
@@ -226,7 +226,7 @@ export const courses = [
     fullDescription:
       "This comprehensive 12-month diploma program is ideal for aspiring data analysts. Master Excel, SQL, Python, Statistics, Machine Learning and Power BI through hands-on work with real business datasets. Career outcomes include Data Analyst, Business Analyst, and Analytics Consultant roles.",
     instructor: {
-      name: "Miss. Shagun",
+      name: "Miss Shagun",
       title: "Lead Instructor, Data Science",
       bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
@@ -461,7 +461,7 @@ export const courses = [
     fullDescription:
       "This intensive 6-month advanced certification is designed for professionals with basic analytics knowledge looking to specialize in Data Science and AI. Deep-dive into advanced Machine Learning, AI model deployment, and sophisticated statistical techniques. Career outcomes include mid-level Data Science and AI roles.",
     instructor: {
-      name: "Miss. Shagun",
+      name: "Miss Shagun",
       title: "Lead Instructor, Data Science",
       bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
@@ -583,7 +583,7 @@ export const courses = [
     fullDescription:
       "This advanced 6-month certification is perfect for analytics professionals looking to upskill. Gain advanced expertise in data modeling, Machine Learning applications, advanced dashboards, and BI tools. Career outcomes include Senior Data Analyst and Analytics Consultant roles.",
     instructor: {
-      name: "Miss. Shagun",
+      name: "Miss Shagun",
       title: "Lead Instructor, Data Science",
       bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
@@ -733,7 +733,7 @@ export const courses = [
     fullDescription:
       "This intensive 3-month certification covers all the fundamentals needed to start your analytics career. Master Excel, SQL, Python basics, data visualization, and statistical analysis. Perfect for achieving entry-level Analyst positions or internship readiness.",
     instructor: {
-      name: "Dr. Shagun",
+      name: "Miss Shagun",
       title: "Lead Instructor, Data Science",
       bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
@@ -849,7 +849,7 @@ export const courses = [
     fullDescription:
       "This focused 3-month program provides intensive training on Python data libraries and advanced SQL querying techniques. Learn to analyze and visualize data effectively to derive actionable business insights. Career outcomes include Data Analyst and BI Reporting roles.",
     instructor: {
-      name: "Dr. Shagun",
+      name: "Miss Shagun",
       title: "Lead Instructor, Data Science",
       bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
@@ -954,7 +954,7 @@ export const courses = [
     fullDescription:
       "This comprehensive 3-month program is designed to make you a Power BI expert. Master data modeling, DAX formulas, and create stunning interactive dashboards. Career outcomes include BI Developer and Data Visualization Specialist roles.",
     instructor: {
-      name: "Dr. Shagun",
+      name: "Miss Shagun",
       title: "Lead Instructor, Data Science",
       bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
@@ -1083,7 +1083,7 @@ export const courses = [
     fullDescription:
       "This specialized 3-month course is designed for product managers to leverage data effectively. Learn to use data in product decisions, run A/B tests, track KPIs, and interpret user data for better product outcomes. Career outcome: Product Manager with strong data analytics skills.",
     instructor: {
-      name: "Dr. Shagun",
+      name: "Miss Shagun",
       title: "Lead Instructor, Data Science",
       bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
@@ -1189,7 +1189,7 @@ export const courses = [
     fullDescription:
       "This advanced 3-month program elevates your data storytelling capabilities. Master advanced techniques in Tableau and Power BI to present data clearly, persuasively, and with maximum impact. Career outcomes include Data Visualization Engineer and Analytics Consultant roles.",
     instructor: {
-      name: "Miss. Shagun",
+      name: "Miss Shagun",
       title: "Lead Instructor, Data Science",
       bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
@@ -1293,7 +1293,7 @@ export const courses = [
     fullDescription:
       "A 3-year undergraduate degree program in Artificial Intelligence combining a UGC-approved university degree with an exclusive NIDADS AI specialization. Choose DU SOL or Amity University Online as your degree institution. 6 semesters covering Python, ML, Deep Learning, NLP, MLOps, and a full industry internship.",
     instructor: {
-      name: "Miss. Shagun",
+      name: "Miss Shagun",
       title: "Lead Instructor, AI & Data Science",
       bio: "PhD in AI with 4+ years of industry experience",
       image: "/shagun.png",
@@ -1351,7 +1351,7 @@ export const courses = [
     fullDescription:
       "A 2-year postgraduate program in Artificial Intelligence combining a UGC-approved master's degree with NIDADS' advanced AI curriculum. 4 semesters covering advanced ML, Generative AI, LLMs, Reinforcement Learning, and a publishable research thesis or industry dissertation.",
     instructor: {
-      name: "Miss. Shagun",
+      name: "Miss Shagun",
       title: "PG Program Director, AI Research",
       bio: "PhD in AI with 4+ years of industry and research experience",
       image: "/shagun.png",

@@ -585,10 +585,10 @@ export default function PGProgramPage() {
           <div className={styles.trainerCard}>
             <div>
               <div className={styles.trainerBadge}>PG Program Director &bull; AI Research</div>
-              <h3 className={styles.trainerName}>Miss. Shagun</h3>
+              <h3 className={styles.trainerName}>Miss Shagun</h3>
               <p className={styles.trainerTitle}>PhD in Artificial Intelligence &nbsp;|&nbsp; AI Researcher &amp; Educator</p>
               <p className={styles.trainerBio}>
-                Doctoral researcher in AI with 4+ years of combined industry and academic experience. Shagun has published research in areas of computer vision and NLP, collaborated with IIT and ISB faculty, and designed postgraduate AI curricula that bridge the gap between academic rigor and enterprise application. As PG Program Director at NIDADS she ensures every student graduates capable of conducting independent research or leading AI teams.
+                Doctoral researcher in AI with 4+ years of combined industry and academic experience. Miss Shagun has published research in areas of computer vision and NLP, collaborated with IIT and ISB faculty, and designed postgraduate AI curricula that bridge the gap between academic rigor and enterprise application. As PG Program Director at NIDADS she ensures every student graduates capable of conducting independent research or leading AI teams.
               </p>
               <div className={styles.trainerTags}>
                 <span className={styles.trainerTag}>Generative AI</span>

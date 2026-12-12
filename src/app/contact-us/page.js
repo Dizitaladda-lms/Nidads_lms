@@ -59,8 +59,9 @@ const professionalServiceSchema = {
   "telephone": "+919205436796",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Savitri Cinema, Space time building, Greater Kailash II",
+    "streetAddress": "2nd Floor, Spacetime Management Pvt Ltd Design House, behind Savitri Cinema Complex, Greater Kailash II, Chittaranjan Park",
     "addressLocality": "New Delhi",
+    "addressRegion": "Delhi",
     "postalCode": "110048",
     "addressCountry": "IN"
   },

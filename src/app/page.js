@@ -24,6 +24,7 @@ const Hero8 = dynamic(() => import("@/components/homeSections/Hero8"));
 import { buildMeta } from "@/lib/seo";
 import { getHomeFaqs } from "@/lib/home-faqs";
 import { getVideoReviews } from "@/lib/video-reviews";
+import homePageSchema from "@/data/homepage-schema.json";
 import styles from "./homepageSections.module.css";
 
 const _baseMeta = buildMeta({
@@ -55,60 +56,15 @@ export const metadata = {
   },
 };
 
-const professionalServiceSchema = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "Nidads",
-  "image": "https://www.nidads.com/Nidads-2.webp",
-  "@id": "https://maps.app.goo.gl/jKRJLQA2zwRaeJMu9",
-  "url": "",
-  "telephone": "919205436796",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Savitri Cinema, Space time building, Greater Kailash II",
-    "addressLocality": "New Delhi",
-    "postalCode": "110048",
-    "addressCountry": "IN"
-  }
-};
-
-const collegeOrUniversitySchema = {
-  "@context": "https://schema.org",
-  "@type": "CollegeOrUniversity",
-  "name": "National institute of data analytics and data science",
-  "alternateName": "nidads",
-  "url": "https://www.nidads.com/",
-  "logo": "https://www.nidads.com/Nidads-2.webp",
-  "sameAs": [
-    "https://www.instagram.com/nidads_official/",
-    "https://in.linkedin.com/in/national-institute-of-data-analytics-and-data-science-28b709381"
-  ]
-};
-
 export const revalidate = 3600;
 
 export default async function Home() {
   const homeFaqs = await getHomeFaqs();
   const storedVideoReviews = await getVideoReviews({ publishedOnly: false });
   const videoReviews = storedVideoReviews.filter((review) => review.isPublished);
-  const dynamicFaqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: homeFaqs.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
-    })),
-  };
-
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalServiceSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collegeOrUniversitySchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dynamicFaqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageSchema) }} />
       <div className={styles.sections}>
         <HomeSection1 />
         <PlatformRatings />

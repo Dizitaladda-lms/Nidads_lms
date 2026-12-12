@@ -613,10 +613,10 @@ export default function DegreeProgramPage() {
           <div className={styles.trainerCard}>
             <div>
               <div className={styles.trainerBadge}>Lead Instructor &bull; AI & Data Science</div>
-              <h3 className={styles.trainerName}>Miss. Shagun</h3>
+              <h3 className={styles.trainerName}>Miss Shagun</h3>
               <p className={styles.trainerTitle}>PhD in Artificial Intelligence &nbsp;|&nbsp; 4+ Years Industry Experience</p>
               <p className={styles.trainerBio}>
-                A multidisciplinary AI educator and practitioner with deep expertise in machine learning, computer vision, and large language models. Shagun has trained 30,000+ learners and collaborated with top research institutions. As program director for the Degree in AI, she ensures every student graduates with skills that are immediately applicable in the industry.
+                A multidisciplinary AI educator and practitioner with deep expertise in machine learning, computer vision, and large language models. Miss Shagun has trained 30,000+ learners and collaborated with top research institutions. As program director for the Degree in AI, she ensures every student graduates with skills that are immediately applicable in the industry.
               </p>
               <div className={styles.trainerTags}>
                 <span className={styles.trainerTag}>Machine Learning</span>

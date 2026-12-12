@@ -91,6 +91,9 @@ export default function Footer() {
                 referrerPolicy="no-referrer-when-downgrade"
                 title="National Institute of Data Analytics and Data Science location"
               />
+              <p className={styles.address}>
+                2nd Floor, Spacetime Management Pvt Ltd Design House, behind Savitri Cinema Complex, Greater Kailash II, Chittaranjan Park, New Delhi, Delhi 110048
+              </p>
             </div>
           </div>
         </div>

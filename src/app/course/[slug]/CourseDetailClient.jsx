@@ -19,7 +19,7 @@ import Gallery from "../../../components/homeSections/gallerySection";
 export default function CourseDetailClient({ course }) {
   const [expandedModule, setExpandedModule] = useState(null);
   const [showEnquiry, setShowEnquiry] = useState(false);
-  const isDiplomaDataScience = course?.slug === "diploma-in-data-science-and-ai";
+  const useRedesignedCourseOverview = Boolean(course);
 
   if (!course) {
     return (
@@ -39,7 +39,7 @@ export default function CourseDetailClient({ course }) {
 
   return (
     <>
-      {isDiplomaDataScience ? (
+      {useRedesignedCourseOverview ? (
         <DiplomaCourseOverview
           course={course}
           onEnroll={() => setShowEnquiry(true)}
@@ -82,7 +82,7 @@ export default function CourseDetailClient({ course }) {
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                         <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" />
                       </svg>
-                      <span>{course.instructor?.name || "Shagun"}</span>
+                      <span>{course.instructor?.name || "Miss Shagun"}</span>
                     </div>
                   </div>
                 </div>
@@ -185,7 +185,7 @@ export default function CourseDetailClient({ course }) {
       </main>
       )}
 
-      {isDiplomaDataScience && showEnquiry ? (
+      {useRedesignedCourseOverview && showEnquiry ? (
         <PopupEnquiryForm
           open={showEnquiry}
           onClose={() => setShowEnquiry(false)}

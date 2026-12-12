@@ -77,6 +77,13 @@
   display: block;
 }
 
+.address {
+  margin: 12px 0 0;
+  color: #b9c3d1;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 /* DIVIDER */
 .divider {
   margin: 50px 0 24px;
