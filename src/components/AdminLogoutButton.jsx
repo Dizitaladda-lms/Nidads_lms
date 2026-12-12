@@ -4,23 +4,20 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { withAdminCsrf } from "@/lib/client-csrf";
 
-const AdminLogoutButton = () => {
+const AdminLogoutButton = ({ endpoint = "/api/admin/session", redirectTo = "/admin/login", csrfCookie = "admin_csrf" }) => {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
   const handleLogout = async () => {
     setLoading(true);
     try {
-      const response = await fetch(
-        "/api/admin/session",
-        withAdminCsrf({
-          method: "DELETE",
-        })
-      );
+      const response = endpoint === "/api/admin/session"
+        ? await fetch(endpoint, withAdminCsrf({ method: "DELETE" }))
+        : await fetch(endpoint, { method: "DELETE", headers: { "X-CSRF-Token": decodeURIComponent(document.cookie.match(new RegExp(`(?:^|; )${csrfCookie}=([^;]*)`))?.[1] || "") } });
       if (!response.ok) {
         throw new Error("Unable to sign out. Please retry.");
       }
-      router.push("/admin/login");
+      router.push(redirectTo);
       router.refresh();
     } catch (error) {
       console.error(error);

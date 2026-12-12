@@ -7,7 +7,7 @@ export function middleware(request) {
   const response = NextResponse.next();
   const pathname = request.nextUrl.pathname;
 
-  const isProtectedRoute = pathname.startsWith("/admin") || pathname.startsWith("/api");
+  const isProtectedRoute = pathname.startsWith("/admin") || pathname.startsWith("/api") || pathname.startsWith("/video-portal");
 
   response.headers.set(
     "X-Robots-Tag",

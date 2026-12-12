@@ -23,6 +23,7 @@ const FormEnd = dynamic(() => import("@/components/homeSections/formend.jsx"));
 const Hero8 = dynamic(() => import("@/components/homeSections/Hero8"));
 import { buildMeta } from "@/lib/seo";
 import { getHomeFaqs } from "@/lib/home-faqs";
+import { getVideoReviews } from "@/lib/video-reviews";
 import styles from "./homepageSections.module.css";
 
 const _baseMeta = buildMeta({
@@ -88,6 +89,8 @@ export const revalidate = 3600;
 
 export default async function Home() {
   const homeFaqs = await getHomeFaqs();
+  const storedVideoReviews = await getVideoReviews({ publishedOnly: false });
+  const videoReviews = storedVideoReviews.filter((review) => review.isPublished);
   const dynamicFaqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -111,7 +114,7 @@ export default async function Home() {
         <PlatformRatings />
         <WhyLearnWithNidads />
         <CourseSection2 />
-        <VideoTestimonials />
+        <VideoTestimonials reviews={storedVideoReviews.length ? videoReviews : undefined} />
         <StudentReviews />
         <TechStackMarquee />
         <NewSection />

@@ -4,6 +4,7 @@ import path from "path";
 import { ensureAdminApi } from "@/lib/auth";
 import { recordAudit } from "@/lib/audit";
 import { getClientIp } from "@/lib/request-info";
+import { ensureVideoPortalApi } from "@/lib/video-portal-auth";
 
 const ALLOWED_MIME_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const ALLOWED_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
@@ -36,7 +37,7 @@ async function saveLocally(buffer, sanitizedName, mimeType) {
 
 export async function POST(request) {
   try {
-    const session = await ensureAdminApi(request);
+    const session = (await ensureAdminApi(request)) || (await ensureVideoPortalApi(request));
     if (!session) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }

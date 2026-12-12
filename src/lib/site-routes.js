@@ -49,6 +49,14 @@ export const STATIC_ROUTES = [
     icon: "✍️",
   },
   {
+    path: "/reviews",
+    label: "Student Video Reviews",
+    section: "Main Pages",
+    priority: 0.75,
+    changeFreq: "weekly",
+    icon: "▶️",
+  },
+  {
     path: "/contact-us",
     label: "Contact Us",
     section: "Main Pages",

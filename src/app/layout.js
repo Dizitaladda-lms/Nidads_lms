@@ -74,9 +74,6 @@ export default function RootLayout({ children }) {
      */
     <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large" />
-        <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-        <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         {/*
           ─── EXTENSION DOM GUARD ───────────────────────────────────────────────
           Runs SYNCHRONOUSLY before React hydrates (inline script, no defer/async).

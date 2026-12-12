@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Play, X } from "lucide-react";
 import Image from "next/image";
 import styles from "./VideoTestimonials.module.css";
+import Link from "next/link";
 
 const VIDEOS = [
   {
@@ -27,6 +28,8 @@ const VIDEOS = [
     name: "NIDADS Learner",
     title: "Practical Learning & Real Projects",
     course: "Data Science & ML",
+    cover: "/video-covers/learning-growth-cover.jpg",
+    coverAlt: "A NIDADS learner sharing a journey of learning and growth",
     startTime: 0,
   },
   {
@@ -34,6 +37,8 @@ const VIDEOS = [
     name: "Palak",
     title: "Learning Experience & Mentorship",
     course: "Data Science Master Program",
+    cover: "/video-covers/voices-of-learners-cover.jpg",
+    coverAlt: "A NIDADS learner sharing what learning feels like",
     startTime: 0,
   },
   {
@@ -54,7 +59,7 @@ const VIDEOS = [
   },
 ];
 
-export default function VideoTestimonials() {
+export default function VideoTestimonials({ reviews = VIDEOS, showAll = false }) {
   const [playingId, setPlayingId] = useState(null);
   const trackRef = useRef(null);
 
@@ -86,7 +91,7 @@ export default function VideoTestimonials() {
             </p>
           </div>
 
-          <div className={styles.controls}>
+          {!showAll ? <div className={styles.controls}>
             <button
               className={styles.controlBtn}
               onClick={() => scroll("left")}
@@ -103,12 +108,15 @@ export default function VideoTestimonials() {
             >
               <ArrowRight size={18} aria-hidden="true" />
             </button>
-          </div>
+          </div> : null}
         </div>
 
-        <div className={styles.sliderTrack} ref={trackRef}>
-          {VIDEOS.map((item) => {
+        <div className={`${styles.sliderTrack} ${showAll ? styles.reviewsGrid : ""}`} ref={trackRef}>
+          {(showAll ? reviews : reviews.slice(0, 6)).map((item) => {
             const isPlaying = playingId === item.id;
+            const embedUrl = item.embedUrl || (item.type === "instagram"
+              ? `https://www.instagram.com/reel/${item.id}/embed/`
+              : `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`);
 
             return (
               <article key={item.id} className={styles.videoCard}>
@@ -117,13 +125,7 @@ export default function VideoTestimonials() {
                     <>
                       <iframe
                         className={styles.inlineIframe}
-                        src={
-                          item.type === "instagram"
-                            ? item.embedUrl
-                            : `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1${
-                                item.startTime ? `&start=${item.startTime}` : ""
-                              }`
-                        }
+                        src={embedUrl}
                         title={`${item.name} - ${item.title}`}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowFullScreen
@@ -144,7 +146,7 @@ export default function VideoTestimonials() {
                       onClick={() => setPlayingId(item.id)}
                       aria-label={`Watch ${item.name}: ${item.title}`}
                     >
-                      {item.type === "instagram" && !item.cover ? (
+                      {item.type === "instagram" && !item.cover && !item.coverImage ? (
                         <div className={styles.reelCoverFallback}>
                           <span className={styles.reelTag}>Instagram Reel</span>
                           <span className={styles.reelHeading}>nidads</span>
@@ -154,10 +156,13 @@ export default function VideoTestimonials() {
                         <Image
                           className={styles.thumbImg}
                           src={
-                            item.cover ||
+                            item.coverImage || item.cover ||
                             `https://i.ytimg.com/vi/${item.id}/hqdefault.jpg`
                           }
-                          alt={`${item.name} sharing a NIDADS learning experience`}
+                          alt={
+                            item.coverAlt ||
+                            `${item.name} sharing a NIDADS learning experience`
+                          }
                           loading="lazy"
                           fill
                           sizes="(max-width: 640px) 82vw, (max-width: 1024px) 50vw, 25vw"
@@ -184,6 +189,11 @@ export default function VideoTestimonials() {
             );
           })}
         </div>
+        {!showAll ? (
+          <div className={styles.allReviewsWrap}>
+            <Link className={styles.allReviewsLink} href="/reviews">View all student reviews <span aria-hidden="true">→</span></Link>
+          </div>
+        ) : null}
       </div>
     </section>
   );
