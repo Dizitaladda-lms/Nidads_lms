@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./CourseSection1.module.css";
 
 export default function CourseSection1() {
@@ -46,10 +47,16 @@ export default function CourseSection1() {
 
         {/* RIGHT VISUAL */}
         <div className={styles.right}>
-          <img
+          <Image
             src="/teem photos.webp"
-            alt="Instructor"
-            style={{ objectFit: "contain", width: "100%", height: "100%" }}
+            alt="NIDADS data science learners and instructors"
+            width={1024}
+            height={767}
+            sizes="(max-width: 480px) 100vw, (max-width: 900px) 90vw, 40vw"
+            priority
+            fetchPriority="high"
+            quality={75}
+            style={{ display: "block", objectFit: "contain", width: "100%", height: "100%" }}
           />
         </div>
 
