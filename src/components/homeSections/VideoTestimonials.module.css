@@ -156,6 +156,10 @@
   background: #000000;
 }
 
+.instagramThumbnail {
+  aspect-ratio: 4 / 5;
+}
+
 .thumbTrigger {
   position: relative;
   display: block;

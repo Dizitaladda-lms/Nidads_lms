@@ -190,14 +190,6 @@ export default function WhyLearnWithNidads() {
     <section className={styles.section}>
       <div className={styles.container}>
         <div className={styles.header}>
-          <div className={styles.badgeRow}>
-            <span className={styles.badgeLine} />
-            <span className={styles.topBadge}>
-              Why <span className={styles.accent}>Choose</span> NIDADS?
-            </span>
-            <span className={styles.badgeLine} />
-          </div>
-
           <h2 className={styles.title}>
             Why Choose <span className={styles.accent}>NIDADS?</span>
           </h2>

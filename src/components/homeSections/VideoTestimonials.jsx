@@ -124,7 +124,7 @@ export default function VideoTestimonials({ reviews = VIDEOS, showAll = false })
 
             return (
               <article key={item.id} className={styles.videoCard}>
-                <div className={styles.thumbnail}>
+                <div className={`${styles.thumbnail} ${item.type === "instagram" ? styles.instagramThumbnail : ""}`}>
                   {isPlaying ? (
                     <>
                       <iframe
