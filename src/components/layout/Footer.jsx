@@ -6,7 +6,7 @@ import styles from "./Footer.module.css";
 
 export default function Footer() {
   const pathname = usePathname();
-  if (pathname?.startsWith("/admin") || pathname?.startsWith("/light-home")) {
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/light-home") || pathname?.startsWith("/video-portal")) {
     return null;
   }
   return (

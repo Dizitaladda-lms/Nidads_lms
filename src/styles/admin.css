@@ -48,11 +48,58 @@
 .video-portal-shell { min-height: 100vh; background: #f4f7fc; color: #0f172a; }
 .video-portal-shell > header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem clamp(1rem, 4vw, 3rem); background: #0f172a; color: #fff; }
 .video-portal-shell > main { padding: clamp(1rem, 4vw, 3rem); }
-.video-portal-login { display: grid; min-height: 100vh; place-items: center; padding: 1rem; background: #f4f7fc; }
-.video-portal-login form { display: grid; gap: 1rem; width: min(100%, 440px); padding: clamp(1.5rem, 5vw, 2.5rem); border: 1px solid #e2e8f0; border-radius: 1rem; background: #fff; box-shadow: 0 20px 60px rgba(15,23,42,.08); }
-.video-portal-login form > span { color: #2563eb; font-size: .75rem; font-weight: 800; letter-spacing: .12em; }
-.video-portal-login h1, .video-portal-login p { margin: 0; }
-.video-portal-login button { padding: .9rem 1rem; border: 0; border-radius: .65rem; background: #2563eb; color: #fff; font-weight: 700; cursor: pointer; }
+.video-portal-login { position: relative; z-index: 1; display: grid; min-height: 100svh; place-items: center; overflow: hidden; padding: 32px; background: #f3f6fb; color: #10213f; font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif; }
+.video-portal-login *, .video-portal-login *::before, .video-portal-login *::after { box-sizing: border-box; }
+.video-portal-login__shell { display: grid; grid-template-columns: minmax(0, 1.03fr) minmax(450px, .97fr); width: min(1120px, 100%); min-height: 680px; overflow: hidden; border: 1px solid #e5eaf2; border-radius: 28px; background: #fff; box-shadow: 0 32px 90px rgba(22, 43, 79, .14); }
+.video-portal-login__story { position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 42px 48px 34px; background: radial-gradient(ellipse at 18% 82%, rgba(44, 112, 224, .3), transparent 52%), linear-gradient(145deg, #0c1d3c 0%, #102a52 58%, #123568 100%); color: #fff; }
+.video-portal-login__brand { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 800; letter-spacing: .09em; }
+.video-portal-login__brand-icon { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(255,255,255,.2); border-radius: 12px; background: rgba(255,255,255,.1); color: #8fc5ff; }
+.video-portal-login__brand small { display: block; margin-top: 3px; color: #a9bfdf; font-size: 8px; letter-spacing: .19em; }
+.video-portal-login__story-copy, .video-portal-login__preview, .video-portal-login__story-footer { position: relative; z-index: 1; }
+.video-portal-login__overline { display: inline-flex; align-items: center; gap: 9px; color: #b8cbe7; font-size: 10px; font-weight: 800; letter-spacing: .17em; }
+.video-portal-login__overline > span { width: 7px; height: 7px; border-radius: 50%; background: #63d9c4; box-shadow: 0 0 14px rgba(99,217,196,.9); }
+.video-portal-login__story-copy h1 { margin: 23px 0 16px; color: #fff; font-size: clamp(38px, 4vw, 54px); font-weight: 750; letter-spacing: -.055em; line-height: 1.08; }
+.video-portal-login__story-copy h1 em { color: #83baff; font-style: normal; }
+.video-portal-login__story-copy p { max-width: 340px; margin: 0; color: #c0cee3; font-size: 15px; line-height: 1.8; }
+.video-portal-login__preview { display: flex; align-items: center; gap: 14px; padding: 12px; border: 1px solid rgba(255,255,255,.15); border-radius: 16px; background: rgba(255,255,255,.08); backdrop-filter: blur(12px); }
+.video-portal-login__preview-image { display: grid; width: 62px; height: 62px; flex: 0 0 auto; place-items: center; border-radius: 11px; background: linear-gradient(135deg, #4384db, #51c4cb); }
+.video-portal-login__preview-image span { display: grid; width: 34px; height: 34px; place-items: center; padding-left: 2px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; color: #fff; }
+.video-portal-login__preview > div:nth-child(2) { display: grid; gap: 5px; }
+.video-portal-login__preview strong { color: #fff; font-size: 13px; }
+.video-portal-login__preview small { color: #bdcce2; font-size: 10px; line-height: 1.5; }
+.video-portal-login__preview-check { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; margin-left: auto; border-radius: 50%; background: rgba(99,217,196,.14); color: #69e0c4; }
+.video-portal-login__story-footer { display: flex; align-items: center; gap: 8px; color: #a9bfdf; font-size: 11px; }
+.video-portal-login__story-footer svg { color: #75d7c5; }
+.video-portal-login__orb { position: absolute; width: 280px; height: 280px; border: 1px solid rgba(157,194,245,.09); border-radius: 50%; }
+.video-portal-login__orb--one { top: 19%; right: -175px; box-shadow: 0 0 0 34px rgba(157,194,245,.025), 0 0 0 70px rgba(157,194,245,.02); }
+.video-portal-login__orb--two { bottom: -205px; left: -180px; width: 360px; height: 360px; }
+.video-portal-login__form-side { display: flex; flex-direction: column; justify-content: center; padding: 64px clamp(38px, 6vw, 76px) 28px; }
+.video-portal-login__form-card { width: 100%; max-width: 390px; margin: auto; }
+.video-portal-login__mobile-brand { display: none; }
+.video-portal-login__lock { display: grid; width: 46px; height: 46px; place-items: center; margin-bottom: 26px; border: 1px solid #e5ecf7; border-radius: 14px; background: #f4f8ff; color: #2868c8; }
+.video-portal-login__form-eyebrow { color: #3971bd; font-size: 10px; font-weight: 800; letter-spacing: .17em; }
+.video-portal-login__form-card h2 { margin: 8px 0 9px; color: #142542; font-size: 30px; font-weight: 750; letter-spacing: -.045em; line-height: 1.2; }
+.video-portal-login__form-intro { margin: 0 0 30px; color: #718099; font-size: 13px; line-height: 1.7; }
+.video-portal-login__form-card form { display: flex; flex-direction: column; gap: 9px; width: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.video-portal-login__form-card form > label, .video-portal-login__password-label label { display: block; margin: 9px 0 1px; color: #283b5a; font-size: 12px; font-weight: 700; }
+.video-portal-login__form-card input { width: 100%; height: 49px; padding: 0 14px; border: 1px solid #dce4ef; border-radius: 10px; outline: none; background: #fbfcfe; color: #162744; font-family: inherit; font-size: 13px; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
+.video-portal-login__form-card input::placeholder { color: #a0aabb; }
+.video-portal-login__form-card input:focus { border-color: #5590df; background: #fff; box-shadow: 0 0 0 4px rgba(62,126,215,.12); }
+.video-portal-login__password-wrap { position: relative; }
+.video-portal-login__password-wrap input { padding-right: 48px; }
+.video-portal-login__show-password { position: absolute; top: 0; right: 0; display: grid; width: 48px; height: 49px; place-items: center; padding: 0; border: 0; background: transparent; color: #8190a5; cursor: pointer; }
+.video-portal-login__show-password:hover { color: #2868c8; }
+.video-portal-login__error { margin: 3px 0 0; color: #c0393b; font-size: 12px; line-height: 1.5; }
+.video-portal-login__submit { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 50px; margin-top: 13px; padding: 0 18px; border: 0; border-radius: 10px; background: linear-gradient(100deg, #2466c5, #347de0); box-shadow: 0 9px 20px rgba(38,103,196,.2); color: #fff; font-family: inherit; font-size: 13px; font-weight: 750; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease; }
+.video-portal-login__submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(38,103,196,.28); }
+.video-portal-login__submit:disabled { opacity: .72; cursor: wait; }
+.video-portal-login__spinner { width: 15px; height: 15px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: portal-spin .75s linear infinite; }
+.video-portal-login__secure-note { display: flex; justify-content: center; align-items: center; gap: 7px; margin-top: 25px; color: #8592a6; font-size: 10px; }
+.video-portal-login__secure-note svg { color: #4c9d87; }
+.video-portal-login__copyright { margin: 24px 0 0; color: #98a3b3; font-size: 10px; text-align: center; }
+@keyframes portal-spin { to { transform: rotate(360deg); } }
+@media (max-width: 760px) { .video-portal-login { padding: 14px; } .video-portal-login__shell { grid-template-columns: 1fr; width: min(520px, 100%); min-height: auto; border-radius: 22px; } .video-portal-login__story { display: none; } .video-portal-login__form-side { padding: 30px 26px 20px; } .video-portal-login__mobile-brand { display: flex; align-items: center; gap: 9px; margin: 0 0 40px; color: #153563; font-size: 13px; font-weight: 850; letter-spacing: .08em; } .video-portal-login__mobile-brand::before { content: "▶"; display: grid; width: 32px; height: 32px; place-items: center; border-radius: 10px; background: #edf4ff; color: #2868c8; font-size: 12px; } .video-portal-login__mobile-brand span { margin-left: auto; color: #8190a5; font-size: 9px; letter-spacing: .12em; } .video-portal-login__lock { margin-bottom: 20px; } .video-portal-login__form-card h2 { font-size: 27px; } .video-portal-login__copyright { margin-top: 22px; } }
+@media (prefers-reduced-motion: reduce) { .video-portal-login *, .video-portal-login *::before, .video-portal-login *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
 .review-admin { max-width: 1120px; margin: 0 auto; }
 .review-admin__eyebrow { margin: 0 0 .5rem; color: #2563eb; font-size: .75rem; font-weight: 800; letter-spacing: .12em; }

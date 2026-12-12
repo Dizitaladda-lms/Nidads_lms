@@ -205,6 +205,8 @@ export default function Navbar() {
     TOP_10_UNIVERSITIES.find((u) => u.id === selectedUniId) ||
     TOP_10_UNIVERSITIES[0];
 
+  if (pathname?.startsWith("/video-portal")) return null;
+
   return (
     <nav className={Style.navbar} ref={navRef}>
       <Link href="/" className={Style.logo} onClick={handleNavClick}>

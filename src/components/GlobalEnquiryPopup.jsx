@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 
 const PopupEnquiryForm = dynamic(() => import("@/components/PopupEnquiryForm.jsx"), { ssr: false });
 
 const AUTO_OPEN_STORAGE_KEY = "nidads_enquiry_popup_auto_opened_session_v1";
 
 export default function GlobalEnquiryPopup() {
+  const pathname = usePathname();
   const [showEnquiry, setShowEnquiry] = useState(false);
   const timerRef = useRef(null);
 
@@ -40,6 +42,7 @@ export default function GlobalEnquiryPopup() {
   };
 
   useEffect(() => {
+    if (pathname?.startsWith("/video-portal")) return undefined;
     // Auto open after 5 seconds, but only once per browser session.
     if (!hasAutoOpenedBefore()) {
       timerRef.current = setTimeout(() => {
@@ -61,7 +64,9 @@ export default function GlobalEnquiryPopup() {
       }
       window.removeEventListener("openEnquiryPopup", handleOpenEnquiry);
     };
-  }, []);
+  }, [pathname]);
+
+  if (pathname?.startsWith("/video-portal")) return null;
 
   return (
     <>
