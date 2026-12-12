@@ -6,6 +6,7 @@ const PopupEnquiryForm = dynamic(() => import("@/components/PopupEnquiryForm.jsx
 import Link from "next/link";
 import { courses } from "@/data/courses";
 import styles from "./courseDetail.module.css";
+import DiplomaCourseOverview from "./DiplomaCourseOverview";
 import ExpertMentors from "../../../components/homeSections/ExpertMentors";
 import WhyLearnWithNidads from "../../../components/homeSections/WhyLearnWithNidads";
 import ProjectComparison from "../../../components/homeSections/ProjectComparison";
@@ -18,6 +19,7 @@ import Gallery from "../../../components/homeSections/gallerySection";
 export default function CourseDetailClient({ course }) {
   const [expandedModule, setExpandedModule] = useState(null);
   const [showEnquiry, setShowEnquiry] = useState(false);
+  const isDiplomaDataScience = course?.slug === "diploma-in-data-science-and-ai";
 
   if (!course) {
     return (
@@ -37,7 +39,14 @@ export default function CourseDetailClient({ course }) {
 
   return (
     <>
-      {/* MAIN 2-column page */}
+      {isDiplomaDataScience ? (
+        <DiplomaCourseOverview
+          course={course}
+          onEnroll={() => setShowEnquiry(true)}
+          onDemo={() => window.dispatchEvent(new Event("openEnquiryPopup"))}
+        />
+      ) : (
+      /* MAIN 2-column page */
       <main className={styles.container}>
         <div className={styles.layout}>
           {/* LEFT COLUMN */}
@@ -174,6 +183,16 @@ export default function CourseDetailClient({ course }) {
           </aside>
         </div>
       </main>
+      )}
+
+      {isDiplomaDataScience && showEnquiry ? (
+        <PopupEnquiryForm
+          open={showEnquiry}
+          onClose={() => setShowEnquiry(false)}
+          selectedCourseId={course.id}
+          lockCourse={true}
+        />
+      ) : null}
 
       {/* FULL-WIDTH SECTIONS */}
       <section className={styles.fullWidthSection}>

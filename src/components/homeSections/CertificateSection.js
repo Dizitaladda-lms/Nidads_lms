@@ -266,7 +266,7 @@ export default function CertificateSection() {
                     200+ Trainers | 600+ Placement Partners | 25000 Students
                   </span>
                   <span className={styles.goldContactLine}>
-                    www.nigape.com &nbsp;|&nbsp; +91 9205436796 &nbsp;|&nbsp;
+                    www.nidads.com &nbsp;|&nbsp; +91 9205436796 &nbsp;|&nbsp;
                     +91 8810606010
                   </span>
                 </div>
