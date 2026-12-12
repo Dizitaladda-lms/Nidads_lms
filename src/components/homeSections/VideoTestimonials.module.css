@@ -176,6 +176,11 @@
   background: #000000;
 }
 
+.instagramIframe {
+  top: -66px;
+  height: calc(100% + 150px);
+}
+
 .inlineCloseBtn {
   position: absolute;
   top: 10px;

@@ -115,9 +115,12 @@ export default function VideoTestimonials({ reviews = VIDEOS, showAll = false })
           {(showAll ? reviews : reviews.slice(0, 6)).map((item) => {
             const isPlaying = playingId === item.id;
             const reviewLabel = "Student video review";
-            const embedUrl = item.embedUrl || (item.type === "instagram"
+            const rawEmbedUrl = item.embedUrl || (item.type === "instagram"
               ? `https://www.instagram.com/reel/${item.id}/embed/`
               : `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`);
+            const embedUrl = item.type === "instagram"
+              ? `${rawEmbedUrl}${rawEmbedUrl.includes("?") ? "&" : "?"}hidecaption=true`
+              : rawEmbedUrl;
 
             return (
               <article key={item.id} className={styles.videoCard}>
@@ -125,7 +128,7 @@ export default function VideoTestimonials({ reviews = VIDEOS, showAll = false })
                   {isPlaying ? (
                     <>
                       <iframe
-                        className={styles.inlineIframe}
+                        className={`${styles.inlineIframe} ${item.type === "instagram" ? styles.instagramIframe : ""}`}
                         src={embedUrl}
                         title={reviewLabel}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

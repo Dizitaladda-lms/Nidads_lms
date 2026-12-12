@@ -28,7 +28,7 @@
 .heroProof { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 27px; color: #b4c0e2; font-size: 12px; }
 .heroProof svg { color: #c6f432; }
 .heroProof > span { width: 3px; height: 3px; margin: 0 4px; border-radius: 50%; background: #7080a5; }
-.posterFrame { position: relative; justify-self: end; width: min(100%, 500px); overflow: hidden; border: 1px solid rgba(255,255,255,.15); border-radius: 20px; background: #182548; box-shadow: 0 28px 70px rgba(0,0,0,.35); }
+.posterFrame { position: relative; justify-self: end; width: min(100%, 620px); overflow: hidden; border: 1px solid rgba(255,255,255,.15); border-radius: 20px; background: #182548; box-shadow: 0 28px 70px rgba(0,0,0,.35); }
 .posterFrame img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .posterTag { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(12,22,54,.82); color: #fff; font-size: 11px; font-weight: 700; backdrop-filter: blur(10px); }
 .contentWrap { width: min(1220px, calc(100% - 48px)); margin: 0 auto; padding-bottom: 64px; }
