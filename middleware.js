@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 
-const ROBOTS_HEADER = "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large";
 const NOINDEX_HEADER = "noindex, nofollow";
 
 export function middleware(request) {
@@ -9,10 +8,9 @@ export function middleware(request) {
 
   const isProtectedRoute = pathname.startsWith("/admin") || pathname.startsWith("/api") || pathname.startsWith("/video-portal");
 
-  response.headers.set(
-    "X-Robots-Tag",
-    isProtectedRoute ? NOINDEX_HEADER : ROBOTS_HEADER
-  );
+  if (isProtectedRoute) {
+    response.headers.set("X-Robots-Tag", NOINDEX_HEADER);
+  }
 
   return response;
 }
