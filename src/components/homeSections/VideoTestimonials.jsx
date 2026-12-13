@@ -47,6 +47,7 @@ const VIDEOS = [
     name: "NIDADS Student",
     title: "Student Journey & Classroom Experience",
     course: "Data Science & AI",
+    cover: "/video-covers/piyush.jpeg",
     embedUrl: "https://www.instagram.com/reel/DgtzfFgCIb3/embed/",
   },
   {
@@ -55,6 +56,7 @@ const VIDEOS = [
     name: "NIDADS Learner",
     title: "Practical Training & Mentorship Review",
     course: "Data Analytics & AI",
+    cover: "/video-covers/jai.jpeg",
     embedUrl: "https://www.instagram.com/reel/DguYdHAh8dN/embed/",
   },
 ];
