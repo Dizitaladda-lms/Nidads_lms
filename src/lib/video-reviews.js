@@ -6,8 +6,8 @@ const EXISTING_HOME_REVIEWS = [
   { id: "legacy-miVSa95wPdg", name: "Pranjal", title: "Happy Learning Journey in Data Science", course: "Data Science & Analytics", videoUrl: "https://www.youtube.com/watch?v=miVSa95wPdg", coverImage: "/video-covers/pranjal-cover.jpg" },
   { id: "legacy-GAphkSNI1Ao", name: "NIDADS Learner", title: "Practical Learning & Real Projects", course: "Data Science & ML", videoUrl: "https://www.youtube.com/watch?v=GAphkSNI1Ao", coverImage: "/video-covers/learning-growth-cover.jpg" },
   { id: "legacy-fKCxptOFfic", name: "Palak", title: "Learning Experience & Mentorship", course: "Data Science Master Program", videoUrl: "https://www.youtube.com/watch?v=fKCxptOFfic", coverImage: "/video-covers/voices-of-learners-cover.jpg" },
-  { id: "legacy-DgtzfFgCIb3", name: "NIDADS Student", title: "Student Journey & Classroom Experience", course: "Data Science & AI", videoUrl: "https://www.instagram.com/reel/DgtzfFgCIb3/", coverImage: "" },
-  { id: "legacy-DguYdHAh8dN", name: "NIDADS Learner", title: "Practical Training & Mentorship Review", course: "Data Analytics & AI", videoUrl: "https://www.instagram.com/reel/DguYdHAh8dN/", coverImage: "" },
+  { id: "legacy-DgtzfFgCIb3", name: "Piyush", title: "Student Journey & Classroom Experience", course: "Data Science & AI", videoUrl: "https://www.instagram.com/reel/DgtzfFgCIb3/", coverImage: "/video-covers/piyush.jpeg" },
+  { id: "legacy-DguYdHAh8dN", name: "Jai", title: "Practical Training & Mentorship Review", course: "Data Analytics & AI", videoUrl: "https://www.instagram.com/reel/DguYdHAh8dN/", coverImage: "/video-covers/jai.jpeg" },
 ];
 
 export async function ensureVideoReviewTable() {
@@ -26,6 +26,10 @@ export async function ensureVideoReviewTable() {
     );
   `);
   await prisma.$executeRawUnsafe(`CREATE INDEX IF NOT EXISTS "VideoReview_isPublished_sortOrder_idx" ON "VideoReview" ("isPublished", "sortOrder")`);
+
+  // Keep the existing seeded Instagram reviews in sync when their covers or names change.
+  await prisma.$executeRawUnsafe(`UPDATE "VideoReview" SET "name" = 'Piyush', "coverImage" = '/video-covers/piyush.jpeg', "updatedAt" = CURRENT_TIMESTAMP WHERE "videoUrl" LIKE '%DgtzfFgCIb3%'`);
+  await prisma.$executeRawUnsafe(`UPDATE "VideoReview" SET "name" = 'Jai', "coverImage" = '/video-covers/jai.jpeg', "updatedAt" = CURRENT_TIMESTAMP WHERE "videoUrl" LIKE '%DguYdHAh8dN%'`);
 
   await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "VideoReviewSeed" ("id" TEXT PRIMARY KEY, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`);
   const seeded = await prisma.$queryRawUnsafe(`SELECT "id" FROM "VideoReviewSeed" WHERE "id" = 'homepage-video-reviews-v1' LIMIT 1`);

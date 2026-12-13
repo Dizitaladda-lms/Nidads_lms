@@ -44,7 +44,7 @@ const VIDEOS = [
   {
     id: "DgtzfFgCIb3",
     type: "instagram",
-    name: "NIDADS Student",
+    name: "Piyush",
     title: "Student Journey & Classroom Experience",
     course: "Data Science & AI",
     cover: "/video-covers/piyush.jpeg",
@@ -53,7 +53,7 @@ const VIDEOS = [
   {
     id: "DguYdHAh8dN",
     type: "instagram",
-    name: "NIDADS Learner",
+    name: "Jai",
     title: "Practical Training & Mentorship Review",
     course: "Data Analytics & AI",
     cover: "/video-covers/jai.jpeg",
@@ -121,7 +121,7 @@ export default function VideoTestimonials({ reviews = VIDEOS, showAll = false })
               ? `https://www.instagram.com/reel/${item.id}/embed/`
               : `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`);
             const embedUrl = item.type === "instagram"
-              ? `${rawEmbedUrl}${rawEmbedUrl.includes("?") ? "&" : "?"}hidecaption=true`
+              ? `${rawEmbedUrl}${rawEmbedUrl.includes("?") ? "&" : "?"}hidecaption=true&autoplay=1`
               : rawEmbedUrl;
 
             return (
@@ -133,7 +133,7 @@ export default function VideoTestimonials({ reviews = VIDEOS, showAll = false })
                         className={`${styles.inlineIframe} ${item.type === "instagram" ? styles.instagramIframe : ""}`}
                         src={embedUrl}
                         title={reviewLabel}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allow="autoplay; accelerometer; clipboard-write; encrypted-media; picture-in-picture; web-share"
                         allowFullScreen
                       />
                       <button
