@@ -142,6 +142,12 @@
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
+/* Instagram covers use a 4:5 ratio while neighboring video cards are 9:16.
+   Keep any grid row height difference black so the card has no white tail. */
+.videoCard:has(.instagramThumbnail) {
+  background: #000000;
+}
+
 .videoCard:hover {
   transform: translateY(-4px);
   border-color: #cbdcf8;
