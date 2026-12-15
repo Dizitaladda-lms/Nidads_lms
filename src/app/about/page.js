@@ -1,6 +1,7 @@
 import Section1About from "@/components/AboutSection/section1about";
 import AboutSection2 from "@/components/AboutSection/AboutSection2";
 import AboutSection3 from "@/components/AboutSection/AboutSection3";
+import StudentReviews from "@/components/homeSections/StudentReviews";
 import FounderSection from "@/components/AboutSection/FounderSection";
 import { buildMeta, buildLocalBusinessSchema } from "@/lib/seo";
 import Expert from "../../components/homeSections/ExpertMentors"
@@ -81,6 +82,7 @@ export default function AboutPage() {
       <Gallery />
       <StatsSection />
       <MissionSection />
+      <StudentReviews />
       <Form />
     </main>
   );

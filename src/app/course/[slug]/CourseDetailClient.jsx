@@ -11,7 +11,7 @@ import ExpertMentors from "../../../components/homeSections/ExpertMentors";
 import WhyLearnWithNidads from "../../../components/homeSections/WhyLearnWithNidads";
 import ProjectComparison from "../../../components/homeSections/ProjectComparison";
 import ProjectShowcase from "../../../components/homeSections/ProjectShowcase";
-import Hero from "../../../components/homeSections/Hero9";
+import StudentReviews from "@/components/homeSections/StudentReviews";
 import Formend from "../../../components/homeSections/formend";
 import Hero8 from "../../../components/homeSections/Hero8";
 import Gallery from "../../../components/homeSections/gallerySection";
@@ -230,7 +230,7 @@ export default function CourseDetailClient({ course }) {
         <ProjectComparison />
         <ProjectShowcase />
         <Gallery />
-        <Hero />
+        <StudentReviews />
         <Formend />
         <Hero8 />
       </section>

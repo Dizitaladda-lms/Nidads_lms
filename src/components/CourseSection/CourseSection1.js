@@ -27,7 +27,7 @@ export default function CourseSection1() {
               <span>Learners Trained</span>
             </div>
             <div>
-              <strong>95%</strong>
+              <strong>97%</strong>
               <span>Placement Rate</span>
             </div>
             <div>

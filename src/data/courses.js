@@ -1183,7 +1183,7 @@ export const courses = [
     image: "/courseCards/WhatsApp Image 2026-12-03 at 2.46.21 PM (2).jpeg",
     metaTitle: "Advanced Data Visualization | Certification & Placement",
     metaDescription:
-      "Learn Advanced Data Visualization with Power BI and Tableau. Build interactive dashboards, storytelling visuals and real-world projects with placement support.",
+      "Learn Advanced Data Visualization with Power BI and Tableau. Build interactive dashboards, visual stories, and real projects with placement support.",
     description:
       "Elevate your storytelling. Master Tableau and Power BI advanced techniques to present data clearly and persuasively.",
     fullDescription:
@@ -1280,6 +1280,7 @@ export const courses = [
     title: "Degree Program in Artificial Intelligence",
     level: "degree",
     slug: "degree-program-in-ai",
+    metaDescription: "Earn a UGC-approved AI Degree via DU SOL or Amity Online with 300+ hours of NIDADS AI specialization, live projects, and career placement support.",
     category: "artificial-intelligence",
     duration: "3 Years",
     mode: "Hybrid Learning",
@@ -1338,6 +1339,7 @@ export const courses = [
     title: "Post Graduation Program in Artificial Intelligence",
     level: "post-graduation",
     slug: "pg-program-in-ai",
+    metaDescription: "Pursue a 2-year Postgraduate Program in AI via DU SOL or Amity Online with NIDADS. Master GenAI, LLMs, research projects, and placement support.",
     category: "artificial-intelligence",
     duration: "2 Years",
     mode: "Hybrid Learning",

@@ -5,7 +5,7 @@ import CourseSection3 from "@/components/CourseSection/CourseSection3";
 import RecommendedCoursesSection from "@/components/CourseSection/RecommendedCoursesSection";
 import WHATYOU from "../../components/homeSections/WhatYouWillLearn";
 import ExpertMentors from "../../components/homeSections/ExpertMentors";
-import Hero from "../../components/homeSections/Hero9"
+import StudentReviews from "@/components/homeSections/StudentReviews";
 import Formend from "../../components/homeSections/formend";
 import Hero8 from "../../components/homeSections/Hero8";
 import WhyLearnWithNidads from "../../components/homeSections/WhyLearnWithNidads";
@@ -227,11 +227,11 @@ export default function CoursePage() {
       <ProjectComparison />
       <ProjectShowcase />
       <Gallery />
-      <Hero />
+      <StudentReviews />
       <Formend />
       <Hero8 />
       {/* <CourseSection3 /> */}
-      {/* <Hero9 /> */}
+      
     </main>
   );
 }

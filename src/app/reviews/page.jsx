@@ -1,4 +1,5 @@
 import VideoTestimonials from "@/components/homeSections/VideoTestimonials";
+import StudentReviews from "@/components/homeSections/StudentReviews";
 import { getVideoReviews } from "@/lib/video-reviews";
 import { buildMeta } from "@/lib/seo";
 
@@ -12,5 +13,5 @@ export const metadata = buildMeta({
 export default async function ReviewsPage() {
   const storedReviews = await getVideoReviews({ publishedOnly: false });
   const reviews = storedReviews.filter((review) => review.isPublished);
-  return <main><VideoTestimonials reviews={storedReviews.length ? reviews : undefined} showAll /></main>;
+  return <main><VideoTestimonials reviews={storedReviews.length ? reviews : undefined} showAll /><StudentReviews /></main>;
 }

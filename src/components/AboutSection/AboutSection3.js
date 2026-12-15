@@ -50,7 +50,7 @@ const bentoCards = [
     tag: "Placement",
     heading: "Career & Placement Support",
     body: "Resume reviews, mock interviews, portfolio guidance, and dedicated career support — because learning doesn't end in the classroom.",
-    highlight: "96% placement rate — Data Science & Analytics roles within 6 months",
+    highlight: "97% placement rate — Data Science & Analytics roles within 6 months",
   },
   {
     id: "wwa-campus",

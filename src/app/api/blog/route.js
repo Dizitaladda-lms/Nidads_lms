@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import prisma from "@/lib/prisma";
 import { generateUniqueSlug } from "@/lib/slugify";
 import { normalizeTags } from "@/lib/tags";
@@ -320,6 +320,9 @@ export async function POST(request) {
       },
     });
     revalidateTag("blogs", "max");
+revalidatePath("/sitemap.xml");
+revalidatePath("/sitemap-page");
+revalidatePath("/blog");
 
     const ip = await getClientIp(request);
     await recordAudit("blog.create", {
@@ -357,6 +360,9 @@ export async function DELETE(request) {
       where: id ? { id } : { slug },
     });
     revalidateTag("blogs", "max");
+revalidatePath("/sitemap.xml");
+revalidatePath("/sitemap-page");
+revalidatePath("/blog");
     const ip = await getClientIp(request);
     await recordAudit("blog.delete", {
       actor: session.sub,

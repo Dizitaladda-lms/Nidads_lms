@@ -1,4 +1,5 @@
 "use client";
+import StudentReviews from "@/components/homeSections/StudentReviews";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -14,7 +15,7 @@ const PopupEnquiryForm = dynamic(
 const STATS = [
   { value: "3 Years", label: "Duration" },
   { value: "6", label: "Semesters" },
-  { value: "94%", label: "Placement Rate" },
+  { value: "97%", label: "Placement Rate" },
   { value: "1,200+", label: "Students" },
 ];
 
@@ -569,39 +570,7 @@ export default function DegreeProgramPage() {
         </div>
       </section>
 
-      {/* ── TESTIMONIALS ── */}
-      <section className={styles.section}>
-        <div className={styles.container}>
-          <div className={styles.sectionCenter}>
-            <span className={styles.eyebrow}>Student Stories</span>
-            <h2 className={styles.sectionTitle}>Graduates Who <span>Transformed</span></h2>
-            <p className={styles.sectionDesc}>
-              Hear from students who combined a university degree with NIDADS AI training to land roles they are proud of.
-            </p>
-          </div>
-          <div className={styles.testimonialsGrid}>
-            {TESTIMONIALS.map((t, i) => (
-              <div className={styles.testimonialCard} key={i}>
-                <svg className={styles.quoteIcon} width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                </svg>
-                <div className={styles.stars}>
-                  {[1, 2, 3, 4, 5].map((s) => <StarIcon key={s} />)}
-                </div>
-                <p className={styles.testimonialText}>{t.text}</p>
-                <div className={styles.testimonialFooter}>
-                  <div className={styles.testimonialAvatar}>{t.initials}</div>
-                  <div>
-                    <p className={styles.testimonialName}>{t.name}</p>
-                    <p className={styles.testimonialRole}>{t.role}</p>
-                    <p className={styles.testimonialRole} style={{ color: "#8bbcff", fontSize: "0.76rem" }}>{t.program}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <StudentReviews />
 
       {/* ── TRAINER ── */}
       <section className={`${styles.section} ${styles.altBg}`}>
@@ -635,7 +604,7 @@ export default function DegreeProgramPage() {
 
       {/* ── CTA ── */}
       <section className={styles.ctaSection}>
-        <h2 className={styles.ctaTitle}>Ready to Start Your<br /><span style={{ color: "#38b6ff" }}>AI Degree Journey</span>?</h2>
+        <h2 className={styles.ctaTitle}>Ready to Start Your<br /><span style={{ color: "#2563eb" }}>AI Degree Journey</span>?</h2>
         <p className={styles.ctaDesc}>
           Applications are open. Join the batch, choose your university pathway, and start building the career you have been planning.
         </p>
