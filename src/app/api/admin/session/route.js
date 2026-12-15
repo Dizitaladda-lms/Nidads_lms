@@ -5,7 +5,7 @@ import {
   ensureAdminApi,
   setAdminSessionCookie,
 } from "@/lib/auth";
-import { checkIpRateLimit, recordFormSubmission } from "@/lib/rate-limit";
+import { consumeTokenBucket } from "@/lib/token-bucket";
 import { recordAudit } from "@/lib/audit";
 import { getClientIp } from "@/lib/request-info";
 
@@ -13,10 +13,11 @@ export async function POST(request) {
   try {
     const ip = await getClientIp(request);
 
-    // Strict Rate Limit: Max 3 requests per IP, block if exceeded
-    const rateCheck = await checkIpRateLimit(ip, {
+    // Token Bucket Rate Limit: 100 requests per 15 min per IP (refills 1 token every 9s)
+    const rateCheck = consumeTokenBucket(ip, {
       type: "admin_login",
-      limit: 3,
+      capacity: 100,
+      windowMs: 15 * 60 * 1000,
     });
 
     if (!rateCheck.allowed) {
@@ -29,8 +30,8 @@ export async function POST(request) {
         {
           status: 429,
           headers: {
-            "Retry-After": String(rateCheck.retryAfter || 86400),
-            "X-RateLimit-Limit": String(rateCheck.limit || 3),
+            "Retry-After": String(rateCheck.retryAfter || 9),
+            "X-RateLimit-Limit": String(rateCheck.limit || 100),
             "X-RateLimit-Remaining": "0",
           },
         }
@@ -49,12 +50,6 @@ export async function POST(request) {
         console.error("Audit log failed:", auditErr);
       }
 
-      // Record failed attempt towards IP limit
-      await recordFormSubmission(ip, {
-        type: "admin_login_failed",
-        actor: username,
-      });
-
       const status = check.reason === "MISSING_ENV_PASSWORD" ? 500 : 401;
       return NextResponse.json(
         {
@@ -64,7 +59,7 @@ export async function POST(request) {
         {
           status,
           headers: {
-            "X-RateLimit-Limit": String(rateCheck.limit || 3),
+            "X-RateLimit-Limit": String(rateCheck.limit || 100),
             "X-RateLimit-Remaining": String(rateCheck.remaining),
           },
         }
