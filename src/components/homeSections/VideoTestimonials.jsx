@@ -43,21 +43,21 @@ const VIDEOS = [
   },
   {
     id: "DgtzfFgCIb3",
-    type: "instagram",
+    type: "video",
     name: "Piyush",
     title: "Student Journey & Classroom Experience",
     course: "Data Science & AI",
     cover: "/video-covers/piyush.jpeg",
-    embedUrl: "https://www.instagram.com/reel/DgtzfFgCIb3/embed/",
+    videoUrl: "/videos/reviews/piyush-review.mp4",
   },
   {
     id: "DguYdHAh8dN",
-    type: "instagram",
+    type: "video",
     name: "Jai",
     title: "Practical Training & Mentorship Review",
     course: "Data Analytics & AI",
     cover: "/video-covers/jai.jpeg",
-    embedUrl: "https://www.instagram.com/reel/DguYdHAh8dN/embed/",
+    videoUrl: "/videos/reviews/jai-review.mp4",
   },
 ];
 
@@ -129,13 +129,25 @@ export default function VideoTestimonials({ reviews = VIDEOS, showAll = false })
                 <div className={`${styles.thumbnail} ${item.type === "instagram" ? styles.instagramThumbnail : ""}`}>
                   {isPlaying ? (
                     <>
-                      <iframe
-                        className={`${styles.inlineIframe} ${item.type === "instagram" ? styles.instagramIframe : ""}`}
-                        src={embedUrl}
-                        title={reviewLabel}
-                        allow="autoplay; accelerometer; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                        allowFullScreen
-                      />
+                      {item.type === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(item.videoUrl || "") ? (
+                        <video
+                          className={styles.inlineIframe}
+                          src={item.videoUrl}
+                          poster={item.coverImage || item.cover}
+                          controls
+                          autoPlay
+                          playsInline
+                          style={{ objectFit: "cover", background: "#000" }}
+                        />
+                      ) : (
+                        <iframe
+                          className={`${styles.inlineIframe} ${item.type === "instagram" ? styles.instagramIframe : ""}`}
+                          src={embedUrl}
+                          title={reviewLabel}
+                          allow="autoplay; accelerometer; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                          allowFullScreen
+                        />
+                      )}
                       <button
                         type="button"
                         className={styles.inlineCloseBtn}

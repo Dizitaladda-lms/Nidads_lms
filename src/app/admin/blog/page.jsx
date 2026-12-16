@@ -1,5 +1,6 @@
 import Link from "next/link";
 import DeleteBlogButton from "@/components/DeleteBlogButton";
+import BlogSitemapSyncButton from "@/components/BlogSitemapSyncButton";
 import prisma from "@/lib/prisma";
 
 const fetchBlogs = async () =>
@@ -29,6 +30,10 @@ export default async function AdminBlogPage() {
           <p>Manage every article powering your multi-site deployments from a single dashboard.</p>
         </div>
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
+          <BlogSitemapSyncButton />
+          <a href="/sitemap.xml" className="btn btn--ghost" target="_blank" rel="noreferrer">
+            View XML Sitemap
+          </a>
           <a href="/api/blog/export-doc" className="btn" download>
             📥 Export All Blogs (.doc)
           </a>

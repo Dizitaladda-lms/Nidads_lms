@@ -21,7 +21,6 @@ export default async function sitemap() {
   // ── 1. Static pages ────────────────────────────────────────────────────────
   const staticEntries = STATIC_ROUTES.map((route) => ({
     url: `${normalizedBaseUrl}${route.path}`,
-    lastModified: new Date(),
     changeFrequency: route.changeFreq || "weekly",
     priority: route.priority ?? 0.8,
   }));
@@ -29,7 +28,6 @@ export default async function sitemap() {
   // ── 2. Course detail pages (from courses data) ─────────────────────────────
   const courseEntries = courses.map((course) => ({
     url: `${normalizedBaseUrl}/course/${course.slug}`,
-    lastModified: new Date(),
     changeFrequency: "weekly",
     priority: 0.9,
   }));
@@ -48,8 +46,11 @@ export default async function sitemap() {
       changeFrequency: "weekly",
       priority: 0.85,
     }));
-  } catch {
-    // DB unavailable at build time — blog entries omitted from XML
+  } catch (error) {
+    // Keep static and course URLs available, but make missing blog URLs visible
+    // in server logs so a database/configuration failure is not mistaken for a
+    // successfully generated complete sitemap.
+    console.error("[sitemap] Unable to load blog URLs from the database:", error);
   }
 
   return [...staticEntries, ...courseEntries, ...blogEntries];
