@@ -172,13 +172,11 @@ export default function CertificateSection() {
         <header className={styles.header}>
           <span className={styles.badge}>Certifications</span>
           <h2 id="certificates-heading">
-            <span className={styles.titleAccent}>Industry-Recognized</span>{" "}
-            Certificates
+            Certified Excellence,{" "}
+            <span className={styles.titleAccent}>Verified Skills</span>
           </h2>
           <p className={styles.headerSub}>
-            {isOpen
-              ? "Click the arrows to flip through real NIDADS certificates inside the folder."
-              : "Click the NIDADS leather folder below to open it and flip through real certificates."}
+            Open the NIDADS folder to explore our accredited certifications and credentials that validate our expertise.
           </p>
         </header>
 
