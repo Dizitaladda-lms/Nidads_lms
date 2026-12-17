@@ -1,7 +1,37 @@
+.sections {
+  overflow-x: clip;
+  perspective: 1400px;
+}
+
 .sections > * {
   box-sizing: border-box;
   width: 100%;
   max-width: none;
   margin-left: 0;
   margin-right: 0;
+  transform-origin: center top;
+  will-change: opacity, transform;
+}
+
+.sections > *[data-reveal="pending"] {
+  opacity: 0;
+  transform: perspective(1400px) translate3d(0, 52px, -64px) rotateX(7deg) scale(0.97);
+}
+
+.sections > *[data-reveal="visible"] {
+  opacity: 1;
+  transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sections > *[data-reveal="pending"],
+  .sections > *[data-reveal="visible"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
 }
