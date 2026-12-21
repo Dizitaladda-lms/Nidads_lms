@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bot, Send, X, ArrowUpRight } from "lucide-react";
+import { Send, X, ArrowUpRight } from "lucide-react";
 import {
   QUICK_PROMPTS,
   WELCOME_MESSAGE,
@@ -201,10 +201,16 @@ export default function NidadsAssistant() {
           className={styles.launcherBtn}
           onClick={handleOpen}
           aria-label="Open nidads_assistance chat"
+          title="nidads_assistance"
         >
-          <span className={styles.onlineDot} aria-hidden="true" />
-          <Bot size={17} aria-hidden="true" />
-          <span>nidads_assistance</span>
+          <img
+            src="/images/nidads-bot.svg"
+            alt="nidads_assistance"
+            className={styles.launcherBotImg}
+            width={60}
+            height={60}
+          />
+          <span className={styles.launcherOnlineDot} aria-hidden="true" />
         </button>
       </div>
     );
@@ -220,7 +226,13 @@ export default function NidadsAssistant() {
       <header className={styles.header}>
         <div className={styles.brandGroup}>
           <div className={styles.botAvatar} aria-hidden="true">
-            <Bot size={18} />
+            <img
+              src="/images/nidads-bot.svg"
+              alt=""
+              width={34}
+              height={34}
+              style={{ borderRadius: "10px", display: "block" }}
+            />
           </div>
           <div className={styles.brandText}>
             <p className={styles.brandName}>

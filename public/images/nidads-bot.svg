@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0f1f3d"/>
+    </linearGradient>
+    <linearGradient id="headGrad" x1="28" y1="30" x2="92" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="visorGrad" x1="36" y1="48" x2="84" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="60" cy="60" r="60" fill="url(#bgGrad)"/>
+
+  <!-- Antenna -->
+  <rect x="57" y="18" width="6" height="14" rx="3" fill="#93c5fd"/>
+  <circle cx="60" cy="16" r="6" fill="#38bdf8"/>
+
+  <!-- Ears / Side Pods -->
+  <rect x="20" y="50" width="10" height="22" rx="5" fill="#60a5fa"/>
+  <rect x="90" y="50" width="10" height="22" rx="5" fill="#60a5fa"/>
+
+  <!-- Bot Head -->
+  <rect x="27" y="32" width="66" height="56" rx="22" fill="url(#headGrad)" stroke="#93c5fd" stroke-width="2.5"/>
+
+  <!-- Face Visor -->
+  <rect x="36" y="45" width="48" height="28" rx="12" fill="url(#visorGrad)"/>
+
+  <!-- Glowing Cyan Eyes -->
+  <circle cx="49" cy="59" r="5.5" fill="#38bdf8"/>
+  <circle cx="47.5" cy="57.5" r="1.8" fill="#ffffff"/>
+  <circle cx="71" cy="59" r="5.5" fill="#38bdf8"/>
+  <circle cx="69.5" cy="57.5" r="1.8" fill="#ffffff"/>
+
+  <!-- Friendly Smile -->
+  <path d="M51 80C54 83.5 66 83.5 69 80" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Neck / Shoulders Hint -->
+  <path d="M40 94C44 89 76 89 80 94L85 106H35L40 94Z" fill="#93c5fd"/>
+</svg>
