@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Files,
   Search,
@@ -8,14 +8,21 @@ import {
   Play,
   Blocks,
   ChevronDown,
+  ChevronRight,
   CheckCircle2,
+  UserCircle2,
+  Settings,
+  X,
 } from "lucide-react";
 import styles from "./VSCodeLabSection.module.css";
+
+const UNLOCK_KEY = "nidads_vscode_lab_unlocked";
 
 const LAB_FILES = [
   {
     id: "churn_prediction.py",
     name: "churn_prediction.py",
+    folder: "src",
     tag: "PY",
     tagClass: "tagPy",
     breadcrumb: "nidads-ml-lab > src > churn_prediction.py",
@@ -52,6 +59,7 @@ const LAB_FILES = [
   {
     id: "sales_eda.py",
     name: "sales_eda.py",
+    folder: "src",
     tag: "PY",
     tagClass: "tagPy",
     breadcrumb: "nidads-ml-lab > src > sales_eda.py",
@@ -80,6 +88,7 @@ const LAB_FILES = [
   {
     id: "customer_segments.sql",
     name: "customer_segments.sql",
+    folder: "sql",
     tag: "SQL",
     tagClass: "tagSql",
     breadcrumb: "nidads-ml-lab > sql > customer_segments.sql",
@@ -107,6 +116,7 @@ const LAB_FILES = [
   {
     id: "requirements.txt",
     name: "requirements.txt",
+    folder: "root",
     tag: "TXT",
     tagClass: "tagTxt",
     breadcrumb: "nidads-ml-lab > requirements.txt",
@@ -128,11 +138,113 @@ const LAB_FILES = [
   },
 ];
 
+const linesToPlainText = (lines) =>
+  lines.map((tokens) => tokens.map((tok) => tok.v).join("")).join("\n");
+
+const INITIAL_CODE_MAP = Object.fromEntries(
+  LAB_FILES.map((file) => [file.id, linesToPlainText(file.lines)])
+);
+
+const MINIMAP_BARS = [
+  { w: "80%", accent: false },
+  { w: "92%", accent: true },
+  { w: "86%", accent: false },
+  { w: "72%", accent: false },
+  { w: "45%", accent: false },
+  { w: "90%", accent: true },
+  { w: "78%", accent: false },
+  { w: "95%", accent: false },
+  { w: "62%", accent: false },
+  { w: "84%", accent: true },
+  { w: "70%", accent: false },
+  { w: "88%", accent: false },
+  { w: "94%", accent: true },
+  { w: "66%", accent: false },
+  { w: "76%", accent: false },
+];
+
 export default function VSCodeLabSection() {
   const [activeId, setActiveId] = useState(LAB_FILES[0].id);
+  const [codeMap, setCodeMap] = useState(INITIAL_CODE_MAP);
   const [runCount, setRunCount] = useState(1);
+  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [showLeadModal, setShowLeadModal] = useState(false);
+  const [leadName, setLeadName] = useState("");
+  const [leadPhone, setLeadPhone] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [leadError, setLeadError] = useState("");
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(UNLOCK_KEY) === "1") {
+        setIsUnlocked(true);
+      }
+    } catch {
+      // ignore storage access issues
+    }
+  }, []);
 
   const activeFile = LAB_FILES.find((f) => f.id === activeId) || LAB_FILES[0];
+  const srcFiles = LAB_FILES.filter((f) => f.folder === "src");
+  const sqlFiles = LAB_FILES.filter((f) => f.folder === "sql");
+  const rootFiles = LAB_FILES.filter((f) => f.folder === "root");
+
+  const handleRequestEdit = () => {
+    if (!isUnlocked) {
+      setShowLeadModal(true);
+    }
+  };
+
+  const handleLeadSubmit = async (event) => {
+    event.preventDefault();
+    const cleanName = leadName.trim();
+    const digitsOnly = leadPhone.replace(/\D/g, "");
+
+    if (!cleanName) {
+      setLeadError("Please enter your name.");
+      return;
+    }
+    if (digitsOnly.length < 10) {
+      setLeadError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    setSubmitting(true);
+    setLeadError("");
+
+    try {
+      const response = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: cleanName,
+          mobile: digitsOnly,
+          phone: digitsOnly,
+          course: "Diploma in Data Science & AI",
+          source: "VS Code Lab Editor",
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data?.success === false) {
+        setLeadError(data?.error || "Unable to submit details. Please try again.");
+        return;
+      }
+
+      setIsUnlocked(true);
+      setShowLeadModal(false);
+      setLeadName("");
+      setLeadPhone("");
+      try {
+        sessionStorage.setItem(UNLOCK_KEY, "1");
+      } catch {
+        // ignore
+      }
+    } catch {
+      setLeadError("Network error. Please check your connection and try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <section
@@ -152,19 +264,32 @@ export default function VSCodeLabSection() {
         </header>
 
         <div className={styles.vscodeWindow} role="region" aria-label="Interactive VS Code Data Science Workspace">
-          {/* Top Title Bar */}
+          {/* Top Title & Menu Bar (Image 2 Style) */}
           <div className={styles.titleBar}>
-            <div className={styles.windowDots} aria-hidden="true">
-              <span className={`${styles.dot} ${styles.dotRed}`} />
-              <span className={`${styles.dot} ${styles.dotYellow}`} />
-              <span className={`${styles.dot} ${styles.dotGreen}`} />
+            <div className={styles.titleLeft}>
+              <div className={styles.windowDots} aria-hidden="true">
+                <span className={`${styles.dot} ${styles.dotRed}`} />
+                <span className={`${styles.dot} ${styles.dotYellow}`} />
+                <span className={`${styles.dot} ${styles.dotGreen}`} />
+              </div>
+              <div className={styles.menuBar} aria-hidden="true">
+                <span>File</span>
+                <span>Edit</span>
+                <span>Selection</span>
+                <span>View</span>
+                <span>Go</span>
+                <span>Run</span>
+                <span>Terminal</span>
+                <span>Help</span>
+              </div>
             </div>
 
-            <div className={styles.commandCenter}>
-              nidads-ml-lab — Visual Studio Code
-            </div>
+            <div className={styles.commandCenter}>nidads-ml-lab</div>
 
             <div className={styles.titleActions}>
+              <span className={styles.editHintBadge}>
+                {isUnlocked ? "Live Edit Enabled" : "Click code to edit"}
+              </span>
               <button
                 type="button"
                 className={styles.runBtn}
@@ -181,30 +306,46 @@ export default function VSCodeLabSection() {
             {/* Activity Bar */}
             <div className={styles.activityBar} aria-hidden="true">
               <span className={`${styles.activityIcon} ${styles.activityIconActive}`}>
-                <Files size={20} strokeWidth={1.7} />
+                <Files size={19} strokeWidth={1.7} />
               </span>
               <span className={styles.activityIcon}>
-                <Search size={20} strokeWidth={1.7} />
+                <Search size={19} strokeWidth={1.7} />
               </span>
               <span className={styles.activityIcon}>
-                <GitBranch size={20} strokeWidth={1.7} />
+                <GitBranch size={19} strokeWidth={1.7} />
                 <span className={styles.gitBadge}>3</span>
               </span>
               <span className={styles.activityIcon}>
-                <Blocks size={20} strokeWidth={1.7} />
+                <Blocks size={19} strokeWidth={1.7} />
               </span>
+              <div className={styles.activityBottom}>
+                <span className={styles.activityIcon}>
+                  <UserCircle2 size={19} strokeWidth={1.7} />
+                </span>
+                <span className={styles.activityIcon}>
+                  <Settings size={18} strokeWidth={1.7} />
+                </span>
+              </div>
             </div>
 
             {/* Explorer Sidebar */}
             <aside className={styles.sidebar} aria-label="Project Explorer">
-              <div className={styles.sidebarHeader}>Explorer</div>
+              <div className={styles.sidebarHeader}>
+                <span>Explorer</span>
+                <span>•••</span>
+              </div>
+
               <div className={styles.folderTitle}>
                 <ChevronDown size={14} aria-hidden="true" />
                 <span>NIDADS-ML-LAB</span>
               </div>
 
               <div className={styles.fileList}>
-                {LAB_FILES.map((file) => (
+                <div className={styles.treeGroup}>
+                  <ChevronDown size={13} aria-hidden="true" />
+                  <span>src</span>
+                </div>
+                {srcFiles.map((file) => (
                   <button
                     key={file.id}
                     type="button"
@@ -215,11 +356,52 @@ export default function VSCodeLabSection() {
                     <span>{file.name}</span>
                   </button>
                 ))}
+
+                <div className={styles.treeGroup}>
+                  <ChevronDown size={13} aria-hidden="true" />
+                  <span>sql</span>
+                </div>
+                {sqlFiles.map((file) => (
+                  <button
+                    key={file.id}
+                    type="button"
+                    className={`${styles.fileBtn} ${file.id === activeFile.id ? styles.fileBtnActive : ""}`}
+                    onClick={() => setActiveId(file.id)}
+                  >
+                    <span className={`${styles.fileTag} ${styles[file.tagClass]}`}>{file.tag}</span>
+                    <span>{file.name}</span>
+                  </button>
+                ))}
+
+                <div className={styles.treeGroup}>
+                  <ChevronRight size={13} aria-hidden="true" />
+                  <span>data</span>
+                </div>
+
+                {rootFiles.map((file) => (
+                  <button
+                    key={file.id}
+                    type="button"
+                    className={`${styles.fileBtn} ${styles.fileBtnRoot} ${
+                      file.id === activeFile.id ? styles.fileBtnActive : ""
+                    }`}
+                    onClick={() => setActiveId(file.id)}
+                  >
+                    <span className={`${styles.fileTag} ${styles[file.tagClass]}`}>{file.tag}</span>
+                    <span>{file.name}</span>
+                  </button>
+                ))}
               </div>
 
-              <div className={styles.sidebarMeta}>
-                <strong>Curriculum Lab Sync</strong>
-                Click any file to inspect real Python, ML &amp; SQL workflows taught in class.
+              <div className={styles.sidebarSectionsBottom} aria-hidden="true">
+                <div className={styles.sidebarAccordionRow}>
+                  <ChevronRight size={12} />
+                  <span>Outline</span>
+                </div>
+                <div className={styles.sidebarAccordionRow}>
+                  <ChevronRight size={12} />
+                  <span>Timeline</span>
+                </div>
               </div>
             </aside>
 
@@ -241,41 +423,88 @@ export default function VSCodeLabSection() {
                 ))}
               </div>
 
-              <div className={styles.breadcrumbs}>{activeFile.breadcrumb}</div>
+              <div className={styles.breadcrumbs}>
+                <span>{activeFile.breadcrumb}</span>
+                {!isUnlocked ? (
+                  <span style={{ color: "#c084fc", fontSize: "0.68rem" }}>
+                    Click code to edit &amp; test live
+                  </span>
+                ) : null}
+              </div>
 
-              <div className={styles.codeScroll}>
-                {activeFile.lines.map((tokens, idx) => (
+              <div className={styles.editorSplit}>
+                {isUnlocked ? (
+                  <textarea
+                    className={styles.editableTextarea}
+                    value={codeMap[activeFile.id] ?? ""}
+                    onChange={(e) =>
+                      setCodeMap((prev) => ({
+                        ...prev,
+                        [activeFile.id]: e.target.value,
+                      }))
+                    }
+                    spellCheck={false}
+                    aria-label={`Edit ${activeFile.name}`}
+                  />
+                ) : (
                   <div
-                    key={`${activeFile.id}-${idx}`}
-                    className={`${styles.codeLine} ${idx === 12 ? styles.codeLineActive : ""}`}
+                    className={styles.codeScroll}
+                    onClick={handleRequestEdit}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleRequestEdit();
+                      }
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Click to edit ${activeFile.name}`}
                   >
-                    <span className={styles.lineNum}>{idx + 1}</span>
-                    <span className={styles.lineCode}>
-                      {tokens.length === 0 ? (
-                        " "
-                      ) : (
-                        tokens.map((tok, tIdx) => (
-                          <span key={tIdx} className={tok.t ? styles[tok.t] : undefined}>
-                            {tok.v}
-                          </span>
-                        ))
-                      )}
-                    </span>
+                    {activeFile.lines.map((tokens, idx) => (
+                      <div
+                        key={`${activeFile.id}-${idx}`}
+                        className={`${styles.codeLine} ${idx === 12 ? styles.codeLineActive : ""}`}
+                      >
+                        <span className={styles.lineNum}>{idx + 1}</span>
+                        <span className={styles.lineCode}>
+                          {tokens.length === 0 ? (
+                            " "
+                          ) : (
+                            tokens.map((tok, tIdx) => (
+                              <span key={tIdx} className={tok.t ? styles[tok.t] : undefined}>
+                                {tok.v}
+                              </span>
+                            ))
+                          )}
+                        </span>
+                      </div>
+                    ))}
                   </div>
-                ))}
+                )}
+
+                <div className={styles.minimap} aria-hidden="true">
+                  {MINIMAP_BARS.map((bar, idx) => (
+                    <span
+                      key={idx}
+                      className={`${styles.minimapBar} ${bar.accent ? styles.minimapBarAccent : ""}`}
+                      style={{ width: bar.w }}
+                    />
+                  ))}
+                </div>
               </div>
 
               {/* Integrated Terminal */}
               <div className={styles.terminalPanel}>
                 <div className={styles.terminalTabs}>
-                  <span>PROBLEMS (0)</span>
-                  <span>OUTPUT</span>
-                  <span className={styles.terminalTabActive}>TERMINAL</span>
-                  <span>DEBUG CONSOLE</span>
+                  <span>Problems</span>
+                  <span>Output</span>
+                  <span>Ports</span>
+                  <span>Debug Console</span>
+                  <span className={styles.terminalTabActive}>Terminal</span>
                 </div>
                 <div className={styles.terminalBody} key={`${activeFile.id}-${runCount}`}>
                   <div>
-                    <span className={styles.termPrompt}>(nidads-venv) PS C:\nidads-ml-lab&gt;</span>{" "}
+                    <span className={styles.termPrompt}>C:\Users\nidads\Desktop\nidads-ml-lab&gt;</span>{" "}
                     {activeFile.terminalCommand}
                   </div>
                   {activeFile.terminalOutput.map((line, i) => (
@@ -292,6 +521,11 @@ export default function VSCodeLabSection() {
                       {line.text}
                     </div>
                   ))}
+                  {runCount > 1 ? (
+                    <div className={styles.termSuccess}>
+                      ✓ Executed run #{runCount} cleanly (0 errors)
+                    </div>
+                  ) : null}
                 </div>
               </div>
             </div>
@@ -307,12 +541,80 @@ export default function VSCodeLabSection() {
             </div>
             <div className={styles.statusGroup}>
               <span className={styles.statusHideMobile}>{activeFile.cursor}</span>
+              <span className={styles.statusHideMobile}>Spaces: 4</span>
               <span className={styles.statusHideMobile}>UTF-8</span>
               <span>{activeFile.language}</span>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Name + Phone Lead Form Modal triggered when visitor tries to edit code */}
+      {showLeadModal ? (
+        <div
+          className={styles.modalBackdrop}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="vscode-lead-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowLeadModal(false);
+          }}
+        >
+          <div className={styles.modalCard}>
+            <div className={styles.modalHeader}>
+              <div>
+                <h3 id="vscode-lead-modal-title" className={styles.modalTitle}>
+                  Unlock Live Code Editor
+                </h3>
+                <p className={styles.modalSub}>
+                  Enter your name and mobile number to edit and test this Python &amp; SQL code live.
+                </p>
+              </div>
+              <button
+                type="button"
+                className={styles.modalClose}
+                onClick={() => setShowLeadModal(false)}
+                aria-label="Close modal"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <form className={styles.modalForm} onSubmit={handleLeadSubmit}>
+              <label className={styles.modalLabel}>
+                Full Name
+                <input
+                  type="text"
+                  className={styles.modalInput}
+                  placeholder="Enter your name"
+                  value={leadName}
+                  onChange={(e) => setLeadName(e.target.value)}
+                  required
+                  autoFocus
+                />
+              </label>
+
+              <label className={styles.modalLabel}>
+                Mobile Number
+                <input
+                  type="tel"
+                  className={styles.modalInput}
+                  placeholder="Enter 10-digit mobile number"
+                  value={leadPhone}
+                  onChange={(e) => setLeadPhone(e.target.value)}
+                  required
+                />
+              </label>
+
+              {leadError ? <p className={styles.modalError}>{leadError}</p> : null}
+
+              <button type="submit" className={styles.modalSubmit} disabled={submitting}>
+                {submitting ? "Unlocking..." : "Unlock & Edit Code →"}
+              </button>
+            </form>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

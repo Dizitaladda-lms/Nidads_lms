@@ -3,6 +3,7 @@ import "../styles/globals.css";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/Footer";
 import GlobalEnquiryPopup from "@/components/GlobalEnquiryPopup";
+import NidadsAssistant from "@/components/NidadsAssistant";
 import FloatingContactButtons from "@/components/FloatingContactButtons";
 import ScrollAnimator from "@/components/ScrollAnimator";
 import DomErrorGuard from "@/components/NavigationErrorBoundary";
@@ -149,6 +150,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {children}
         <Footer />
         <FloatingContactButtons phoneE164={"+919205436796"} />
+        <NidadsAssistant />
         <GlobalEnquiryPopup />
       </body>
     </html>
