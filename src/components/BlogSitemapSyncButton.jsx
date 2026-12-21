@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { withAdminCsrf } from "@/lib/client-csrf";
 
-export default function BlogSitemapSyncButton() {
+export default function BlogSitemapSyncButton({ blogId = null, compact = false }) {
   const [state, setState] = useState({ busy: false, message: "", error: false });
 
   const syncSitemap = async () => {
@@ -11,7 +11,11 @@ export default function BlogSitemapSyncButton() {
     try {
       const response = await fetch(
         "/api/blog/sitemap-sync",
-        withAdminCsrf({ method: "POST" })
+        withAdminCsrf({
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: blogId ? JSON.stringify({ blogId }) : undefined,
+        })
       );
       const result = await response.json().catch(() => ({}));
       if (response.status === 401) {
@@ -23,7 +27,9 @@ export default function BlogSitemapSyncButton() {
 
       setState({
         busy: false,
-        message: `${result.blogCount} existing blog posts synced. Open /sitemap.xml to verify.`,
+        message: result.blog
+          ? `Added /blog/${result.blog.slug} to the sitemap refresh.`
+          : `${result.blogCount} existing blog posts refreshed. Open /sitemap.xml to verify.`,
         error: false,
       });
     } catch (error) {
@@ -34,7 +40,11 @@ export default function BlogSitemapSyncButton() {
   return (
     <div>
       <button type="button" className="btn" onClick={syncSitemap} disabled={state.busy}>
-        {state.busy ? "Syncing…" : "↻ Sync blogs to sitemap"}
+        {state.busy
+          ? "Syncing…"
+          : compact
+            ? "Sync to sitemap"
+            : "↻ Sync blogs to sitemap"}
       </button>
       {state.message ? (
         <p role={state.error ? "alert" : "status"} style={{ margin: "0.5rem 0 0", maxWidth: 320 }}>

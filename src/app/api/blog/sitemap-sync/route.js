@@ -12,13 +12,26 @@ export async function POST(request) {
   }
 
   try {
-    const blogCount = await prisma.blog.count();
+    const { blogId } = await request.json().catch(() => ({}));
+    const blog = blogId
+      ? await prisma.blog.findUnique({
+          where: { id: blogId },
+          select: { id: true, title: true, slug: true },
+        })
+      : null;
+
+    if (blogId && !blog) {
+      return NextResponse.json({ error: "Blog post not found." }, { status: 404 });
+    }
+
+    const blogCount = blog ? 1 : await prisma.blog.count();
     revalidatePath("/sitemap.xml");
     revalidatePath("/sitemap-page");
 
     return NextResponse.json({
       success: true,
       blogCount,
+      blog: blog ? { title: blog.title, slug: blog.slug } : null,
       sitemapUrl: "/sitemap.xml",
     });
   } catch (error) {

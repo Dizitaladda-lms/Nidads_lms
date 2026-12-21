@@ -13,6 +13,7 @@ import PostGraduationProgram from "@/components/homeSections/PostGraduationProgr
 
 // Lazy-load below-the-fold interactive sections to reduce initial JS bundle & improve FCP/TBT
 const CourseSection2 = dynamic(() => import("../components/CourseSection/CourseSection2"));
+const VSCodeLabSection = dynamic(() => import("@/components/homeSections/VSCodeLabSection"));
 const ProjectsShowcase = dynamic(() => import("@/components/homeSections/ProjectShowcase"));
 const CertificateSection = dynamic(() => import("@/components/homeSections/CertificateSection"));
 const GallerySection = dynamic(() => import("@/components/homeSections/gallerySection"));
@@ -71,6 +72,7 @@ export default async function Home() {
         <PlatformRatings />
         <WhyLearnWithNidads />
         <CourseSection2 />
+        <VSCodeLabSection />
         <VideoTestimonials reviews={storedVideoReviews.length ? videoReviews : undefined} />
         <StudentReviews />
         <TechStackMarquee />

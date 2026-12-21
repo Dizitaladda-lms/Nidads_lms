@@ -1,0 +1,512 @@
+.section {
+  width: 100%;
+  padding: 56px 24px;
+  background: linear-gradient(180deg, #f4f8ff 0%, #eaf2ff 100%);
+}
+
+.container {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 28px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  color: #1d4ed8;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.title {
+  margin: 0 0 12px;
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #0f1f3d;
+  letter-spacing: -0.02em;
+}
+
+.highlight {
+  color: #2563eb;
+}
+
+.description {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+  line-height: 1.65;
+  color: #475569;
+}
+
+/* ── VS Code Desktop Window ── */
+.vscodeWindow {
+  background: #1e1e1e;
+  border: 1px solid #30363d;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px rgba(15, 31, 61, 0.22),
+    0 4px 16px rgba(15, 31, 61, 0.1);
+  color: #d4d4d4;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.titleBar {
+  height: 38px;
+  background: #323233;
+  border-bottom: 1px solid #252526;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 12px;
+  user-select: none;
+}
+
+.windowDots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dotRed {
+  background: #ff5f56;
+}
+
+.dotYellow {
+  background: #ffbd2e;
+}
+
+.dotGreen {
+  background: #27c93f;
+}
+
+.commandCenter {
+  flex: 1;
+  max-width: 460px;
+  height: 24px;
+  background: #3c3c3c;
+  border: 1px solid #4a4a4a;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  font-size: 0.74rem;
+  color: #cccccc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.titleActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.runBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0e639c;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: system-ui, -apple-system, sans-serif;
+  transition: background 0.15s ease;
+}
+
+.runBtn:hover {
+  background: #1177bb;
+}
+
+.runBtn:focus-visible,
+.fileBtn:focus-visible,
+.tabBtn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: -2px;
+}
+
+/* ── Main Workbench Grid ── */
+.workbench {
+  display: grid;
+  grid-template-columns: 46px 230px 1fr;
+  min-height: 490px;
+}
+
+.activityBar {
+  background: #333333;
+  border-right: 1px solid #252526;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  gap: 14px;
+}
+
+.activityIcon {
+  position: relative;
+  width: 46px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #858585;
+}
+
+.activityIconActive {
+  color: #ffffff;
+  border-left: 2px solid #ffffff;
+}
+
+.gitBadge {
+  position: absolute;
+  right: 7px;
+  bottom: 3px;
+  min-width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: #007acc;
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* ── Explorer Sidebar ── */
+.sidebar {
+  background: #252526;
+  border-right: 1px solid #1b1b1c;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.sidebarHeader {
+  padding: 10px 14px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #bbbbbb;
+  text-transform: uppercase;
+}
+
+.folderTitle {
+  padding: 5px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #cccccc;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #2d2d2e;
+}
+
+.fileList {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+}
+
+.fileBtn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #cccccc;
+  padding: 6px 14px 6px 22px;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.fileBtn:hover {
+  background: #2a2d2e;
+}
+
+.fileBtnActive {
+  background: #37373d;
+  color: #ffffff;
+}
+
+.fileTag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+  min-width: 24px;
+  text-align: center;
+  font-family: ui-monospace, monospace;
+}
+
+.tagPy {
+  background: rgba(53, 114, 165, 0.25);
+  color: #60a5fa;
+}
+
+.tagSql {
+  background: rgba(234, 179, 8, 0.2);
+  color: #facc15;
+}
+
+.tagTxt {
+  background: rgba(148, 163, 184, 0.2);
+  color: #cbd5e1;
+}
+
+.sidebarMeta {
+  margin-top: auto;
+  padding: 12px 14px;
+  border-top: 1px solid #333333;
+  font-size: 0.72rem;
+  color: #9ca3af;
+  line-height: 1.5;
+}
+
+.sidebarMeta strong {
+  display: block;
+  color: #e5e7eb;
+  margin-bottom: 3px;
+}
+
+/* ── Editor + Terminal Column ── */
+.editorColumn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #1e1e1e;
+}
+
+.tabsBar {
+  display: flex;
+  background: #252526;
+  border-bottom: 1px solid #1b1b1c;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabsBar::-webkit-scrollbar {
+  display: none;
+}
+
+.tabBtn {
+  border: none;
+  border-right: 1px solid #252526;
+  border-top: 2px solid transparent;
+  background: #2d2d2d;
+  color: #969696;
+  padding: 8px 14px;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.tabBtnActive {
+  background: #1e1e1e;
+  color: #ffffff;
+  border-top-color: #007acc;
+}
+
+.breadcrumbs {
+  padding: 5px 16px;
+  font-size: 0.72rem;
+  color: #8c8c8c;
+  background: #1e1e1e;
+  border-bottom: 1px solid #282828;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.codeScroll {
+  padding: 12px 0;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.62;
+  flex: 1;
+}
+
+.codeLine {
+  display: flex;
+  padding: 0 16px 0 8px;
+  min-width: max-content;
+}
+
+.codeLineActive {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.lineNum {
+  width: 34px;
+  text-align: right;
+  padding-right: 14px;
+  color: #6e7681;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.lineCode {
+  white-space: pre;
+}
+
+/* Syntax tokens (VS Code Dark+) */
+.kw {
+  color: #c586c0;
+}
+
+.fn {
+  color: #dcdcaa;
+}
+
+.str {
+  color: #ce9178;
+}
+
+.num {
+  color: #b5cea8;
+}
+
+.cmt {
+  color: #6a9955;
+  font-style: italic;
+}
+
+.type {
+  color: #4ec9b0;
+}
+
+.var {
+  color: #9cdcfe;
+}
+
+/* ── Integrated Terminal ── */
+.terminalPanel {
+  border-top: 1px solid #333333;
+  background: #181818;
+  padding: 8px 16px 12px;
+}
+
+.terminalTabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 8px;
+  font-size: 0.69rem;
+  letter-spacing: 0.05em;
+  color: #858585;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.terminalTabActive {
+  color: #ffffff;
+  border-bottom: 1px solid #007acc;
+  padding-bottom: 3px;
+}
+
+.terminalBody {
+  font-size: 0.77rem;
+  line-height: 1.55;
+  color: #cccccc;
+  overflow-x: auto;
+}
+
+.termPrompt {
+  color: #4ec9b0;
+}
+
+.termSuccess {
+  color: #4ade80;
+}
+
+.termAccent {
+  color: #38bdf8;
+}
+
+.termDim {
+  color: #9ca3af;
+}
+
+/* ── Status Bar ── */
+.statusBar {
+  height: 24px;
+  background: #007acc;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 0.71rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.statusGroup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .activityBar,
+  .sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 40px 14px;
+  }
+
+  .commandCenter {
+    display: none;
+  }
+
+  .statusHideMobile {
+    display: none;
+  }
+
+  .codeScroll {
+    font-size: 0.74rem;
+  }
+}

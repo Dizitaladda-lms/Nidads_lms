@@ -74,6 +74,7 @@ export default async function AdminBlogPage() {
                   <Link href={`/admin/blog/edit/${blog.id}`} className="btn">
                     Edit
                   </Link>
+                  <BlogSitemapSyncButton blogId={blog.id} compact />
                   <DeleteBlogButton id={blog.id} title={blog.title} />
                 </td>
               </tr>
