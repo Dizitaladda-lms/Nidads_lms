@@ -1,0 +1,317 @@
+.section {
+  width: 100%;
+  padding: 56px 24px;
+  background: linear-gradient(180deg, #eaf2ff 0%, #f5f9ff 100%);
+}
+
+.container {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 32px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  color: #1d4ed8;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.title {
+  margin: 0 0 12px;
+  font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #0f1f3d;
+  letter-spacing: -0.02em;
+}
+
+.highlight {
+  color: #2563eb;
+}
+
+.description {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.5vw, 1.06rem);
+  line-height: 1.65;
+  color: #475569;
+}
+
+/* ── Top 4 KPI Stat Cards ── */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.statCard {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(15, 31, 61, 0.05);
+}
+
+.statValue {
+  margin: 0 0 6px;
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+  font-weight: 800;
+  color: #2563eb;
+  line-height: 1.1;
+}
+
+.statLabel {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0f1f3d;
+}
+
+.statSub {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+/* ── Charts Row (2 Columns) ── */
+.chartsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.chartCard {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow: 0 10px 28px rgba(15, 31, 61, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chartHead {
+  margin-bottom: 16px;
+}
+
+.chartTitle {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0f1f3d;
+}
+
+.chartSub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.svgWrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.chartSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Role Salary Bar Chart */
+.barList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.barRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.barMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f1f3d;
+  gap: 8px;
+}
+
+.barSalary {
+  color: #2563eb;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.barTrack {
+  width: 100%;
+  height: 11px;
+  border-radius: 999px;
+  background: #eff6ff;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8 0%, #2563eb 100%);
+}
+
+/* ── Private + Government Companies Grid ── */
+.orgsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.orgCard {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow: 0 10px 28px rgba(15, 31, 61, 0.06);
+}
+
+.orgCardTitle {
+  margin: 0 0 6px;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #0f1f3d;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.orgCardSub {
+  margin: 0 0 16px;
+  font-size: 0.83rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.companyChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.companyChip {
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #0f1f3d;
+}
+
+.govtList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.govtItem {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f8fbff;
+  border: 1px solid #dbeafe;
+}
+
+.govtName {
+  margin: 0 0 2px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #1d4ed8;
+}
+
+.govtWork {
+  margin: 0;
+  font-size: 0.76rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+/* ── Bottom SEO CTA ── */
+.ctaWrap {
+  text-align: center;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.36);
+}
+
+.ctaNote {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+@media (max-width: 1024px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chartsGrid,
+  .orgsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 40px 14px;
+  }
+
+  .statsGrid,
+  .govtList {
+    grid-template-columns: 1fr;
+  }
+
+  .ctaButton {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 0.92rem;
+  }
+}
