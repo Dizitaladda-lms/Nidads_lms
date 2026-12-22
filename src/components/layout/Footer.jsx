@@ -94,6 +94,9 @@ export default function Footer() {
               <p className={styles.address}>
                 2nd Floor, Spacetime Management Pvt Ltd Design House, behind Savitri Cinema Complex, Greater Kailash II, Chittaranjan Park, New Delhi, Delhi 110048
               </p>
+              <a href="mailto:info@nidads.com" style={{ display: "inline-block", marginTop: "8px", color: "#93c5fd", fontSize: "0.88rem", fontWeight: 600, textDecoration: "none" }}>
+                info@nidads.com
+              </a>
             </div>
           </div>
         </div>

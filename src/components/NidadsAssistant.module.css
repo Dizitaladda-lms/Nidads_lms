@@ -1,6 +1,7 @@
 .launcherWrap {
   position: fixed;
-  right: 92px;
+  left: 24px;
+  right: auto;
   bottom: 24px;
   z-index: 1001;
 }
@@ -58,7 +59,8 @@
 /* ── Compact Side Chat Window ── */
 .chatWindow {
   position: fixed;
-  right: 92px;
+  left: 24px;
+  right: auto;
   bottom: 24px;
   width: 360px;
   max-width: calc(100vw - 24px);

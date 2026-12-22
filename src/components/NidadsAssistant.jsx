@@ -11,7 +11,7 @@ import {
 } from "@/lib/nidads-assistant-kb";
 import styles from "./NidadsAssistant.module.css";
 
-const AUTO_OPEN_DELAY_MS = 5 * 60 * 1000; // 5 minutes
+const AUTO_OPEN_DELAY_MS = 60 * 1000; // 1 minute
 const DISMISS_KEY = "nidads_assistant_dismissed";
 
 export default function NidadsAssistant() {
