@@ -12,7 +12,7 @@ import { BLOG_CATEGORIES } from "@/lib/blog-categories";
 import { courses } from "@/data/courses";
 import "@/styles/blog.css";
 
-export const revalidate = 300;
+export const revalidate = 15;
 
 const COURSE_OPTIONS = courses.map(({ title }) => title);
 
@@ -116,7 +116,7 @@ const getCachedBlog = unstable_cache(
       select: BLOG_SELECT,
     }),
   ["public-blog-post"],
-  { revalidate: 300, tags: ["blogs"] }
+  { revalidate: 15, tags: ["blogs"] }
 );
 
 const fetchBlog = async (slug) => {
@@ -137,7 +137,7 @@ const getCachedLatestPosts = unstable_cache(
       take: 4,
     }),
   ["public-blog-latest-posts"],
-  { revalidate: 300, tags: ["blogs"] }
+  { revalidate: 15, tags: ["blogs"] }
 );
 
 const fetchLatestPosts = async (blogId) => {

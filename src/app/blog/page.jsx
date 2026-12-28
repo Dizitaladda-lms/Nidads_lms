@@ -1,5 +1,5 @@
 import prisma from "@/lib/prisma";
-import { unstable_cache } from "next/cache";
+
 import BlogCard from "@/components/BlogCard";
 import BlogThemeToggle from "@/components/BlogThemeToggle";
 import Link from "next/link";
@@ -7,7 +7,7 @@ import { BLOG_CATEGORIES } from "@/lib/blog-categories";
 import "@/styles/blog.css";
 
 /* ─── Cache public blog listings to keep the index fast and reduce DB churn ─── */
-export const revalidate = 300;
+export const revalidate = 15;
 
 export const metadata = {
   title: "Data Science & Analytics Course – Learn in 2026",
@@ -32,8 +32,7 @@ export const metadata = {
 
 const CATEGORIES = BLOG_CATEGORIES.map((category) => ({ label: category, value: category }));
 
-const getCachedBlogListing = unstable_cache(
-  async (page, search, category) => {
+const getCachedBlogListing = async (page, search, category) => {
     const limit = 12;
     const filters = [];
 
@@ -81,10 +80,7 @@ const getCachedBlogListing = unstable_cache(
         totalPages: Math.max(1, Math.ceil(count / limit)),
       },
     };
-  },
-  ["public-blog-listing"],
-  { revalidate: 300, tags: ["blogs"] }
-);
+};
 
 /* ─── data fetch — select only the columns BlogCard actually needs ─ */
 const fetchBlogs = async (searchParams) => {
