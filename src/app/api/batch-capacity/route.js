@@ -27,7 +27,7 @@ export async function GET() {
     try {
       counter = await readOrInitCounter();
     } catch (firstErr) {
-      // Retry once after 600ms in case Neon Postgres was waking from auto-suspend
+      // Retry twice (1.2s, 2s) in case Neon Postgres branch is waking/unarchiving
       const msg = String(firstErr?.message || "");
       const isConnErr =
         firstErr?.name === "PrismaClientInitializationError" ||
@@ -36,8 +36,13 @@ export async function GET() {
         msg.includes("Can't reach database server");
 
       if (!isConnErr) throw firstErr;
-      await new Promise((r) => setTimeout(r, 600));
-      counter = await readOrInitCounter();
+      try {
+        await new Promise((r) => setTimeout(r, 1200));
+        counter = await readOrInitCounter();
+      } catch {
+        await new Promise((r) => setTimeout(r, 2000));
+        counter = await readOrInitCounter();
+      }
     }
 
     return NextResponse.json(counter, {
