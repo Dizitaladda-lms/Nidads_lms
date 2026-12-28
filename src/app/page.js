@@ -1,6 +1,5 @@
 import dynamic from "next/dynamic";
 import CareerPrograms from "@/components/homeSections/CareerPrograms";
-import HomeScrollAnimator from "@/components/homeSections/HomeScrollAnimator";
 import HomeSection1 from "@/components/homeSections/homeSection1";
 import PlatformRatings from "@/components/homeSections/PlatformRatings";
 import TrustedCompanies from "@/components/homeSections/TrustedCompanies";
@@ -68,7 +67,7 @@ export default async function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageSchema) }} />
-      <HomeScrollAnimator className={styles.sections}>
+      <div className={styles.sections}>
         <HomeSection1 />
         <PlatformRatings />
         <WhyLearnWithNidads />
@@ -93,7 +92,7 @@ export default async function Home() {
         {/* <PrSection /> */}
         <FormEnd />
         <Hero8 faqs={homeFaqs} />
-      </HomeScrollAnimator>
+      </div>
     </>
   );
 }

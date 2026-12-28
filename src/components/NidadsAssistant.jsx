@@ -26,9 +26,10 @@ export default function NidadsAssistant() {
     },
   ]);
   const [input, setInput] = useState("");
-  const [showDemoForm, setShowDemoForm] = useState(false);
+  const [showDemoForm, setShowDemoForm] = useState(true);
   const [leadName, setLeadName] = useState("");
   const [leadPhone, setLeadPhone] = useState("");
+  const [leadCourse, setLeadCourse] = useState("Diploma in Data Science & AI");
   const [leadSubmitting, setLeadSubmitting] = useState(false);
   const [leadStatus, setLeadStatus] = useState("");
 
@@ -156,7 +157,7 @@ export default function NidadsAssistant() {
           name: cleanName,
           mobile: digits,
           phone: digits,
-          course: "Diploma in Data Science & AI",
+          course: leadCourse || "Diploma in Data Science & AI",
           source: "nidads_assistance Chatbot",
         }),
       });
@@ -314,11 +315,28 @@ export default function NidadsAssistant() {
 
         {showDemoForm ? (
           <form className={styles.leadCard} onSubmit={handleLeadSubmit}>
-            <p className={styles.leadTitle}>
-              {lang === "hi"
-                ? "Free Demo & Diploma Brochure Paayein:"
-                : "Get Free Demo & Diploma Brochure:"}
-            </p>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+              <p className={styles.leadTitle}>
+                {lang === "hi"
+                  ? "Free Demo & Diploma Counselling:"
+                  : "Get Free Demo & Diploma Counselling:"}
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowDemoForm(false)}
+                aria-label="Hide form"
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  color: "#64748b",
+                  fontSize: "0.72rem",
+                  cursor: "pointer",
+                  padding: "2px 4px",
+                }}
+              >
+                Hide
+              </button>
+            </div>
             <input
               type="text"
               className={styles.leadInput}
@@ -335,6 +353,17 @@ export default function NidadsAssistant() {
               onChange={(e) => setLeadPhone(e.target.value)}
               required
             />
+            <select
+              className={styles.leadInput}
+              value={leadCourse}
+              onChange={(e) => setLeadCourse(e.target.value)}
+              aria-label="Select Program"
+            >
+              <option value="Diploma in Data Science & AI">Diploma in Data Science &amp; AI (12 Months)</option>
+              <option value="Diploma in Data Analytics & AI">Diploma in Data Analytics &amp; AI (12 Months)</option>
+              <option value="Advanced Certification in Data Science & AI">Advanced Certification (6 Months)</option>
+              <option value="Degree / PG Program in AI">Degree / PG Program in AI</option>
+            </select>
             {leadStatus ? (
               <span style={{ fontSize: "0.72rem", color: "#dc2626" }}>{leadStatus}</span>
             ) : null}
@@ -344,11 +373,9 @@ export default function NidadsAssistant() {
               disabled={leadSubmitting}
             >
               {leadSubmitting
-                ? lang === "hi"
-                  ? "Submitting..."
-                  : "Submitting..."
+                ? "Submitting..."
                 : lang === "hi"
-                ? "Book Free Demo"
+                ? "Free Demo Book Karein"
                 : "Book Free Demo"}
             </button>
           </form>
