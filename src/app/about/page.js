@@ -1,14 +1,14 @@
 import Section1About from "@/components/AboutSection/section1about";
 import AboutSection2 from "@/components/AboutSection/AboutSection2";
-import AboutSection3 from "@/components/AboutSection/AboutSection3";
+
 import StudentReviews from "@/components/homeSections/StudentReviews";
 import FounderSection from "@/components/AboutSection/FounderSection";
 import { buildMeta, buildLocalBusinessSchema } from "@/lib/seo";
 import Expert from "../../components/homeSections/ExpertMentors"
-import Gallery from "../../components/homeSections/gallerySection"
+
 import MissionSection from "@/components/AboutSection/MissionSection"
 import StatsSection from "@/components/AboutSection/StatsSection"
-import CertificationsSection from "@/components/AboutSection/CertificationsSection"
+
 import Form from "../../components/homeSections/formend"
 
 export const metadata = buildMeta({
@@ -74,14 +74,11 @@ export default function AboutPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collegeOrUniversitySchema) }} />
       <Section1About />
+      <StatsSection />
       <AboutSection2 />
-      <AboutSection3 />
+      <MissionSection />
       <FounderSection />
       <Expert />
-      <CertificationsSection />
-      <Gallery />
-      <StatsSection />
-      <MissionSection />
       <StudentReviews />
       <Form />
     </main>
