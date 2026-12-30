@@ -2,6 +2,27 @@ import { notFound } from "next/navigation";
 import { getCourseBySlug, courses } from "@/data/courses";
 import { buildMeta, buildCourseSchema, buildCourseBreadcrumbSchema } from "@/lib/seo";
 import CourseDetailClient from "./CourseDetailClient";
+import diplomaDataScienceAiSchema from "@/data/course-schemas/diploma-in-data-science-and-ai.json";
+import diplomaDataAnalyticsAiSchema from "@/data/course-schemas/diploma-in-data-analytics-and-ai.json";
+import advCertDataScienceAiSchema from "@/data/course-schemas/advanced-certification-in-data-science-and-ai.json";
+import advCertDataAnalyticsAiSchema from "@/data/course-schemas/advanced-certification-in-data-analytics-and-ai.json";
+import certDataAnalyticsAiSchema from "@/data/course-schemas/certification-in-data-analytics-and-ai.json";
+import appliedPythonSqlSchema from "@/data/course-schemas/applied-data-analytics-with-python-and-sql.json";
+import powerBiSchema from "@/data/course-schemas/business-intelligence-with-power-bi.json";
+import pmDataScienceSchema from "@/data/course-schemas/data-science-for-product-managers.json";
+import advDataVizSchema from "@/data/course-schemas/advanced-data-visualization.json";
+
+const CUSTOM_COURSE_SCHEMAS = {
+  "diploma-in-data-science-and-ai": diplomaDataScienceAiSchema,
+  "diploma-in-data-analytics-and-ai": diplomaDataAnalyticsAiSchema,
+  "advanced-certification-in-data-science-and-ai": advCertDataScienceAiSchema,
+  "advanced-certification-in-data-analytics-and-ai": advCertDataAnalyticsAiSchema,
+  "certification-in-data-analytics-and-ai": certDataAnalyticsAiSchema,
+  "applied-data-analytics-with-python-and-sql": appliedPythonSqlSchema,
+  "business-intelligence-with-power-bi": powerBiSchema,
+  "data-science-for-product-managers": pmDataScienceSchema,
+  "advanced-data-visualization": advDataVizSchema,
+};
 
 /**
  * Pre-generate all course pages at build time for maximum SEO performance.

@@ -166,13 +166,13 @@
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #2563eb;
+  color: #93c5fd;
 }
 
 .badgeLabel {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #0f1f3d;
+  color: #ffffff;
   letter-spacing: 0.02em;
 }
 
@@ -244,7 +244,7 @@
   line-height: 1;
   color: #0f1f3d;
   margin: 0 0 20px;
-  background: linear-gradient(135deg, #ffffff 40%, #2563eb 100%);
+  background: linear-gradient(135deg, #0f1f3d 35%, #2563eb 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -322,7 +322,7 @@
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 900;
   letter-spacing: -0.03em;
-  background: linear-gradient(135deg, #fff 30%, #2563eb 100%);
+  background: linear-gradient(135deg, #0f1f3d 30%, #2563eb 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -377,7 +377,7 @@
   font-weight: 900;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  background: linear-gradient(135deg, #fff 30%, #2563eb 100%);
+  background: linear-gradient(135deg, #0f1f3d 30%, #2563eb 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

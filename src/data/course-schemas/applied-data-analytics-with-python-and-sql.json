@@ -1,0 +1,214 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "https://www.nidads.com/#organization",
+      "name": "NIDADS",
+      "alternateName": "National Institute of Data Analytics & Data Science",
+      "url": "https://www.nidads.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.nidads.com/#logo",
+        "url": "https://www.nidads.com/Nidads-2.webp",
+        "contentUrl": "https://www.nidads.com/Nidads-2.webp",
+        "caption": "NIDADS Logo"
+      },
+      "image": "https://www.nidads.com/Nidads-2.webp",
+      "description": "Career-focused education in Data Analytics, Data Science and AI with real projects, expert mentors and placement support.",
+      "telephone": "+91-9205436796",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2nd Floor, Spacetime Management Pvt Ltd Design House, behind Savitri Cinema Complex, Greater Kailash II, Chittaranjan Park",
+        "addressLocality": "New Delhi",
+        "addressRegion": "Delhi",
+        "postalCode": "110048",
+        "addressCountry": "IN"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91-9205436796",
+        "contactType": "admissions",
+        "areaServed": "IN",
+        "availableLanguage": ["English", "Hindi"]
+      },
+      "sameAs": [
+        "https://www.youtube.com/@nidads_official",
+        "https://www.instagram.com/nidads_official",
+        "https://www.linkedin.com/company/nidads/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.nidads.com/#website",
+      "url": "https://www.nidads.com/",
+      "name": "NIDADS",
+      "inLanguage": "en-IN",
+      "publisher": { "@id": "https://www.nidads.com/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql#webpage",
+      "url": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql",
+      "name": "Applied Data Analytics with Python & SQL | Certification | NIDADS",
+      "description": "Master Applied Data Analytics with Python and SQL using real datasets, dashboards and hands-on projects. Expert mentors and placement support.",
+      "inLanguage": "en-IN",
+      "isPartOf": { "@id": "https://www.nidads.com/#website" },
+      "about": { "@id": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql#course" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://www.nidads.com/Nidads-2.webp", "width": 1200, "height": 630 },
+      "breadcrumb": { "@id": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.nidads.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Courses", "item": "https://www.nidads.com/course" },
+        { "@type": "ListItem", "position": 3, "name": "Applied Data Analytics with Python & SQL", "item": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql" }
+      ]
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql#course",
+      "url": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql",
+      "name": "Applied Data Analytics with Python & SQL",
+      "alternateName": "Applied Data Analytics with Python and SQL Certification",
+      "description": "A 3-month career program focused on Python data libraries and SQL querying. Learners clean, analyze and visualize real datasets with Pandas and NumPy, write advanced SQL queries, build dashboards and complete hands-on projects to derive actionable business insights, supported by expert mentors and placement assistance.",
+      "image": "https://www.nidads.com/Nidads-2.webp",
+      "inLanguage": "en-IN",
+      "provider": { "@id": "https://www.nidads.com/#organization" },
+      "educationalLevel": "Beginner to Intermediate",
+      "educationalCredentialAwarded": "Certificate",
+      "coursePrerequisites": "Basic programming knowledge helpful",
+      "timeRequired": "P3M",
+      "keywords": "Applied Data Analytics, Python for Data Analytics, SQL for Data Analytics, Pandas, NumPy, Data Visualization, Data Analytics Course with Placement",
+      "teaches": [
+        "Python for data analysis",
+        "Advanced SQL querying and optimization",
+        "Pandas for data manipulation",
+        "NumPy for numerical computing",
+        "Data cleaning and preprocessing",
+        "Statistical analysis with Python",
+        "Data visualization techniques",
+        "Deriving actionable business insights",
+        "Real-world data analysis projects"
+      ],
+      "about": [
+        { "@type": "Thing", "name": "Data Analytics" },
+        { "@type": "Thing", "name": "Python" },
+        { "@type": "Thing", "name": "SQL" }
+      ],
+      "syllabusSections": [
+        {
+          "@type": "Syllabus",
+          "name": "Month 1: Python & SQL Fundamentals",
+          "description": "Foundations of Python programming and SQL querying. 4 milestones.",
+          "timeRequired": "P1M"
+        },
+        {
+          "@type": "Syllabus",
+          "name": "Month 2: Data Analysis with Python",
+          "description": "Data cleaning, preprocessing, manipulation and statistical analysis using Pandas and NumPy. 4 milestones.",
+          "timeRequired": "P1M"
+        },
+        {
+          "@type": "Syllabus",
+          "name": "Month 3: Visualization & Insights",
+          "description": "Data visualization techniques, business insight generation and real-world projects. 4 milestones.",
+          "timeRequired": "P1M"
+        }
+      ],
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": ["online", "onsite"],
+        "courseWorkload": "P3M",
+        "inLanguage": "en-IN",
+        "instructor": { "@id": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql#instructor" },
+        "location": {
+          "@type": "Place",
+          "name": "NIDADS Greater Kailash Center",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "2nd Floor, Spacetime Management Pvt Ltd Design House, behind Savitri Cinema Complex, Greater Kailash II, Chittaranjan Park",
+            "addressLocality": "New Delhi",
+            "addressRegion": "Delhi",
+            "postalCode": "110048",
+            "addressCountry": "IN"
+          }
+        }
+      },
+      "occupationalCredentialAwarded": "Certificate in Applied Data Analytics with Python & SQL"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql#instructor",
+      "name": "Miss Shagun",
+      "jobTitle": "Lead Data Science Trainer",
+      "worksFor": { "@id": "https://www.nidads.com/#organization" },
+      "knowsAbout": ["Machine Learning", "Artificial Intelligence", "Python", "Data Science"],
+      "image": "https://www.nidads.com/shagun.png"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql#related-courses",
+      "name": "Recommended related courses",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "url": "https://www.nidads.com/course/diploma-in-data-science-and-ai", "name": "Diploma in Data Science & AI" },
+        { "@type": "ListItem", "position": 2, "url": "https://www.nidads.com/course/diploma-in-data-analytics-and-ai", "name": "Diploma in Data Analytics & AI | Get Job-Ready" },
+        { "@type": "ListItem", "position": 3, "url": "https://www.nidads.com/course/advanced-certification-in-data-science-and-ai", "name": "Advanced Certification in Data Science & AI Program" },
+        { "@type": "ListItem", "position": 4, "url": "https://www.nidads.com/course/advanced-certification-in-data-analytics-and-ai", "name": "Advanced Certification in Data Analytics & AI" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.nidads.com/course/applied-data-analytics-with-python-and-sql#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which is the best data science course in Delhi with placement support?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The best course depends on your background and goals. NIDADS offers a 12-month Diploma in Data Science & AI, a 6-month Advanced Certification, and shorter certification programs. Programs include live projects, mock interviews, resume reviews, and placement support. Book a free demo class to compare your options." }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does the data science course take?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Duration depends on the program: the Diploma in Data Science & AI runs for 12 months, the Advanced Certification for 6 months, and the Certification in Data Analytics & AI for 3 months. Weekday and weekend batches are available; contact admissions for current schedules." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a beginner or non-IT student join the data analytics course?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. No prior coding experience is required. The course starts with Excel, SQL, and Python basics, then moves on to Power BI, statistics, and machine learning. Students from commerce, arts, engineering, and management backgrounds can start with regular practice." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between a data analyst course and a data science course?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A data analytics course focuses on Excel, SQL, Power BI or Tableau, dashboards, and business reporting. A data science course also covers Python, statistics, machine learning, and AI model building. Analytics can be a starting point for business insight roles, while data science is suited to model-building paths." }
+        },
+        {
+          "@type": "Question",
+          "name": "What topics are covered in the syllabus?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Depending on the program, the syllabus can cover Excel, SQL, Python with Pandas, NumPy and Matplotlib, statistics, Power BI, Tableau, machine learning, deep learning, NLP, and generative AI. Students also complete live projects. Contact admissions for the current module-wise syllabus before enrolling." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you offer online as well as offline (classroom) classes in Delhi?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. NIDADS offers online and classroom batches. The campus is at Spacetime Management Pvt Ltd Design House, behind Savitri Cinema Complex, Greater Kailash II, Chittaranjan Park, New Delhi, Delhi 110048. Online learners can attend live sessions and access recordings through the student portal." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the course suitable for working professionals?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Weekend and flexible batches are available, and session recordings and mentor support help with revision and doubt-solving. Batch timings vary, so contact admissions for the current schedule." }
+        },
+        {
+          "@type": "Question",
+          "name": "What kind of placement support do you provide?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Placement support includes resume and LinkedIn reviews, portfolio guidance, mock interviews, and interview preparation for Python, SQL, and case studies. Job opportunities may also be shared through the hiring network. Outcomes depend on your skills, attendance, and effort; a job is not guaranteed." }
+        },
+        {
+          "@type": "Question",
+          "name": "What jobs can I get after completing the course?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Depending on your program, projects, and interview performance, you can pursue roles such as Data Analyst, Business Analyst, BI Analyst, Junior Data Scientist, or Machine Learning Trainee. Salaries vary by city, company, role, and skills." }
+        }
+      ]
+    }
+  ]
+}

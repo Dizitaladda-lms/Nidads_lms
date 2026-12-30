@@ -1,0 +1,249 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["EducationalOrganization", "LocalBusiness"],
+      "@id": "https://www.nidads.com/#organization",
+      "name": "NIDADS",
+      "legalName": "National Institute of Data Analytics & Data Science",
+      "alternateName": ["NIDADS Delhi", "National Institute of Data Analytics and Data Science"],
+      "url": "https://www.nidads.com/",
+      "foundingDate": "2009",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.nidads.com/#logo",
+        "url": "https://www.nidads.com/Nidads-2.webp",
+        "contentUrl": "https://www.nidads.com/Nidads-2.webp",
+        "caption": "NIDADS Logo"
+      },
+      "image": [
+        "https://www.nidads.com/Nidads-2.webp",
+        "https://www.nidads.com/about/aboutsec.jpeg"
+      ],
+      "description": "NIDADS (National Institute of Data Analytics & Data Science) is a career-focused institute in New Delhi specialising in Data Science, Data Analytics, AI, Machine Learning and Business Analytics. It bridges the gap between academic knowledge and real industry requirements through practical learning, live projects and expert mentorship, with online and offline training and placement support.",
+      "slogan": "Shape Your Future With Data",
+      "disambiguatingDescription": "Delhi-based Data Science, Data Analytics and AI training institute with online and offline batches.",
+      "telephone": "+91-92054-36796",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2nd Floor, Spacetime Management Pvt Ltd Design House, behind Savitri Cinema Complex, Greater Kailash II, Chittaranjan Park",
+        "addressLocality": "New Delhi",
+        "addressRegion": "Delhi",
+        "postalCode": "110048",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Delhi" },
+        { "@type": "AdministrativeArea", "name": "Delhi NCR" },
+        { "@type": "Country", "name": "India" }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91-92054-36796",
+          "contactType": "admissions",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Hindi"]
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91-88106-06010",
+          "contactType": "customer support",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Hindi"]
+        }
+      ],
+      "founder": { "@id": "https://www.nidads.com/#founder" },
+      "employee": [
+        { "@id": "https://www.nidads.com/#mentor-shagun" },
+        { "@id": "https://www.nidads.com/#mentor-deepanshu-soni" },
+        { "@id": "https://www.nidads.com/#mentor-arjun-mehta" },
+        { "@id": "https://www.nidads.com/#mentor-priya-sharma" },
+        { "@id": "https://www.nidads.com/#mentor-neelam-sharma" },
+        { "@id": "https://www.nidads.com/#mentor-rohan-malhotra" }
+      ],
+      "location": { "@id": "https://www.nidads.com/about#campus" },
+      "hasCredential": [
+        { "@id": "https://www.nidads.com/about#credential-data-science-ai" },
+        { "@id": "https://www.nidads.com/about#credential-data-analytics" }
+      ],
+      "knowsAbout": [
+        "Data Science",
+        "Data Analytics",
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Business Analytics",
+        "Natural Language Processing",
+        "Computer Vision",
+        "Python for Data Science",
+        "SQL",
+        "Power BI",
+        "Tableau",
+        "TensorFlow",
+        "Big Data Analytics"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/nidads/",
+        "https://www.instagram.com/nidads_official",
+        "https://youtube.com/@nidads_official"
+      ],
+      "hasMap": "https://www.google.com/maps?q=National+Institute+of+Data+Analytics+%26+Data+Science"
+    },
+    {
+      "@type": "Place",
+      "@id": "https://www.nidads.com/about#campus",
+      "name": "NIDADS Greater Kailash Campus",
+      "description": "A dedicated campus with learning bays, mentor rooms, breakout areas, acoustic-treated studios, library facilities and collaborative co-working spaces.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2nd Floor, Spacetime Management Pvt Ltd Design House, behind Savitri Cinema Complex, Greater Kailash II, Chittaranjan Park",
+        "addressLocality": "New Delhi",
+        "addressRegion": "Delhi",
+        "postalCode": "110048",
+        "addressCountry": "IN"
+      },
+      "image": [
+        "https://www.nidads.com/center/campus-classroom.png",
+        "https://www.nidads.com/center/campus-computer-lab.png",
+        "https://www.nidads.com/center/campus-breakout.png",
+        "https://www.nidads.com/center/campus-meeting-room.png",
+        "https://www.nidads.com/center/campus-cafe.png"
+      ],
+      "amenityFeature": [
+        { "@type": "LocationFeatureSpecification", "name": "Modern Learning Bays", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Mentor Rooms & Breakout Areas", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Studio & Library Facilities", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Collaborative Co-working Spaces", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Computer Lab", "value": true }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nidads.com/#founder",
+      "name": "Dr. Gulshan Kumar",
+      "honorificPrefix": "Dr.",
+      "jobTitle": "Founder & Trainer",
+      "description": "Dr. Gulshan Kumar is the entrepreneur behind NIDADS, Nigape and DizitalAdda, with 10+ years of experience across Digital Marketing, Data Science and AI-driven strategy. Through NIDADS he focuses on building industry-ready talent through practical, job-oriented education.",
+      "image": "https://www.nidads.com/about/gulshan-kumar.webp",
+      "url": "https://www.nidads.com/about",
+      "knowsAbout": ["Career Guidance", "Python", "Digital Marketing", "Data Science", "AI-driven Strategy"],
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "Doctorate",
+        "credentialCategory": "degree"
+      },
+      "founder": { "@id": "https://www.nidads.com/#organization" },
+      "worksFor": { "@id": "https://www.nidads.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nidads.com/#mentor-shagun",
+      "name": "Shagun",
+      "honorificPrefix": "Miss",
+      "jobTitle": "Lead Data Science Trainer",
+      "image": "https://www.nidads.com/shagun.png",
+      "knowsAbout": ["Machine Learning", "Artificial Intelligence"],
+      "worksFor": { "@id": "https://www.nidads.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nidads.com/#mentor-deepanshu-soni",
+      "name": "Deepanshu Soni",
+      "jobTitle": "Senior Data Analyst",
+      "image": "https://www.nidads.com/deepanshu.jpeg",
+      "knowsAbout": ["Power BI", "SQL"],
+      "worksFor": { "@id": "https://www.nidads.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nidads.com/#mentor-arjun-mehta",
+      "name": "Arjun Mehta",
+      "jobTitle": "Junior Trainer",
+      "image": "https://www.nidads.com/mentors/arjun-mehta.jpg",
+      "knowsAbout": ["Python", "SQL"],
+      "worksFor": { "@id": "https://www.nidads.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nidads.com/#mentor-priya-sharma",
+      "name": "Priya Sharma",
+      "jobTitle": "Data Science Trainer",
+      "image": "https://www.nidads.com/mentors/priya-sharma.jpg",
+      "knowsAbout": ["Machine Learning", "Statistics"],
+      "worksFor": { "@id": "https://www.nidads.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nidads.com/#mentor-neelam-sharma",
+      "name": "Neelam Sharma",
+      "jobTitle": "Associate Trainer",
+      "image": "https://www.nidads.com/mentors/neelam-sharma.jpg",
+      "knowsAbout": ["Data Visualization", "Excel"],
+      "worksFor": { "@id": "https://www.nidads.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.nidads.com/#mentor-rohan-malhotra",
+      "name": "Rohan Malhotra",
+      "jobTitle": "Associate Trainer",
+      "image": "https://www.nidads.com/mentors/rohan-malhotra.jpg",
+      "knowsAbout": ["Power BI", "Data Analytics"],
+      "worksFor": { "@id": "https://www.nidads.com/#organization" }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "@id": "https://www.nidads.com/about#credential-data-science-ai",
+      "name": "Data Science & AI Certification",
+      "description": "Industry-recognised credential awarded upon successful completion of the flagship NIDADS Data Science & AI programme.",
+      "credentialCategory": "certificate",
+      "image": "https://www.nidads.com/about/certificates.jpg",
+      "recognizedBy": { "@id": "https://www.nidads.com/#organization" }
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      "@id": "https://www.nidads.com/about#credential-data-analytics",
+      "name": "Data Analytics Certification",
+      "description": "Validates mastery in Business Analytics, Power BI, SQL and AI-driven data workflows sought by recruiters.",
+      "credentialCategory": "certificate",
+      "image": "https://www.nidads.com/about/certificates2.jpg",
+      "recognizedBy": { "@id": "https://www.nidads.com/#organization" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.nidads.com/#website",
+      "url": "https://www.nidads.com/",
+      "name": "NIDADS",
+      "inLanguage": "en-IN",
+      "publisher": { "@id": "https://www.nidads.com/#organization" }
+    },
+    {
+      "@type": ["AboutPage", "WebPage"],
+      "@id": "https://www.nidads.com/about#webpage",
+      "url": "https://www.nidads.com/about",
+      "name": "About Us | Best Data Science & Analytics Institute in Delhi | NIDADS",
+      "headline": "Shape Your Future With Data",
+      "description": "Meet the team behind our Data Science & Data Analytics Course. Learn our mission, mentors, and proven track record of student success worldwide.",
+      "inLanguage": "en-IN",
+      "isPartOf": { "@id": "https://www.nidads.com/#website" },
+      "about": { "@id": "https://www.nidads.com/#organization" },
+      "mainEntity": { "@id": "https://www.nidads.com/#organization" },
+      "publisher": { "@id": "https://www.nidads.com/#organization" },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://www.nidads.com/Nidads-2.webp",
+        "width": 1200,
+        "height": 630
+      },
+      "breadcrumb": { "@id": "https://www.nidads.com/about#breadcrumb" },
+      "dateModified": "2026-12-19"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.nidads.com/about#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.nidads.com/" },
+        { "@type": "ListItem", "position": 2, "name": "About Us", "item": "https://www.nidads.com/about" }
+      ]
+    }
+  ]
+}

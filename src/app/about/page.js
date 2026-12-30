@@ -3,7 +3,8 @@ import AboutSection2 from "@/components/AboutSection/AboutSection2";
 
 import StudentReviews from "@/components/homeSections/StudentReviews";
 import FounderSection from "@/components/AboutSection/FounderSection";
-import { buildMeta, buildLocalBusinessSchema } from "@/lib/seo";
+import { buildMeta } from "@/lib/seo";
+import aboutPageSchema from "@/data/about-page-schema.json";
 import Expert from "../../components/homeSections/ExpertMentors"
 
 import MissionSection from "@/components/AboutSection/MissionSection"
@@ -33,46 +34,10 @@ export const metadata = buildMeta({
   ],
 });
 
-const localBusinessSchema = buildLocalBusinessSchema();
-
-const breadcrumbSchema = {
-  "@context": "https://schema.org/",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home Page",
-      "item": "https://www.nidads.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "About Page",
-      "item": "https://www.nidads.com/about"
-    }
-  ]
-};
-
-const collegeOrUniversitySchema = {
-  "@context": "https://schema.org",
-  "@type": "CollegeOrUniversity",
-  "name": "National institute of data analytics and data science",
-  "alternateName": "nidads",
-  "url": "https://www.nidads.com/",
-  "logo": "https://www.nidads.com/Nidads-2.webp",
-  "sameAs": [
-    "https://www.instagram.com/nidads_official/",
-    "https://in.linkedin.com/in/national-institute-of-data-analytics-and-data-science-28b709381"
-  ]
-};
-
 export default function AboutPage() {
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collegeOrUniversitySchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }} />
       <Section1About />
       <StatsSection />
       <AboutSection2 />
