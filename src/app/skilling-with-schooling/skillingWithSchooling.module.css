@@ -207,9 +207,9 @@
 
 /* ── PROGRAMMES SECTION ───────────────────────────────────────────────────── */
 .programmesSection {
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 68px 20px 88px;
+  width: 100%;
+  padding: 64px 20px 80px;
+  background: #f8fafc;
 }
 
 .sectionHeader {
@@ -246,9 +246,11 @@
 }
 
 .cardsGrid {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 20px;
+  align-items: stretch;
 }
 
 .card {
@@ -256,6 +258,8 @@
   border: 1px solid #e2e8f0;
   border-radius: 18px;
   overflow: hidden;
+  margin: 0;
+  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -323,31 +327,55 @@
   margin: 0 0 14px;
 }
 
-.itemList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.toolsSection {
+  margin-top: 4px;
+}
+
+.toolsLabel {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.toolsRow {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
-.itemList li {
-  position: relative;
-  padding-left: 18px;
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: #334155;
+.toolChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
-.itemList li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: #2563eb;
-  font-weight: 800;
-  font-size: 12.5px;
+.toolIcon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toolIcon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.toolName {
+  line-height: 1;
 }
 
 .cardFooter {

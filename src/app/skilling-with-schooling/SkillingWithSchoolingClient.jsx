@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolLogo } from "@/components/homeSections/WhatYouWillLearn";
 import styles from "./skillingWithSchooling.module.css";
 
 const SKILLING_PROGRAMMES = [
@@ -10,11 +11,7 @@ const SKILLING_PROGRAMMES = [
     timeFrame: "3 Months (12 Weeks | 100–120 Hours)",
     accent: "linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%)",
     tag: "AI & ML",
-    points: [
-      "Python basics, NumPy, Pandas & EDA visualization",
-      "Supervised & unsupervised ML (Regression, KNN, K-Means)",
-      "Mini project deployment + Completion & Project Certificates",
-    ],
+    tools: ["Python", "NumPy", "Pandas", "Scikit-learn", "Jupyter"],
   },
   {
     id: 2,
@@ -23,11 +20,7 @@ const SKILLING_PROGRAMMES = [
     timeFrame: "3 Months (12 Weeks | 100–120 Hours)",
     accent: "linear-gradient(135deg, #0f766e 0%, #14b8a6 100%)",
     tag: "Python & EDA",
-    points: [
-      "Core Python & Pandas for CSV/Excel data handling",
-      "Exploratory Data Analysis & Matplotlib/Seaborn visuals",
-      "Real-world business mini project + Portfolio Certificates",
-    ],
+    tools: ["Python", "Pandas", "NumPy", "Jupyter", "Excel"],
   },
   {
     id: 3,
@@ -36,11 +29,7 @@ const SKILLING_PROGRAMMES = [
     timeFrame: "2 Months (8 Weeks | 60–70 Hours)",
     accent: "linear-gradient(135deg, #4338ca 0%, #6366f1 100%)",
     tag: "Databases & SQL",
-    points: [
-      "Database structure, data types & core SQL queries",
-      "Joins, functions, subqueries, views & data updates",
-      "Mini project + MIS/SQL Trainee interview preparation",
-    ],
+    tools: ["MySQL", "BigQuery", "Power BI", "Excel"],
   },
   {
     id: 4,
@@ -49,11 +38,7 @@ const SKILLING_PROGRAMMES = [
     timeFrame: "2 Months (6–8 Weeks | 45–60 Hours)",
     accent: "linear-gradient(135deg, #15803d 0%, #22c55e 100%)",
     tag: "Excel & Dashboards",
-    points: [
-      "Essential & advanced formulas (XLOOKUP, INDEX-MATCH)",
-      "Data cleaning, Pivot Tables, Pivot Charts & Power Query",
-      "Automated Excel dashboards + Real-world case study",
-    ],
+    tools: ["Excel", "Power BI", "Tableau", "MySQL"],
   },
   {
     id: 5,
@@ -62,11 +47,7 @@ const SKILLING_PROGRAMMES = [
     timeFrame: "2 Months (8 Weeks | 60–70 Hours)",
     accent: "linear-gradient(135deg, #7e22ce 0%, #a855f7 100%)",
     tag: "Stats & Probability",
-    points: [
-      "Descriptive statistics, distributions & data visuals",
-      "Probability fundamentals & inferential statistics",
-      "Correlation, regression & hands-on statistics project",
-    ],
+    tools: ["Python", "NumPy", "Pandas", "Excel", "Jupyter"],
   },
 ];
 
@@ -160,11 +141,19 @@ export default function SkillingWithSchoolingClient() {
 
                 <h3 className={styles.cardTitle}>{prog.title}</h3>
 
-                <ul className={styles.itemList}>
-                  {prog.points.map((point, idx) => (
-                    <li key={idx}>{point}</li>
-                  ))}
-                </ul>
+                <div className={styles.toolsSection}>
+                  <span className={styles.toolsLabel}>Tools Covered</span>
+                  <div className={styles.toolsRow}>
+                    {prog.tools.map((tool) => (
+                      <div key={tool} className={styles.toolChip} title={tool}>
+                        <span className={styles.toolIcon}>
+                          <ToolLogo name={tool} />
+                        </span>
+                        <span className={styles.toolName}>{tool}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
 
               <div className={styles.cardFooter}>
