@@ -2,9 +2,9 @@ import { buildMeta } from "@/lib/seo";
 import SkillingWithSchoolingClient from "./SkillingWithSchoolingClient";
 
 export const metadata = buildMeta({
-  title: "Skilling with Schooling | NIDADS Skilling Programme",
+  title: "Skilling with Schooling | AI, Python & Data Skills for School Students",
   description:
-    "NIDADS Skilling Programme for 10th pass and above learners — 5 beginner-friendly courses in Machine Learning, Python, SQL, Excel, and Statistics.",
+    "Learn Python, Machine Learning, SQL, Excel, and Statistics alongside school education up to Class 12. Hands-on projects and beginner-friendly tech training at NIDADS.",
   path: "/skilling-with-schooling",
   noIndex: true,
 });
