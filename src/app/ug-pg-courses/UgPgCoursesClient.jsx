@@ -148,8 +148,9 @@ export default function UgPgCoursesClient() {
     <div className={styles.page}>
       {/* HERO SECTION */}
       <section className={styles.hero}>
+        <div className={styles.heroOverlay} aria-hidden="true" />
         <div className={styles.heroInner}>
-          <div>
+          <div className={styles.heroContent}>
             <span className={styles.campaignBadge}>
               UG &amp; PG Career Pathways
             </span>
@@ -172,6 +173,9 @@ export default function UgPgCoursesClient() {
               <span className={styles.heroPill}>
                 🚀 5 PG Programmes (6 Months to 2 Years)
               </span>
+              <span className={styles.heroPill}>
+                💼 Live Capstones &amp; Career Support
+              </span>
             </div>
 
             <div className={styles.heroActions}>
@@ -185,42 +189,6 @@ export default function UgPgCoursesClient() {
               <a href="#ug-pg-programmes" className={styles.secondaryBtn}>
                 Explore All 9 Programmes
               </a>
-            </div>
-          </div>
-
-          <div className={styles.heroSummaryCard}>
-            <div className={styles.summaryHeader}>UG &amp; PG Snapshot</div>
-            <div className={styles.summaryGrid}>
-              <div className={styles.summaryItem}>
-                <div className={styles.summaryValue}>4 UG Tracks</div>
-                <div className={styles.summaryLabel}>
-                  Bachelor&apos;s &amp; foundational certifications
-                </div>
-              </div>
-              <div className={styles.summaryItem}>
-                <div className={styles.summaryValue}>5 PG Tracks</div>
-                <div className={styles.summaryLabel}>
-                  Master&apos;s, Diplomas &amp; advanced tracks
-                </div>
-              </div>
-              <div className={styles.summaryItem}>
-                <div className={styles.summaryValue}>Live Capstones</div>
-                <div className={styles.summaryLabel}>
-                  Real datasets &amp; portfolio projects
-                </div>
-              </div>
-              <div className={styles.summaryItem}>
-                <div className={styles.summaryValue}>Career Support</div>
-                <div className={styles.summaryLabel}>
-                  Resume, mock interviews &amp; guidance
-                </div>
-              </div>
-            </div>
-            <div className={styles.summaryFooter}>
-              <span>✓</span>
-              <span>
-                Hybrid online &amp; classroom training with 1:1 mentor support.
-              </span>
             </div>
           </div>
         </div>
