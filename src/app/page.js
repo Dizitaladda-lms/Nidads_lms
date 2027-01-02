@@ -17,7 +17,6 @@ const IndustryHiringInsights = dynamic(() => import("@/components/homeSections/I
 const ProjectsShowcase = dynamic(() => import("@/components/homeSections/ProjectShowcase"));
 const CertificateSection = dynamic(() => import("@/components/homeSections/CertificateSection"));
 const GallerySection = dynamic(() => import("@/components/homeSections/gallerySection"));
-const Videostest = dynamic(() => import("@/components/homeSections/videostest"));
 const VideoTestimonials = dynamic(() => import("@/components/homeSections/VideoTestimonials"));
 const StudentReviews = dynamic(() => import("@/components/homeSections/StudentReviews"));
 const TechStackMarquee = dynamic(() => import("@/components/homeSections/TechStackMarquee"));
@@ -87,7 +86,6 @@ export default async function Home() {
         <CertificateSection />
         <PostGraduationProgram />
         <GallerySection />
-        <Videostest />
 
         {/* <PrSection /> */}
         <FormEnd />

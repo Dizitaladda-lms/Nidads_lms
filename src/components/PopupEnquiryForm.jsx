@@ -111,7 +111,7 @@ const SimpleNamePopup = ({ open, onClose, selectedCourseId, lockCourse }) => {
 
       setTimeout(() => {
         handleClose();
-      }, 1000);
+      }, 4500);
     } catch (error) {
       console.error("Submission failed:", error);
       setSubmitError(error.message || "Something went wrong. Please try again.");
@@ -171,11 +171,29 @@ const SimpleNamePopup = ({ open, onClose, selectedCourseId, lockCourse }) => {
           <div className={styles.success}>
             <div className={styles.successIcon}>✓</div>
             <div className={styles.successText}>
-              Thank you, {form.name}!
+              Thank You, {form.name}!
             </div>
             <div className={styles.successSubtext}>
-              We&apos;ll contact you soon at {form.email}
+              Your enquiry has been received. Our admissions team will reach out to you shortly at{" "}
+              <strong>{form.email}</strong>.
             </div>
+            <button
+              type="button"
+              onClick={handleClose}
+              style={{
+                marginTop: "16px",
+                padding: "9px 22px",
+                borderRadius: "8px",
+                border: "none",
+                background: "#2563eb",
+                color: "#ffffff",
+                fontWeight: 600,
+                fontSize: "14px",
+                cursor: "pointer",
+              }}
+            >
+              Done
+            </button>
           </div>
         ) : (
           <form className={styles.form} onSubmit={handleSubmit}>

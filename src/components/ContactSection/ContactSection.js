@@ -107,12 +107,55 @@ export default function ContactSection() {
         </div>
 
         <div className={styles.content}>
-          <form className={styles.form} onSubmit={handleSubmit}>
-            {submitted && (
-              <p style={{ color: "green", marginBottom: "10px" }}>
-                Message sent successfully!
+          {submitted ? (
+            <div
+              className={styles.form}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                textAlign: "center",
+                padding: "42px 28px",
+                background: "#f0fdf4",
+                border: "1px solid #bbf7d0",
+                borderRadius: "16px",
+                gap: "12px",
+              }}
+            >
+              <div
+                style={{
+                  width: "56px",
+                  height: "56px",
+                  borderRadius: "50%",
+                  background: "#16a34a",
+                  color: "#ffffff",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: "26px",
+                  fontWeight: 700,
+                }}
+              >
+                ✓
+              </div>
+              <h3 style={{ margin: 0, fontSize: "22px", fontWeight: 700, color: "#0f172a" }}>
+                Thank You for Reaching Out!
+              </h3>
+              <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.6, color: "#475569", maxWidth: "400px" }}>
+                Your message has been submitted successfully. Our student counsellor will contact you within 24 hours.
               </p>
-            )}
+              <button
+                type="button"
+                className={styles.submitBtn}
+                style={{ marginTop: "8px", width: "auto", padding: "10px 24px" }}
+                onClick={() => setSubmitted(false)}
+              >
+                Send Another Message
+              </button>
+            </div>
+          ) : (
+          <form className={styles.form} onSubmit={handleSubmit}>
 
             {submitError && (
               <p
@@ -212,6 +255,7 @@ export default function ContactSection() {
               {isBlocked ? "Submissions Blocked" : loading ? "Sending..." : "Send message"}
             </button>
           </form>
+          )}
 
           <div className={styles.contactInfo}>
             <div className={styles.infoBlock}>

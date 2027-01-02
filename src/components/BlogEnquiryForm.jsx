@@ -91,8 +91,8 @@ const BlogEnquiryForm = ({ defaultCourse = "", compact = false }) => {
     return (
       <div className={compact ? "beform beform--compact beform--success" : "beform beform--success"}>
         <div className="beform__success-icon">✓</div>
-        <p className="beform__success-title">Thank you!</p>
-        <p className="beform__success-sub">We&apos;ll reach out to you shortly.</p>
+        <p className="beform__success-title">Thank You for Your Enquiry!</p>
+        <p className="beform__success-sub">Our career counsellor will reach out to you shortly.</p>
       </div>
     );
   }

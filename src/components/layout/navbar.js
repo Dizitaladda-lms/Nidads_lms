@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Style from "./navbar.module.css";
-import { WHO_CAN_JOIN, UNIVERSITIES } from "@/data/universities";
+import { WHO_CAN_JOIN } from "@/data/universities";
 
 const COURSE_GROUPS = [
   {
@@ -114,8 +114,6 @@ const COURSE_GROUPS = [
   },
 ];
 
-const TOP_10_UNIVERSITIES = UNIVERSITIES.slice(0, 10);
-
 function ChevronIcon({ rotated }) {
   return (
     <svg
@@ -137,9 +135,8 @@ function ChevronIcon({ rotated }) {
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeMenu, setActiveMenu] = useState(null); // "courses" | "whoCanJoin" | "universities" | null
-  const [selectedUniId, setSelectedUniId] = useState(TOP_10_UNIVERSITIES[0]?.id);
-  const [mobileAccordion, setMobileAccordion] = useState(null); // "courses" | "whoCanJoin" | "universities" | null
+  const [activeMenu, setActiveMenu] = useState(null); // "courses" | "whoCanJoin" | null
+  const [mobileAccordion, setMobileAccordion] = useState(null); // "courses" | "whoCanJoin" | null
   const menuTimeoutRef = useRef(null);
   const navRef = useRef(null);
 
@@ -201,10 +198,6 @@ export default function Navbar() {
     }
   };
 
-  const selectedUniversity =
-    TOP_10_UNIVERSITIES.find((u) => u.id === selectedUniId) ||
-    TOP_10_UNIVERSITIES[0];
-
   if (pathname?.startsWith("/video-portal")) return null;
 
   return (
@@ -263,7 +256,7 @@ export default function Navbar() {
                 }`}
                 onClick={handleNavClick}
               >
-                <span>Courses</span>
+                <span>Diploma Courses</span>
                 <ChevronIcon rotated={activeMenu === "courses"} />
               </Link>
             </div>
@@ -276,7 +269,7 @@ export default function Navbar() {
                   setMobileAccordion((p) => (p === "courses" ? null : "courses"))
                 }
               >
-                <span>Courses</span>
+                <span>Diploma Courses</span>
                 <ChevronIcon rotated={mobileAccordion === "courses"} />
               </button>
               {mobileAccordion === "courses" && (
@@ -501,154 +494,16 @@ export default function Navbar() {
             )}
           </li>
 
-          {/* 3. UNIVERSITIES (100+ TIE-UP) DROPDOWN */}
-          <li
-            className={Style.coursesNavItem}
-            onMouseEnter={() => openMenu("universities")}
-            onMouseLeave={scheduleCloseMenu}
-          >
-            <div className={Style.desktopOnly}>
-              <Link
-                href="/universities"
-                className={`${Style.coursesLink} ${
-                  activeMenu === "universities" ? Style.coursesLinkActive : ""
-                }`}
-                onClick={handleNavClick}
-              >
-                <span>Universities</span>
-                <ChevronIcon rotated={activeMenu === "universities"} />
-              </Link>
-            </div>
-
-            <div className={Style.mobileOnly}>
-              <button
-                type="button"
-                className={Style.mobileCoursesToggle}
-                onClick={() =>
-                  setMobileAccordion((p) =>
-                    p === "universities" ? null : "universities"
-                  )
-                }
-              >
-                <span>Universities (100+)</span>
-                <ChevronIcon rotated={mobileAccordion === "universities"} />
-              </button>
-              {mobileAccordion === "universities" && (
-                <div className={Style.mobileCoursesDrawer}>
-                  <Link
-                    href="/universities"
-                    className={Style.mobileAllCoursesBtn}
-                    onClick={handleNavClick}
-                  >
-                    <span>🎓 View All 100+ Universities</span>
-                    <span>→</span>
-                  </Link>
-                  <div className={Style.mobileCourseList}>
-                    {TOP_10_UNIVERSITIES.map((uni) => (
-                      <Link
-                        key={uni.id}
-                        href="/universities"
-                        className={Style.mobileCourseLink}
-                        onClick={handleNavClick}
-                      >
-                        <span className={Style.mobileCourseText}>{uni.shortName}</span>
-                        <span className={Style.mobileCourseDuration}>{uni.location}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {activeMenu === "universities" && (
-              <div
-                className={Style.megaMenu}
-                onMouseEnter={() => openMenu("universities")}
-                onMouseLeave={scheduleCloseMenu}
-              >
-                <div className={Style.uniSplitLayout}>
-                  {/* LEFT SIDE: TOP 10 COLLEGES / UNIVERSITIES */}
-                  <div className={Style.uniListCol}>
-                    <div className={Style.uniPanelHeader}>
-                      <span className={Style.categoryTitle}>
-                        100+ Indian University Tie-Ups
-                      </span>
-                      <span className={Style.categoryBadge}>Top 10</span>
-                    </div>
-                    <div className={Style.uniItemsGrid}>
-                      {TOP_10_UNIVERSITIES.map((uni) => {
-                        const isSelected = uni.id === selectedUniversity?.id;
-                        return (
-                          <button
-                            key={uni.id}
-                            type="button"
-                            onMouseEnter={() => setSelectedUniId(uni.id)}
-                            onClick={() => setSelectedUniId(uni.id)}
-                            className={`${Style.uniItemBtn} ${
-                              isSelected ? Style.uniItemBtnActive : ""
-                            }`}
-                          >
-                            <span className={Style.uniItemName}>{uni.shortName}</span>
-                            <span className={Style.uniItemLoc}>{uni.location}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* RIGHT SIDE: COURSES CONDUCTED AT SELECTED UNIVERSITY */}
-                  <div className={Style.uniCoursesCol}>
-                    {selectedUniversity && (
-                      <>
-                        <div className={Style.uniDetailHead}>
-                          <span className={Style.uniTypeTag}>
-                            {selectedUniversity.type} • {selectedUniversity.location}
-                          </span>
-                          <h4 className={Style.uniDetailTitle}>
-                            {selectedUniversity.name}
-                          </h4>
-                          <p className={Style.uniDetailSub}>
-                            Courses offered with NIDADS industry mentorship &amp; placement track:
-                          </p>
-                        </div>
-
-                        <div className={Style.uniCourseCards}>
-                          {selectedUniversity.coursesOffered.map((course) => (
-                            <Link
-                              key={course.slug}
-                              href={`/course/${course.slug}`}
-                              className={Style.uniCourseCard}
-                              onClick={handleNavClick}
-                            >
-                              <div>
-                                <div className={Style.uniCourseTitle}>
-                                  {course.title}
-                                </div>
-                                <div className={Style.uniCourseMode}>
-                                  {course.mode}
-                                </div>
-                              </div>
-                              <span className={Style.uniCourseArrow}>→</span>
-                            </Link>
-                          ))}
-                        </div>
-                      </>
-                    )}
-
-                    <div className={Style.uniFooterCta}>
-                      <Link
-                        href="/universities"
-                        className={Style.viewAllUnisBtn}
-                        onClick={handleNavClick}
-                      >
-                        <span>View All 100+ Partner Universities &amp; Colleges</span>
-                        <span>→</span>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
+          {/* 3. SKILLING WITH SCHOOLING & UG & PG COURSES */}
+          <li>
+            <Link href="/skilling-with-schooling" onClick={handleNavClick}>
+              Skilling with Schooling
+            </Link>
+          </li>
+          <li>
+            <Link href="/ug-pg-courses" onClick={handleNavClick}>
+              UG &amp; PG Courses
+            </Link>
           </li>
 
           <li>

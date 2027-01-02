@@ -25,6 +25,7 @@ export default function StudentReviews() {
   const [leadPhone, setLeadPhone] = useState("");
   const [leadError, setLeadError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [thankYouMsg, setThankYouMsg] = useState("");
 
   const viewportRef = useRef(null);
   const dragState = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
@@ -153,6 +154,9 @@ export default function StudentReviews() {
 
       const targetUrl = pendingLink?.url;
       setHasUnlocked(true);
+      setThankYouMsg(
+        `Thank you, ${cleanName}! Verification complete — opening ${pendingLink?.studentName ? `${pendingLink.studentName}'s ` : ""}${pendingLink?.platform || "profile"}.`
+      );
       setPendingLink(null);
       if (targetUrl) {
         window.open(targetUrl, "_blank", "noopener,noreferrer");
@@ -181,6 +185,44 @@ export default function StudentReviews() {
             Data Science, AI, and Data Analytics programs.
           </p>
         </header>
+
+        {thankYouMsg && (
+          <div
+            role="status"
+            style={{
+              maxWidth: "680px",
+              margin: "0 auto 20px",
+              padding: "12px 16px",
+              borderRadius: "10px",
+              background: "#f0fdf4",
+              border: "1px solid #bbf7d0",
+              color: "#166534",
+              fontSize: "14px",
+              fontWeight: 500,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "12px",
+            }}
+          >
+            <span>✓ {thankYouMsg}</span>
+            <button
+              type="button"
+              onClick={() => setThankYouMsg("")}
+              aria-label="Dismiss message"
+              style={{
+                background: "transparent",
+                border: "none",
+                color: "#166534",
+                cursor: "pointer",
+                fontSize: "16px",
+                lineHeight: 1,
+              }}
+            >
+              ×
+            </button>
+          </div>
+        )}
 
         <div
           ref={viewportRef}

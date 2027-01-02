@@ -221,7 +221,7 @@ export default function FormEnd() {
             {submitted ? (
               <div className={styles.success}>
                 <div className={styles.successIcon}>✓</div>
-                <h3>We&apos;ve got your details!</h3>
+                <h3>Thank You! We&apos;ve got your details!</h3>
                 <p>Our team will contact you within 24 hours to discuss your project. Check your inbox for a confirmation.</p>
                 <button className={styles.resetBtn} onClick={() => { setForm(INITIAL); setSelectedDate(null); setSubmitted(false); }}>
                   Submit another

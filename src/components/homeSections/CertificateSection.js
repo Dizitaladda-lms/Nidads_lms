@@ -56,6 +56,7 @@ export default function CertificateSection() {
   const [leadPhone, setLeadPhone] = useState("");
   const [leadError, setLeadError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [thankYouMsg, setThankYouMsg] = useState("");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flipDir, setFlipDir] = useState("next");
 
@@ -116,6 +117,9 @@ export default function CertificateSection() {
       }
 
       setHasUnlocked(true);
+      setThankYouMsg(
+        `Thank you, ${cleanName}! Your details have been submitted — welcome to the NIDADS Certificate Folder.`
+      );
       setShowGateModal(false);
       setIsOpen(true);
     } catch {
@@ -279,6 +283,42 @@ export default function CertificateSection() {
         ) : (
           /* OPENED 2-PAGE LEATHER FOLDER WITH THIN PAGE FLIP */
           <div className={styles.openedFolderWrapper}>
+            {thankYouMsg && (
+              <div
+                role="status"
+                style={{
+                  marginBottom: "12px",
+                  padding: "10px 16px",
+                  borderRadius: "10px",
+                  background: "#f0fdf4",
+                  border: "1px solid #bbf7d0",
+                  color: "#166534",
+                  fontSize: "14px",
+                  fontWeight: 500,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "12px",
+                }}
+              >
+                <span>✓ {thankYouMsg}</span>
+                <button
+                  type="button"
+                  onClick={() => setThankYouMsg("")}
+                  aria-label="Dismiss message"
+                  style={{
+                    background: "transparent",
+                    border: "none",
+                    color: "#166534",
+                    cursor: "pointer",
+                    fontSize: "16px",
+                    lineHeight: 1,
+                  }}
+                >
+                  ×
+                </button>
+              </div>
+            )}
             <div className={styles.openedTopBar}>
               <span className={styles.openedCounter}>
                 Page {currentIndex + 1} of {certificates.length} &bull;{" "}

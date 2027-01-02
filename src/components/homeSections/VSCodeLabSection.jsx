@@ -168,6 +168,7 @@ export default function VSCodeLabSection() {
   const [codeMap, setCodeMap] = useState(INITIAL_CODE_MAP);
   const [runCount, setRunCount] = useState(1);
   const [isUnlocked, setIsUnlocked] = useState(false);
+  const [thankYouMsg, setThankYouMsg] = useState("");
   const [showLeadModal, setShowLeadModal] = useState(false);
   const [leadName, setLeadName] = useState("");
   const [leadPhone, setLeadPhone] = useState("");
@@ -231,6 +232,9 @@ export default function VSCodeLabSection() {
       }
 
       setIsUnlocked(true);
+      setThankYouMsg(
+        `Thank you, ${cleanName}! Live Python & SQL code editor is now unlocked for you.`
+      );
       setShowLeadModal(false);
       setLeadName("");
       setLeadPhone("");
@@ -262,6 +266,44 @@ export default function VSCodeLabSection() {
             Practice Pandas, Scikit-Learn, SQL analytics, and real-world ML pipelines inside an authentic VS Code workflow — analyze live datasets, inspect terminal outputs, and build job-ready projects from day one.
           </p>
         </header>
+
+        {thankYouMsg && (
+          <div
+            role="status"
+            style={{
+              maxWidth: "720px",
+              margin: "0 auto 18px",
+              padding: "12px 16px",
+              borderRadius: "10px",
+              background: "#f0fdf4",
+              border: "1px solid #bbf7d0",
+              color: "#166534",
+              fontSize: "14px",
+              fontWeight: 500,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "12px",
+            }}
+          >
+            <span>✓ {thankYouMsg}</span>
+            <button
+              type="button"
+              onClick={() => setThankYouMsg("")}
+              aria-label="Dismiss message"
+              style={{
+                background: "transparent",
+                border: "none",
+                color: "#166534",
+                cursor: "pointer",
+                fontSize: "16px",
+                lineHeight: 1,
+              }}
+            >
+              ×
+            </button>
+          </div>
+        )}
 
         <div className={styles.vscodeWindow} role="region" aria-label="Interactive VS Code Data Science Workspace">
           {/* Top Title & Menu Bar (Image 2 Style) */}
